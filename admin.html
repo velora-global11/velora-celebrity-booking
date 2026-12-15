@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELORA Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f3f3f3;color:#252525}
+header{height:72px;background:var(--red);color:white;padding:0 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:3px}
+header span{font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 72px)}
+aside{background:var(--navy);padding:30px 17px;color:white}
+.admin-label{font-size:10px;letter-spacing:3px;color:var(--gold);margin:5px 12px 25px}
+nav a{display:block;text-decoration:none;color:#d5d8df;padding:14px 13px;margin:5px 0;border-radius:3px;font-size:13px}
+nav a:hover,nav a.active{background:var(--red);color:white}
+main{padding:35px;min-width:0}
+.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px;font-weight:bold}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:32px;color:var(--navy);margin:10px 0}
+.subtitle{color:#888;font-size:13px}
+.warning{background:#fff4dd;border-left:4px solid var(--gold);padding:16px;margin:25px 0;color:#71551c;font-size:12px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:25px 0}
+.stat,.panel{background:white;padding:22px;border-radius:4px;box-shadow:0 4px 15px #00000008}
+.stat small{font-size:10px;color:#888;letter-spacing:1px}
+.stat h2{font-size:29px;color:var(--navy);margin-top:12px}
+.panel{margin-top:22px}
+.panel h2{font-size:22px;color:var(--navy);margin-bottom:18px}
+.panel p{font-size:13px;color:#777;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin:15px 0}
+label{display:block;font-size:11px;font-weight:bold;color:#555;margin-bottom:8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;background:white;font:13px 'DM Sans',sans-serif}
+textarea{min-height:100px;resize:vertical}
+button{border:0;background:var(--red);color:white;padding:14px 20px;font-size:11px;font-weight:bold;letter-spacing:1px;cursor:pointer}
+button:hover{background:var(--gold);color:#111}
+.secondary{background:var(--navy)}
+.status{display:inline-block;background:#e9f2ff;color:#087bd5;padding:6px 10px;font-size:10px;font-weight:bold}
+footer{text-align:center;color:#999;font-size:11px;padding:30px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.layout{grid-template-columns:190px 1fr}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}aside{padding:12px}nav{display:flex;overflow-x:auto;gap:5px}nav a{white-space:nowrap;padding:12px;font-size:11px}.admin-label{display:none}main{padding:22px 15px}.grid{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:15px}.stat h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VELORA</div>
+<span>ADMINISTRATION PANEL</span>
+</header>
+
+<div class="layout">
+<aside>
+<div class="admin-label">MANAGEMENT</div>
+<nav>
+<a class="active" href="#dashboard">Dashboard</a>
+<a href="#celebrities">Celebrities</a>
+<a href="#events">Events & Tickets</a>
+<a href="#bookings">Booking Requests</a>
+<a href="#gallery">Photo Gallery</a>
+<a href="index.html">View Public Website ↗</a>
+</nav>
+</aside>
+
+<main id="dashboard">
+<div class="eyebrow">CONTROL CENTRE</div>
+<h1>Welcome to VELORA Admin</h1>
+<p class="subtitle">Manage your celebrity booking platform from one place.</p>
+
+<div class="warning">
+<strong>Setup notice:</strong> This dashboard is currently a visual preview. Administrator authentication, permanent database storage, photo uploads and live booking management are not connected yet. Do not publish private information or rely on this page for secure administration.
+</div>
+
+<div class="stats">
+<div class="stat"><small>CELEBRITY PROFILES</small><h2>—</h2></div>
+<div class="stat"><small>BOOKING REQUESTS</small><h2>—</h2></div>
+<div class="stat"><small>ACTIVE EVENTS</small><h2>—</h2></div>
+<div class="stat"><small>GALLERY PHOTOS</small><h2>—</h2></div>
+</div>
+
+<section class="panel" id="celebrities">
+<div class="eyebrow">PROFILE MANAGEMENT</div>
+<h2>Add a Celebrity Profile</h2>
+<p>Prepare a profile for publication. Saving and publishing will be activated after the database is connected.</p>
+
+<div class="grid">
+<div class="field">
+<label>CELEBRITY NAME</label>
+<input type="text" placeholder="Enter full name">
+</div>
+<div class="field">
+<label>PROFESSION / CATEGORY</label>
+<select>
+<option>Select category</option>
+<option>Actor</option>
+<option>Musician</option>
+<option>Footballer</option>
+<option>Media Personality</option>
+<option>Influencer</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+
+<div class="field">
+<label>PROFILE PHOTOGRAPH</label>
+<input type="file" accept="image/*">
+</div>
+
+<div class="field">
+<label>SHORT BIOGRAPHY</label>
+<textarea placeholder="Write the celebrity biography..."></textarea>
+</div>
+
+<div class="grid">
+<div class="field">
+<label>LOCATION / REGION</label>
+<input type="text" placeholder="e.g. United Kingdom">
+</div>
+<div class="field">
+<label>PROFILE STATUS</label>
+<select>
+<option>Draft</option>
+<option>Published</option>
+</select>
+</div>
+</div>
+
+<div class="field">
+<label>VERIFIED BADGE</label>
+<select>
+<option>Not verified</option>
+<option>Verified — approval confirmed</option>
+</select>
+</div>
+
+<button type="button" onclick="alert('Profile publishing will be enabled after secure database connection.')">SAVE CELEBRITY PROFILE</button>
+</section>
+
+<section class="panel" id="events">
+<div class="eyebrow">EVENT MANAGEMENT</div>
+<h2>Events & Tickets</h2>
+<p>Create event listings, add event photographs, set ticket categories, dates, venues and prices. These features will be connected to permanent storage in the next development stage.</p>
+<div class="field">
+<label>EVENT TITLE</label>
+<input type="text" placeholder="Enter event title">
+</div>
+<div class="field">
+<label>EVENT DESCRIPTION</label>
+<textarea placeholder="Describe the event..."></textarea>
+</div>
+<button type="button" onclick="alert('Event publishing will be enabled after database connection.')">ADD EVENT</button>
+</section>
+
+<section class="panel" id="bookings">
+<div class="eyebrow">CLIENT ENQUIRIES</div>
+<h2>Booking Requests</h2>
+<p>Your booking enquiries will appear here once the booking form and database are connected.</p>
+<br>
+<span class="status">AWAITING BACKEND CONNECTION</span>
+</section>
+
+<section class="panel" id="gallery">
+<div class="eyebrow">MEDIA MANAGEMENT</div>
+<h2>Photo Gallery</h2>
+<p>Upload celebrity portraits, event photographs and approved promotional images here after secure media storage is connected.</p>
+<br>
+<span class="status">AWAITING STORAGE CONNECTION</span>
+</section>
+
+<footer>VELORA ADMINISTRATION · © 2026 VELORA</footer>
+</main>
+</div>
+</body>
+</html>
