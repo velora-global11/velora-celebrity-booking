@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,8 +72,14 @@ button{font:inherit}
   display:inline-block;background:var(--red);color:white;
   padding:14px 28px;margin-top:24px;border-radius:5px;font-weight:700
 }
+.donate-button{
+  display:inline-block;background:var(--gold);color:var(--navy);
+  padding:14px 28px;margin:24px 0 0 10px;border-radius:5px;
+  font-weight:800;transition:.3s
+}
+.donate-button:hover{background:white;transform:translateY(-3px)}
 .dots{position:absolute;bottom:25px;left:0;right:0;z-index:3;text-align:center}
-.dot{display:inline-block;width:38px;height:4px;background:var(--gold);margin:4px;opacity:.5}
+.dot{display:inline-block;width:38px;height:4px;background:var(--gold);margin:4px;opacity:.5;cursor:pointer}
 .dot.active{background:var(--red);opacity:1;width:65px}
 .marquee{
   background:var(--crimson);border-top:1px solid var(--gold);
@@ -144,6 +149,10 @@ section{padding:75px 5%}
 .cta h2{font-family:"Playfair Display",Georgia,serif;font-size:35px}
 .cta p{margin:15px auto;max-width:600px;line-height:1.8}
 .cta .hero-button{background:white;color:var(--red)}
+.cta .donate-button{
+  background:var(--gold);color:var(--navy);
+  margin-left:10px
+}
 footer{background:#171c28;color:#ddd;padding:55px 5% 25px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}
 footer h3{color:white;margin-bottom:18px}
@@ -151,12 +160,6 @@ footer p,footer a{font-size:14px;line-height:2;color:#bbb}
 footer a:hover{color:var(--gold)}
 .footer-links a{display:block}
 .copyright{text-align:center;border-top:1px solid #ffffff22;margin-top:35px;padding-top:22px;font-size:13px}
-.whatsapp{
-  position:fixed;right:20px;bottom:25px;width:62px;height:62px;
-  border-radius:50%;background:var(--green);color:white;
-  display:grid;place-items:center;font-size:30px;z-index:900;
-  box-shadow:0 5px 18px #0003
-}
 @media(max-width:850px){
  .celebrity-grid{grid-template-columns:repeat(2,1fr)}
  .service-grid{grid-template-columns:repeat(2,1fr)}
@@ -175,6 +178,8 @@ footer a:hover{color:var(--gold)}
  .footer-grid{grid-template-columns:1fr}
  .brand-name{font-size:26px}
  .marquee span{font-size:17px}
+ .hero-button,.donate-button{padding:12px 17px;font-size:13px}
+ .donate-button{margin-left:5px}
 }
 </style>
 </head>
@@ -197,6 +202,7 @@ footer a:hover{color:var(--gold)}
     <a href="#performers">Performers</a>
     <a href="book.html">Book a Celebrity</a>
     <a href="tickets.html">Tickets</a>
+    <a href="donate.html">Donate</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -331,6 +337,7 @@ footer a:hover{color:var(--gold)}
   <h2>Make Your Next Event Extraordinary</h2>
   <p>Tell us about your event and the talent you would love to book.</p>
   <a href="book.html" class="hero-button">REQUEST A BOOKING</a>
+  <a href="donate.html" class="donate-button">SUPPORT A CAUSE</a>
 </div>
 </main>
 
@@ -350,6 +357,7 @@ footer a:hover{color:var(--gold)}
       <a href="performers.html">Performers</a>
       <a href="book.html">Book a Celebrity</a>
       <a href="tickets.html">Tickets</a>
+      <a href="donate.html">Donate</a>
     </div>
     <div>
       <h3>CONTACT</h3>
@@ -361,15 +369,15 @@ footer a:hover{color:var(--gold)}
   <div class="copyright">© 2026 VELORA. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/" aria-label="WhatsApp">●</a>
-
 <script>
 const menuBtn=document.getElementById('menuBtn');
 const nav=document.getElementById('nav');
+
 menuBtn.addEventListener('click',()=>{
   nav.classList.toggle('open');
   menuBtn.textContent=nav.classList.contains('open')?'✕':'☰';
 });
+
 nav.querySelectorAll('a').forEach(link=>{
   link.addEventListener('click',()=>{
     nav.classList.remove('open');
@@ -380,13 +388,16 @@ nav.querySelectorAll('a').forEach(link=>{
 const slides=[...document.querySelectorAll('.hero-slide')];
 const dots=[...document.querySelectorAll('.dot')];
 let current=0;
+
 function showSlide(index){
   slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
   dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
   current=index;
 }
+
 setInterval(()=>showSlide((current+1)%slides.length),5000);
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>showSlide(i)));
 </script>
+
 </body>
 </html>
