@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive Events & Tickets | VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ad0000;--deep:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#252525}
+header{background:var(--red);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}
+header a{color:white;text-decoration:none;font-size:12px}
+.hero{min-height:390px;background:linear-gradient(90deg,rgba(10,17,30,.94),rgba(10,17,30,.45)),url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:65px 8%;color:white}
+.hero-content{max-width:650px}
+.eyebrow{font-size:11px;color:var(--gold);letter-spacing:4px;font-weight:bold}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(38px,6vw,65px);margin:17px 0}
+.hero p{color:#eee;line-height:1.9;max-width:550px;font-size:14px}
+.marquee{background:var(--red);color:white;padding:16px;white-space:nowrap;overflow:hidden;font-size:12px;letter-spacing:3px;font-weight:bold}
+.marquee span{display:inline-block;animation:move 22s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.intro{text-align:center;padding:60px 6% 35px}
+.intro h2{font-size:34px;color:var(--navy);margin:12px 0}
+.intro p{max-width:650px;margin:auto;color:#777;line-height:1.8;font-size:14px}
+.events{padding:25px 7% 75px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.event{background:white;box-shadow:0 8px 28px #00000012;overflow:hidden;border-bottom:3px solid var(--gold)}
+.event img{width:100%;height:210px;object-fit:cover;display:block}
+.event-body{padding:24px}
+.event-tag{color:var(--red);font-size:10px;font-weight:bold;letter-spacing:2px}
+.event h3{font-size:23px;color:var(--navy);margin:12px 0}
+.event p{font-size:13px;line-height:1.8;color:#777;min-height:70px}
+.event a{display:block;margin-top:20px;background:var(--red);color:white;text-decoration:none;text-align:center;padding:14px;font-size:11px;font-weight:bold;letter-spacing:1px}
+.event a:hover{background:var(--gold);color:#111}
+.notice{max-width:900px;margin:0 auto 70px;background:var(--cream);padding:25px;border-left:4px solid var(--gold);font-size:13px;color:#666;line-height:1.8}
+footer{background:var(--navy);color:#bbb;text-align:center;padding:35px 15px;font-size:12px}
+@media(max-width:850px){.events{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.events{grid-template-columns:1fr;padding:20px 6% 55px}.hero{padding:55px 6%;min-height:340px}.notice{margin:0 6% 50px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VELORA</div>
+<a href="index.html">← BACK TO HOME</a>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">EXCLUSIVE ACCESS · UNFORGETTABLE MOMENTS</div>
+<h1>Events & Experiences</h1>
+<p>Discover selected events, premium experiences and exclusive opportunities to connect with global personalities through VELORA.</p>
+</div>
+</section>
+
+<div class="marquee"><span>VELORA ✦ EXCLUSIVE EVENTS ✦ PREMIUM EXPERIENCES ✦ VIP ACCESS ✦ UNFORGETTABLE MOMENTS ✦</span></div>
+
+<section class="intro">
+<div class="eyebrow">THE VELORA EXPERIENCE</div>
+<h2>Discover What's Possible</h2>
+<p>Explore our event categories and send an enquiry to our booking team. Event listings below are illustrative examples, not confirmed events or tickets currently available for sale.</p>
+</section>
+
+<section class="events">
+<article class="event">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85" alt="Live music event">
+<div class="event-body">
+<div class="event-tag">LIVE ENTERTAINMENT</div>
+<h3>Live Music Experiences</h3>
+<p>Explore opportunities for premium live performances and special music experiences.</p>
+<a href="book.html">SEND AN ENQUIRY</a>
+</div>
+</article>
+
+<article class="event">
+<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="Formal gala event">
+<div class="event-body">
+<div class="event-tag">PREMIUM OCCASIONS</div>
+<h3>Gala & Private Events</h3>
+<p>Discover celebrity appearances for elegant celebrations and private occasions.</p>
+<a href="book.html">SEND AN ENQUIRY</a>
+</div>
+</article>
+
+<article class="event">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85" alt="Business conference">
+<div class="event-body">
+<div class="event-tag">BUSINESS & CORPORATE</div>
+<h3>Corporate Experiences</h3>
+<p>Explore guest appearances, speaking opportunities and special corporate events.</p>
+<a href="book.html">SEND AN ENQUIRY</a>
+</div>
+</article>
+
+<article class="event">
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Festival crowd">
+<div class="event-body">
+<div class="event-tag">SPECIAL EXPERIENCES</div>
+<h3>Festivals & Celebrations</h3>
+<p>Make special occasions memorable with carefully arranged entertainment experiences.</p>
+<a href="book.html">SEND AN ENQUIRY</a>
+</div>
+</article>
+
+<article class="event">
+<img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=85" alt="Private celebration">
+<div class="event-body">
+<div class="event-tag">EXCLUSIVE BOOKINGS</div>
+<h3>Private Appearances</h3>
+<p>Submit a request for a personality to attend your selected private occasion.</p>
+<a href="book.html">SEND AN ENQUIRY</a>
+</div>
+</article>
+
+<article class="event">
+<img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85" alt="Luxury event">
+<div class="event-body">
+<div class="event-tag">BESPOKE EXPERIENCES</div>
+<h3>Special Requests</h3>
+<p>Have a unique event in mind? Tell us what you are planning and our team can review it.</p>
+<a href="book.html">MAKE A REQUEST</a>
+</div>
+</article>
+</section>
+
+<div class="notice">
+<strong>Important:</strong> These are sample event categories. No event date, venue, ticket inventory, price or confirmed celebrity appearance is being advertised yet. Availability and any commercial terms must be confirmed by VELORA before payment.
+</div>
+
+<footer>
+VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
+© 2026 VELORA. All Rights Reserved.
+</footer>
+
+</body>
+</html>
