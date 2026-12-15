@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact VELORA | Direct Access to Global Icons</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:#252525}
+header{background:var(--red);padding:18px 6%;display:flex;align-items:center;justify-content:space-between;color:white}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}
+header a{color:white;text-decoration:none;font-size:12px}
+.hero{min-height:340px;background:linear-gradient(90deg,rgba(10,17,30,.94),rgba(10,17,30,.5)),url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:60px 8%;color:white}
+.eyebrow{font-size:11px;color:var(--gold);letter-spacing:4px;font-weight:bold}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:clamp(40px,6vw,62px);margin:15px 0}
+.hero p{color:#eee;font-size:14px;line-height:1.9;max-width:550px}
+.marquee{background:var(--red);color:white;padding:16px;white-space:nowrap;overflow:hidden;font-size:12px;letter-spacing:3px;font-weight:bold}
+.marquee span{display:inline-block;animation:move 22s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+main{padding:70px 8%;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+h2{font-size:32px;color:var(--navy);margin:14px 0 18px}
+p{font-size:14px;line-height:1.9;color:#777}
+.contact-info{background:var(--navy);padding:35px;color:white;border-top:4px solid var(--gold);height:max-content}
+.contact-info h2{color:white}
+.contact-info p{color:#d4d7dd}
+.email{margin-top:25px;padding:20px;background:#1c293d;border-left:3px solid var(--gold)}
+.email small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:9px}
+.email strong{font-size:14px;overflow-wrap:anywhere}
+form{background:var(--cream);padding:35px}
+form h2{margin-top:0}
+.field{margin-bottom:19px}
+label{display:block;font-size:11px;font-weight:bold;color:var(--navy);margin-bottom:8px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #ddd;background:white;font-family:inherit;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:135px;resize:vertical}
+button{width:100%;background:var(--red);color:white;border:0;padding:17px;font-size:12px;font-weight:bold;letter-spacing:2px;cursor:pointer}
+button:hover{background:var(--gold);color:#111}
+.note{font-size:11px;color:#888;margin-top:15px}
+footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-size:12px}
+@media(max-width:750px){main{grid-template-columns:1fr;padding:45px 6%;gap:30px}form{padding:25px}.hero{padding:50px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">VELORA</div>
+<a href="index.html">← BACK TO HOME</a>
+</header>
+
+<section class="hero">
+<div>
+<div class="eyebrow">WE'RE HERE TO HELP</div>
+<h1>Contact VELORA.</h1>
+<p>For celebrity bookings, event enquiries, partnerships and general questions, please contact our team through email.</p>
+</div>
+</section>
+
+<div class="marquee"><span>VELORA ✦ PROFESSIONAL COMMUNICATION ✦ BOOKING ENQUIRIES ✦ EXCLUSIVE ACCESS ✦</span></div>
+
+<main>
+<section class="contact-info">
+<div class="eyebrow">GET IN TOUCH</div>
+<h2>Let's Start a Conversation.</h2>
+<p>Our team welcomes enquiries from clients, event organisers, brands and representatives interested in working with VELORA.</p>
+
+<div class="email">
+<small>OFFICIAL EMAIL</small>
+<strong>EMAIL ADDRESS TO BE ADDED</strong>
+</div>
+
+<p style="margin-top:25px">For booking requests, please include the personality's name, event type, proposed date and location in your message.</p>
+</section>
+
+<form id="contactForm">
+<h2>Send an Enquiry</h2>
+
+<div class="field">
+<label for="name">FULL NAME</label>
+<input id="name" name="name" type="text" placeholder="Your full name" required>
+</div>
+
+<div class="field">
+<label for="email">EMAIL ADDRESS</label>
+<input id="email" name="email" type="email" placeholder="Your email address" required>
+</div>
+
+<div class="field">
+<label for="subject">ENQUIRY TYPE</label>
+<select id="subject" name="subject" required>
+<option value="">Select enquiry type</option>
+<option>Celebrity Booking</option>
+<option>Event Partnership</option>
+<option>Business Enquiry</option>
+<option>General Question</option>
+</select>
+</div>
+
+<div class="field">
+<label for="message">YOUR MESSAGE</label>
+<textarea id="message" name="message" placeholder="Write your enquiry here..." required></textarea>
+</div>
+
+<button type="submit">SUBMIT ENQUIRY</button>
+<p class="note">The enquiry form is a design preview. Message delivery will be activated when the email/backend service is connected.</p>
+</form>
+</main>
+
+<footer>
+VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
+© 2026 VELORA. All Rights Reserved.
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(e){
+e.preventDefault();
+alert('Thank you for contacting VELORA. The enquiry system is not yet connected. Please check back soon.');
+});
+</script>
+</body>
+</html>
