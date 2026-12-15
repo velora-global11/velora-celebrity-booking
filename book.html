@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ad0000">
+<title>Request a Booking | VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#ad0000;
+--crimson:#8b0000;
+--gold:#d5b34a;
+--navy:#14243b;
+--cream:#f7f2ef;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#333}
+a{text-decoration:none;color:inherit}
+header{
+height:106px;background:var(--red);color:white;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 5%;position:relative;z-index:10
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+width:48px;height:48px;background:white;color:var(--red);
+display:grid;place-items:center;font-size:36px;font-weight:bold
+}
+.brand-name{font-family:Georgia,serif;font-size:29px;font-weight:bold}
+.brand-sub{font-family:Georgia,serif;font-size:14px}
+.menu{font-size:34px;background:none;border:0;color:white;cursor:pointer}
+nav{
+display:none;position:absolute;right:5%;top:90px;background:white;
+color:var(--navy);width:220px;border-radius:8px;overflow:hidden;
+box-shadow:0 8px 25px #0003
+}
+nav.open{display:block}
+nav a{display:block;padding:14px 18px;border-bottom:1px solid #eee}
+nav a:hover{color:var(--red);background:#fff5f5}
+
+.booking-hero{
+min-height:250px;padding:55px 20px;
+display:flex;flex-direction:column;justify-content:center;
+align-items:center;text-align:center;color:white;
+background:linear-gradient(#101827df,#101827e8),
+url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.booking-hero small{
+color:var(--gold);font-size:19px;font-weight:700;letter-spacing:5px
+}
+.booking-hero h1{
+font-family:"Playfair Display",Georgia,serif;
+font-size:clamp(34px,5vw,43px);margin:7px 0 14px
+}
+.booking-hero p{
+max-width:650px;line-height:1.8;font-size:17px;color:#eee
+}
+
+.form-area{padding:30px 18px 75px}
+.booking-card{
+max-width:850px;margin:0 auto;background:white;
+border-radius:17px;padding:45px;
+box-shadow:0 5px 30px #0000000c
+}
+.booking-card h2{
+font-family:"Playfair Display",Georgia,serif;
+color:#25446c;font-size:36px;padding-bottom:22px;
+border-bottom:2px solid #edf0f1;margin-bottom:38px
+}
+.field{margin-bottom:34px}
+label{
+display:block;color:#25446c;font-size:16px;
+font-weight:700;margin-bottom:10px
+}
+input,select,textarea{
+width:100%;padding:17px 16px;border:1px solid #d9dfe3;
+border-radius:9px;background:white;color:#555;
+font-family:Poppins,Arial,sans-serif;font-size:17px;
+outline:none;transition:.2s
+}
+input:focus,select:focus,textarea:focus{
+border-color:#25446c;box-shadow:0 0 0 3px #25446c15
+}
+textarea{min-height:175px;resize:vertical}
+input[type="date"]{min-height:60px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.submit{
+width:100%;padding:18px;background:var(--red);
+color:white;border:0;border-radius:7px;
+font-size:17px;font-weight:700;cursor:pointer;
+transition:.2s
+}
+.submit:hover{background:var(--crimson)}
+.notice{
+display:none;margin-top:20px;padding:18px;
+background:#fff4e3;border-left:4px solid var(--gold);
+border-radius:5px;color:#5a4311;line-height:1.7
+}
+.notice.show{display:block}
+.form-note{
+font-size:13px;color:#777;line-height:1.7;margin-top:18px
+}
+footer{
+background:#171c28;color:#ddd;padding:35px 20px;text-align:center
+}
+footer a{color:var(--gold)}
+footer p{font-size:13px;line-height:2}
+
+@media(max-width:600px){
+header{padding:0 19px}
+.booking-hero{min-height:250px;padding:35px 20px}
+.booking-hero small{font-size:16px;letter-spacing:4px}
+.booking-hero p{font-size:14px}
+.form-area{padding:27px 18px 55px}
+.booking-card{padding:30px 26px;border-radius:16px}
+.booking-card h2{font-size:35px}
+.form-row{grid-template-columns:1fr;gap:0}
+label{font-size:15px}
+input,select,textarea{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="brand">
+<span class="logo">◆</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub" style="display:block">Celebrity Booking Platform...</span>
+</span>
+</a>
+<button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="index.html#about">About Us</a>
+<a href="performers.html">Performers</a>
+<a href="book.html">Request a Booking</a>
+<a href="tickets.html">Tickets</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</header>
+
+<section class="booking-hero">
+<small>EXCLUSIVE ACCESS</small>
+<h1>Request a Booking</h1>
+<p>Secure world-class performers, speakers, and celebrities for your next private gala or corporate event. Our specialized handlers ensure flawless execution.</p>
+</section>
+
+<main class="form-area">
+<div class="booking-card">
+<h2>Booking Details</h2>
+
+<form id="bookingForm">
+
+<div class="field">
+<label for="celebrity">SELECT CELEBRITY</label>
+<select id="celebrity" name="celebrity" required>
+<option value="">-- Choose Talent --</option>
+<option value="Featured Performer">Featured Performer</option>
+<option value="Featured Entertainer">Featured Entertainer</option>
+<option value="Featured Speaker">Featured Speaker</option>
+<option value="Other">Other / Not Listed</option>
+</select>
+</div>
+
+<div class="field">
+<label for="date">BOOKING DATE</label>
+<input type="date" id="date" name="booking_date" required>
+</div>
+
+<div class="field">
+<label for="event">EVENT TYPE</label>
+<select id="event" name="event_type" required>
+<option value="">-- Choose Event Type --</option>
+<option>Private Party</option>
+<option>Corporate Event</option>
+<option>Wedding</option>
+<option>Concert / Music Festival</option>
+<option>Birthday Celebration</option>
+<option>Gala / Award Ceremony</option>
+<option>Meet and Greet</option>
+<option>Speaking Engagement</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="description">EVENT DESCRIPTION / REQUIREMENTS</label>
+<textarea id="description" name="description" placeholder="Tell us about the event format, location, and what you expect from the talent..." required></textarea>
+</div>
+
+<div class="field">
+<h2 style="font-size:30px;margin-bottom:25px">Your Information</h2>
+</div>
+
+<div class="form-row">
+<div class="field">
+<label for="name">FULL NAME</label>
+<input type="text" id="name" name="full_name" placeholder="Enter your full name" required>
+</div>
+
+<div class="field">
+<label for="email">EMAIL ADDRESS</label>
+<input type="email" id="email" name="email" placeholder="Enter your email" required>
+</div>
+</div>
+
+<div class="field">
+<label for="phone">PHONE NUMBER</label>
+<input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+</div>
+
+<div class="field">
+<label for="country">EVENT COUNTRY / LOCATION</label>
+<input type="text" id="country" name="location" placeholder="City and country" required>
+</div>
+
+<button type="submit" class="submit">SUBMIT BOOKING REQUEST</button>
+
+<div class="notice" id="notice">
+<strong>Booking form demonstration.</strong><br>
+Your details have been validated in this preview, but no booking has been sent or stored yet. The secure booking submission system will be connected in the next development stage.
+</div>
+
+<p class="form-note">
+Submitting a booking request does not confirm celebrity availability or guarantee a booking. All requests are subject to availability and confirmation.
+</p>
+
+</form>
+</div>
+</main>
+
+<footer>
+<p><strong style="font-family:Georgia,serif;font-size:23px;color:white">VELORA</strong></p>
+<p>Direct Access to Global Icons.</p>
+<p>© 2026 VELORA. All Rights Reserved.</p>
+<p><a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></p>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+
+menuBtn.addEventListener('click',()=>{
+nav.classList.toggle('open');
+menuBtn.textContent=nav.classList.contains('open')?'✕':'☰';
+});
+
+nav.querySelectorAll('a').forEach(a=>{
+a.addEventListener('click',()=>{
+nav.classList.remove('open');
+menuBtn.textContent='☰';
+});
+});
+
+const dateInput=document.getElementById('date');
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
+.toISOString().split('T')[0];
+dateInput.min=localDate;
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+if(!this.reportValidity())return;
+document.getElementById('notice').classList.add('show');
+document.getElementById('notice').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+
+</body>
+</html>
