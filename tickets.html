@@ -1,137 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exclusive Events & Tickets | VELORA</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ad0000">
+<title>Premium Event Tickets | VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ad0000;--deep:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--green:#21865f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;color:#252525}
-header{background:var(--red);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}
-header a{color:white;text-decoration:none;font-size:12px}
-.hero{min-height:390px;background:linear-gradient(90deg,rgba(10,17,30,.94),rgba(10,17,30,.45)),url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:65px 8%;color:white}
-.hero-content{max-width:650px}
-.eyebrow{font-size:11px;color:var(--gold);letter-spacing:4px;font-weight:bold}
-h1,h2,h3{font-family:'Playfair Display',serif}
-h1{font-size:clamp(38px,6vw,65px);margin:17px 0}
-.hero p{color:#eee;line-height:1.9;max-width:550px;font-size:14px}
-.marquee{background:var(--red);color:white;padding:16px;white-space:nowrap;overflow:hidden;font-size:12px;letter-spacing:3px;font-weight:bold}
-.marquee span{display:inline-block;animation:move 22s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.intro{text-align:center;padding:60px 6% 35px}
-.intro h2{font-size:34px;color:var(--navy);margin:12px 0}
-.intro p{max-width:650px;margin:auto;color:#777;line-height:1.8;font-size:14px}
-.events{padding:25px 7% 75px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.event{background:white;box-shadow:0 8px 28px #00000012;overflow:hidden;border-bottom:3px solid var(--gold)}
-.event img{width:100%;height:210px;object-fit:cover;display:block}
-.event-body{padding:24px}
-.event-tag{color:var(--red);font-size:10px;font-weight:bold;letter-spacing:2px}
-.event h3{font-size:23px;color:var(--navy);margin:12px 0}
-.event p{font-size:13px;line-height:1.8;color:#777;min-height:70px}
-.event a{display:block;margin-top:20px;background:var(--red);color:white;text-decoration:none;text-align:center;padding:14px;font-size:11px;font-weight:bold;letter-spacing:1px}
-.event a:hover{background:var(--gold);color:#111}
-.notice{max-width:900px;margin:0 auto 70px;background:var(--cream);padding:25px;border-left:4px solid var(--gold);font-size:13px;color:#666;line-height:1.8}
-footer{background:var(--navy);color:#bbb;text-align:center;padding:35px 15px;font-size:12px}
-@media(max-width:850px){.events{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){.events{grid-template-columns:1fr;padding:20px 6% 55px}.hero{padding:55px 6%;min-height:340px}.notice{margin:0 6% 50px}}
+body{font-family:'DM Sans',Arial,sans-serif;background:#f5f6f7;color:var(--navy)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+header{height:106px;background:var(--red);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 19px;position:sticky;top:0;z-index:1000;box-shadow:0 3px 12px #0002}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:48px;height:48px;background:white;color:var(--red);display:grid;place-items:center;font-size:36px}
+.brand-name{font:bold 29px Georgia,serif}
+.brand-sub{display:block;font:14px Georgia,serif;margin-top:3px}
+.menu{background:none;border:0;color:white;font-size:34px;cursor:pointer}
+nav{display:none;position:absolute;right:18px;top:90px;width:230px;background:white;color:var(--navy);box-shadow:0 8px 25px #0003;border-radius:8px;overflow:hidden}
+nav.open{display:block}
+nav a{display:block;padding:14px 18px;border-bottom:1px solid #eee}
+.hero{min-height:250px;padding:18px 20px 42px;background:linear-gradient(90deg,#101827ed,#101827c9),url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;text-align:center;display:flex;align-items:center;justify-content:center}
+.eyebrow{color:var(--gold);font-size:18px;font-weight:800;letter-spacing:4px}
+h1{font:clamp(32px,6vw,43px) 'Playfair Display',Georgia,serif;margin:5px 0 12px}
+.hero p{font-size:clamp(15px,3.5vw,21px);line-height:1.55}
+main{padding:70px 18px 75px}
+.filters{max-width:1050px;margin:0 auto 72px;background:var(--navy);border-radius:30px;padding:38px 36px;box-shadow:0 16px 35px #10182720;color:white}
+.field{margin-bottom:25px}
+label{display:block;color:var(--gold);font-size:17px;font-weight:800;letter-spacing:1px;margin-bottom:13px}
+.search{display:flex;align-items:center;background:#202d42;border:1px solid #344157;border-radius:12px;overflow:hidden;min-height:72px}
+.search-icon{width:60px;flex-shrink:0;text-align:center;color:var(--gold);font-size:27px;border-right:1px solid #344157}
+.search input{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:18px 28px;color:white;font-size:17px}
+.search input::placeholder{color:#aab4c3}
+select{width:100%;height:73px;padding:0 26px;border:1px solid #344157;border-radius:12px;background:#202d42;color:white;font-size:17px;outline:0}
+.filter-btn{width:100%;height:74px;border:0;border-radius:45px;background:#e5ad1d;color:white;font-size:21px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.events{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr;gap:28px}
+.event{background:white;border-radius:30px;overflow:hidden;box-shadow:0 8px 28px #00000012}
+.photo{height:330px;position:relative;background:#202d42}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:24px;top:22px;background:var(--navy);color:var(--gold);border:1px solid #75622e;border-radius:28px;padding:12px 20px;font-size:16px;font-weight:800;letter-spacing:1px}
+.price{position:absolute;right:22px;bottom:22px;background:#e5ad1d;color:white;border-radius:40px;padding:14px 25px;font-size:22px;font-weight:800}
+.details{padding:32px 36px 36px}
+h2{font-size:27px;line-height:1.35;margin-bottom:22px;color:#111b2e;font-weight:800}
+.meta{display:flex;align-items:center;gap:13px;color:#77808d;font-size:18px;margin:14px 0}
+.meta-icon{color:#b69a55;font-size:23px;width:24px}
+.description{font-size:18px;line-height:1.8;color:#626c79;margin:36px 0 22px}
+.available{display:inline-flex;align-items:center;gap:10px;background:#e5f3ed;color:var(--green);border-radius:12px;padding:13px 18px;font-size:17px;font-weight:800;margin-bottom:22px}
+.available:before{content:"";width:12px;height:12px;background:var(--green);border-radius:50%}
+.book{display:block;text-align:center;background:var(--navy);border:2px solid var(--gold);border-radius:45px;color:white;padding:17px 20px;font-size:21px;font-weight:800}
+.empty{display:none;text-align:center;background:white;padding:35px;border-radius:15px;color:#687385}
+.demo{max-width:1050px;margin:30px auto 0;color:#77808d;font-size:12px;line-height:1.6;text-align:center}
+.back{position:fixed;left:20px;bottom:22px;width:60px;height:60px;background:#e5ad1d;color:white;border:0;border-radius:12px;font-size:30px;z-index:800;cursor:pointer}
+footer{background:var(--navy);color:#ddd;text-align:center;padding:32px 15px;font-size:13px;line-height:2}
+footer strong{font:bold 25px Georgia,serif;color:white}
+@media(min-width:850px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:260px}.details{padding:26px}.description{font-size:15px;margin:25px 0 18px}.meta{font-size:15px}}
+@media(max-width:560px){main{padding:72px 18px 60px}.filters{padding:38px 36px;border-radius:30px;margin-bottom:72px}.events{gap:24px}.event{border-radius:29px}.photo{height:330px}.details{padding:32px 36px 36px}.meta{font-size:18px}.description{font-size:18px;margin:36px 0 22px}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">VELORA</div>
-<a href="index.html">← BACK TO HOME</a>
+<a href="index.html" class="brand">
+<span class="logo">◆</span>
+<span><span class="brand-name">VELORA</span><span class="brand-sub">Celebrity Booking Platform...</span></span>
+</a>
+<button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="performers.html">Performers</a>
+<a href="tickets.html">View Roster</a>
+<a href="book.html">Book a Celebrity</a>
+<a href="contact.html">Contact</a>
+</nav>
 </header>
 
 <section class="hero">
-<div class="hero-content">
-<div class="eyebrow">EXCLUSIVE ACCESS · UNFORGETTABLE MOMENTS</div>
-<h1>Events & Experiences</h1>
-<p>Discover selected events, premium experiences and exclusive opportunities to connect with global personalities through VELORA.</p>
+<div>
+<div class="eyebrow">EXCLUSIVE ACCESS</div>
+<h1>Premium Event Tickets</h1>
+<p>Book secure tickets for the most anticipated corporate events, concerts, private performances, and exclusive fan meets worldwide.</p>
 </div>
 </section>
 
-<div class="marquee"><span>VELORA ✦ EXCLUSIVE EVENTS ✦ PREMIUM EXPERIENCES ✦ VIP ACCESS ✦ UNFORGETTABLE MOMENTS ✦</span></div>
-
-<section class="intro">
-<div class="eyebrow">THE VELORA EXPERIENCE</div>
-<h2>Discover What's Possible</h2>
-<p>Explore our event categories and send an enquiry to our booking team. Event listings below are illustrative examples, not confirmed events or tickets currently available for sale.</p>
+<main>
+<section class="filters">
+<div class="field">
+<label for="search">⌕ SEARCH EVENTS / VENUES</label>
+<div class="search">
+<span class="search-icon">⌕</span>
+<input id="search" type="search" placeholder="Type event name or venue...">
+</div>
+</div>
+<div class="field">
+<label for="category">♧ EVENT CATEGORY</label>
+<select id="category">
+<option value="">-- All Categories --</option>
+<option value="conference">Conference</option>
+<option value="concert">Concert</option>
+<option value="vip">VIP Experience</option>
+</select>
+</div>
+<button class="filter-btn" id="filterBtn">⚲ &nbsp; FILTER TICKETS</button>
 </section>
 
 <section class="events">
-<article class="event">
-<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85" alt="Live music event">
-<div class="event-body">
-<div class="event-tag">LIVE ENTERTAINMENT</div>
-<h3>Live Music Experiences</h3>
-<p>Explore opportunities for premium live performances and special music experiences.</p>
-<a href="book.html">SEND AN ENQUIRY</a>
+<article class="event" data-search="global tech summit keynote vip dinner javits center new york golden circle" data-category="conference">
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=85" alt="Live event performance">
+<span class="tag">GOLDEN CIRCLE</span>
+<span class="price">$1,950</span>
+</div>
+<div class="details">
+<h2>Global Tech Summit Keynote &amp; VIP Dinner</h2>
+<div class="meta"><span class="meta-icon">▢</span>Sep 20, 2026</div>
+<div class="meta"><span class="meta-icon">♧</span>Javits Center, New York</div>
+<p class="description">Full conference VIP delegate pass, reserved keynote seating, and private networking dinner with celebrity speakers.</p>
+<div class="available">49 Tickets Available</div>
+<a class="book" href="book.html">BOOK TICKET</a>
 </div>
 </article>
 
-<article class="event">
-<img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="Formal gala event">
-<div class="event-body">
-<div class="event-tag">PREMIUM OCCASIONS</div>
-<h3>Gala & Private Events</h3>
-<p>Discover celebrity appearances for elegant celebrations and private occasions.</p>
-<a href="book.html">SEND AN ENQUIRY</a>
+<article class="event" data-search="world pop tour backstage pass wembley stadium london concert backstage" data-category="concert">
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85" alt="Singer performing live">
+<span class="tag">BACKSTAGE PASS</span>
+<span class="price">$2,500</span>
 </div>
-</article>
-
-<article class="event">
-<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85" alt="Business conference">
-<div class="event-body">
-<div class="event-tag">BUSINESS & CORPORATE</div>
-<h3>Corporate Experiences</h3>
-<p>Explore guest appearances, speaking opportunities and special corporate events.</p>
-<a href="book.html">SEND AN ENQUIRY</a>
-</div>
-</article>
-
-<article class="event">
-<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Festival crowd">
-<div class="event-body">
-<div class="event-tag">SPECIAL EXPERIENCES</div>
-<h3>Festivals & Celebrations</h3>
-<p>Make special occasions memorable with carefully arranged entertainment experiences.</p>
-<a href="book.html">SEND AN ENQUIRY</a>
-</div>
-</article>
-
-<article class="event">
-<img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=85" alt="Private celebration">
-<div class="event-body">
-<div class="event-tag">EXCLUSIVE BOOKINGS</div>
-<h3>Private Appearances</h3>
-<p>Submit a request for a personality to attend your selected private occasion.</p>
-<a href="book.html">SEND AN ENQUIRY</a>
-</div>
-</article>
-
-<article class="event">
-<img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85" alt="Luxury event">
-<div class="event-body">
-<div class="event-tag">BESPOKE EXPERIENCES</div>
-<h3>Special Requests</h3>
-<p>Have a unique event in mind? Tell us what you are planning and our team can review it.</p>
-<a href="book.html">MAKE A REQUEST</a>
+<div class="details">
+<h2>World Pop Tour Backstage Pass</h2>
+<div class="meta"><span class="meta-icon">▢</span>Jul 15, 2026</div>
+<div class="meta"><span class="meta-icon">♧</span>Wembley Stadium, London</div>
+<p class="description">Exclusive backstage meet-and-greet pass, signed merch package, Golden Circle pit access, and private hospitality lounge.</p>
+<div class="available">40 Tickets Available</div>
+<a class="book" href="book.html">BOOK TICKET</a>
 </div>
 </article>
 </section>
 
-<div class="notice">
-<strong>Important:</strong> These are sample event categories. No event date, venue, ticket inventory, price or confirmed celebrity appearance is being advertised yet. Availability and any commercial terms must be confirmed by VELORA before payment.
-</div>
+<div class="empty" id="empty">No matching events found. Try another search.</div>
+<p class="demo">DEMO LISTINGS — Event details, dates, prices and ticket availability are sample information for demonstration only. These details will be updated through the VELORA Admin Dashboard.</p>
+</main>
 
-<footer>
-VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
-© 2026 VELORA. All Rights Reserved.
-</footer>
+<button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<footer><strong>VELORA</strong><br>DIRECT ACCESS TO GLOBAL ICONS.<br>© 2026 VELORA. All Rights Reserved.</footer>
 
+<script>
+const menu=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menu.onclick=()=>{nav.classList.toggle('open');menu.textContent=nav.classList.contains('open')?'✕':'☰'};
+
+const search=document.getElementById('search');
+const category=document.getElementById('category');
+const cards=[...document.querySelectorAll('.event')];
+const empty=document.getElementById('empty');
+
+function filterEvents(){
+ const q=search.value.toLowerCase().trim();
+ const c=category.value;
+ let count=0;
+ cards.forEach(card=>{
+  const show=card.dataset.search.includes(q)&&(!c||card.dataset.category===c);
+  card.style.display=show?'':'none';
+  if(show)count++;
+ });
+ empty.style.display=count?'none':'block';
+}
+document.getElementById('filterBtn').onclick=filterEvents;
+search.addEventListener('input',filterEvents);
+category.addEventListener('change',filterEvents);
+</script>
 </body>
 </html>
