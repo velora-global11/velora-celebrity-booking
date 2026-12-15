@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ad0000">
+<title>Charity & Giving | VELORA</title>
+<meta name="description" content="Support charitable causes through VELORA Charity & Giving.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#ad0000;
+--crimson:#8b0000;
+--gold:#d5b34a;
+--navy:#101827;
+--cream:#f7f2ef;
+--white:#fff;
+--green:#21865f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#26364c}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.topbar{
+height:90px;background:var(--red);color:white;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 5%;position:sticky;top:0;z-index:1000;
+box-shadow:0 3px 12px #0002
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+width:43px;height:43px;background:white;color:var(--red);
+display:grid;place-items:center;font-size:31px;font-weight:bold
+}
+.brand-name{font-family:Georgia,serif;font-size:27px;font-weight:bold}
+.brand-sub{font-family:Georgia,serif;font-size:12px}
+.back-link{font-size:14px;font-weight:700}
+.hero{
+min-height:480px;display:grid;place-items:center;text-align:center;
+padding:70px 20px;color:white;
+background:linear-gradient(90deg,#101827e8,#101827b5),
+url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1800&q=85') center/cover
+}
+.hero small,.kicker{color:var(--gold);font-weight:800;letter-spacing:3px}
+.hero h1{
+font-family:"Playfair Display",Georgia,serif;
+font-size:clamp(42px,7vw,68px);margin:18px 0
+}
+.hero p{max-width:760px;line-height:1.9;margin:auto;color:#f1eeee}
+.hero .tagline{font-size:22px;color:var(--gold);font-weight:700;margin-bottom:15px}
+section{padding:75px 6%}
+.section-title{
+font-family:"Playfair Display",Georgia,serif;
+font-size:clamp(29px,4vw,42px);color:var(--crimson);margin:12px 0 22px
+}
+.intro{text-align:center;max-width:900px;margin:auto;line-height:1.9}
+.children{
+display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+background:white
+}
+.children img{width:100%;height:370px;object-fit:cover;border-radius:12px}
+.children p{line-height:1.9;color:#666;margin:12px 0}
+.partner{text-align:center;background:var(--navy);color:white}
+.partner .section-title{color:white}
+.partner-card{
+max-width:650px;margin:30px auto 0;padding:35px;
+background:#ffffff12;border:1px solid #d5b34a66;border-radius:12px
+}
+.partner-card h3{color:var(--gold);font-size:25px;margin-bottom:12px}
+.impact-grid{
+display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:35px
+}
+.impact-card{
+background:white;padding:28px 22px;border-radius:12px;
+border-bottom:4px solid var(--gold);box-shadow:0 5px 20px #0000000b
+}
+.impact-card .icon{font-size:35px;margin-bottom:15px}
+.impact-card h3{color:var(--crimson);margin-bottom:10px}
+.impact-card p{font-size:14px;line-height:1.8;color:#666}
+.donation-section{background:#eee8e3}
+.donation-wrap{
+max-width:850px;margin:auto;background:white;border-radius:16px;
+padding:35px;box-shadow:0 8px 35px #00000012
+}
+.donation-wrap h2{
+font-family:"Playfair Display",Georgia,serif;
+font-size:34px;color:var(--crimson);margin-bottom:8px
+}
+.step{margin-top:28px}
+.step h3{color:var(--navy);font-size:17px;margin-bottom:15px}
+.cause-grid,.amount-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
+.choice{
+border:1px solid #ddd;background:white;padding:14px;
+border-radius:7px;cursor:pointer;text-align:center;font-weight:600;
+color:var(--navy)
+}
+.choice.selected{
+background:var(--red);color:white;border-color:var(--red)
+}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select{
+width:100%;padding:14px;border:1px solid #ddd;border-radius:6px;
+background:white;color:#26364c
+}
+.custom-amount{margin-top:14px;display:none}
+.payment-box{
+display:none;margin-top:22px;background:#f7f2ef;
+border:1px solid #e4d6c5;border-radius:10px;padding:22px
+}
+.payment-box.show{display:block}
+.payment-box h3{color:var(--crimson);margin-bottom:15px}
+.account{
+background:white;padding:15px;border-radius:7px;margin:12px 0;
+overflow-wrap:anywhere
+}
+.account strong{display:block;color:var(--navy);margin-bottom:5px}
+.account p{font-size:14px;line-height:1.8;color:#555}
+.copy-btn{
+border:0;background:var(--navy);color:white;padding:9px 13px;
+border-radius:5px;margin-top:10px;cursor:pointer;font-size:12px
+}
+.notice{
+background:#fff8e6;border-left:4px solid var(--gold);
+padding:14px;margin-top:16px;font-size:13px;line-height:1.8
+}
+.submit-btn{
+width:100%;padding:16px;background:var(--red);color:white;
+border:0;border-radius:6px;font-weight:800;cursor:pointer;margin-top:25px
+}
+.submit-btn:hover{background:var(--crimson)}
+.status{display:none;margin-top:18px;padding:15px;background:#edf8f1;
+border:1px solid #b8dfc5;border-radius:7px;line-height:1.7}
+footer{background:#171c28;color:#ccc;padding:40px 6%;text-align:center}
+footer a{color:var(--gold)}
+@media(max-width:800px){
+.impact-grid{grid-template-columns:repeat(2,1fr)}
+.children{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+.topbar{padding:0 17px;height:78px}
+.brand-name{font-size:23px}
+.back-link{font-size:12px}
+section{padding:55px 18px}
+.impact-grid{grid-template-columns:1fr}
+.cause-grid,.amount-grid{grid-template-columns:repeat(2,1fr)}
+.donation-wrap{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<a href="index.html" class="brand">
+<span class="brand-mark">◆</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub" style="display:block">CHARITY & GIVING</span>
+</span>
+</a>
+<a href="index.html" class="back-link">← BACK HOME</a>
+</header>
+
+<main>
+
+<div class="hero">
+<div>
+<small>CHARITY & GIVING</small>
+<h1>Make a Difference</h1>
+<div class="tagline">Give Hope. Give Today.</div>
+<p>Support a Cause That Matters. We aim to support charitable efforts providing medical care, food and education to children and families in need.</p>
+<p style="margin-top:18px">Every contribution matters. No donation is too small.</p>
+</div>
+</div>
+
+<section>
+<div class="intro">
+<div class="kicker">A BETTER TOMORROW</div>
+<h2 class="section-title">Your Donation Can Change a Life</h2>
+<p>Your donation can help provide urgent medical treatment to a child, support a child's education, or give a family access to basic necessities. Choose a cause that matters to you and make a contribution.</p>
+</div>
+</section>
+
+<section class="children">
+<div>
+<img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=85" alt="Children receiving support">
+</div>
+<div>
+<div class="kicker">CHILDREN WHO NEED YOUR SUPPORT</div>
+<h2 class="section-title">Every Child Deserves Hope</h2>
+<p>Some children supported by charitable initiatives may face serious health conditions and need financial assistance for medical treatment.</p>
+<p>Your support can help provide access to treatment, medication and hospital care, subject to the needs and eligibility of the supported beneficiaries.</p>
+<p>Help give children and families a better opportunity for a brighter future.</p>
+</div>
+</section>
+
+<section class="partner">
+<div class="kicker">TRUSTED ORGANIZATIONS</div>
+<h2 class="section-title">OUR CHARITY PARTNERS</h2>
+<p>We aim to work with charitable organizations committed to creating meaningful and lasting change. Donors can choose the charity or cause they would personally like to support.</p>
+<div class="partner-card">
+<h3>Global Heart & Health</h3>
+<p>Charity partner information and beneficiary details will be published here once independently verified.</p>
+</div>
+</section>
+
+<section>
+<div class="intro">
+<div class="kicker">YOUR KINDNESS MATTERS</div>
+<h2 class="section-title">Donations Make an Impact</h2>
+</div>
+<div class="impact-grid">
+<div class="impact-card">
+<div class="icon">❤️</div>
+<h3>Medical Care</h3>
+<p>Help children and families access medical treatment, medication and healthcare.</p>
+</div>
+<div class="impact-card">
+<div class="icon">📚</div>
+<h3>Education</h3>
+<p>Help provide children with educational opportunities and resources to learn and grow.</p>
+</div>
+<div class="impact-card">
+<div class="icon">🍲</div>
+<h3>Food & Basic Needs</h3>
+<p>Help provide nourishing food, drinking water, clothing and safe shelter.</p>
+</div>
+<div class="impact-card">
+<div class="icon">🤝</div>
+<h3>Emergency Support</h3>
+<p>Help families facing urgent and unexpected needs get essential assistance.</p>
+</div>
+</div>
+</section>
+
+<section class="donation-section" id="donate">
+<div class="donation-wrap">
+<div class="kicker">MAKE A CONTRIBUTION</div>
+<h2>Give Hope. Give Today.</h2>
+<p style="color:#777;line-height:1.8">Choose a cause, select your donation amount and payment method.</p>
+
+<form id="donationForm">
+
+<div class="step">
+<h3>1. Select a Cause</h3>
+<div class="cause-grid">
+<button type="button" class="choice selected" data-cause="General Fund">General Fund</button>
+<button type="button" class="choice" data-cause="Medical Care">Medical Care</button>
+<button type="button" class="choice" data-cause="Education">Education</button>
+<button type="button" class="choice" data-cause="Food & Basic Needs">Food & Basic Needs</button>
+<button type="button" class="choice" data-cause="Emergency Support">Emergency Support</button>
+</div>
+<input type="hidden" id="cause" value="General Fund">
+</div>
+
+<div class="step">
+<h3>2. Select Amount (USD)</h3>
+<div class="amount-grid">
+<button type="button" class="choice amount selected" data-amount="25">$25</button>
+<button type="button" class="choice amount" data-amount="50">$50</button>
+<button type="button" class="choice amount" data-amount="100">$100</button>
+<button type="button" class="choice amount" data-amount="250">$250</button>
+<button type="button" class="choice amount" data-amount="500">$500</button>
+<button type="button" class="choice amount" data-amount="custom">Custom</button>
+</div>
+<input type="hidden" id="amount" value="25">
+<div class="custom-amount field" id="customAmount">
+<label for="customValue">Enter custom amount in USD</label>
+<input type="number" id="customValue" min="1" step="0.01" placeholder="Enter amount">
+</div>
+</div>
+
+<div class="step">
+<h3>3. Your Details</h3>
+<div class="field">
+<label for="fullName">FULL NAME *</label>
+<input id="fullName" type="text" required autocomplete="name" placeholder="Enter your full name">
+</div>
+<div class="field">
+<label for="email">EMAIL ADDRESS *</label>
+<input id="email" type="email" required autocomplete="email" placeholder="Enter your email address">
+</div>
+</div>
+
+<div class="step">
+<h3>4. Choose Payment Method</h3>
+<div class="field">
+<label for="paymentMethod">PAYMENT METHOD *</label>
+<select id="paymentMethod" required>
+<option value="">Select payment method</option>
+<option value="GBP">Bank Transfer — GBP</option>
+<option value="EUR">Bank Transfer — EUR</option>
+<option value="USD">Bank Transfer — USD</option>
+<option value="TRC20">USDT — TRC20</option>
+<option value="ERC20">USDT — ERC20</option>
+<option value="BTC">Bitcoin — BTC</option>
+</select>
+</div>
+</div>
+
+<div class="payment-box" id="paymentBox">
+<h3 id="paymentTitle">Payment Details</h3>
+<div id="paymentDetails"></div>
+<div class="notice">
+<strong>Important:</strong> These are the guardian's designated receiving account details. Confirm the recipient name and currency or network before sending. For cryptocurrency, use only the selected network.
+</div>
+</div>
+
+<button type="submit" class="submit-btn">DONATE NOW</button>
+
+<div class="status" id="statusMessage">
+<strong>Payment instructions displayed.</strong>
+Please complete your transfer using the details above. This website currently does not submit or store donation records or payment screenshots. Keep your payment receipt and contact the charity administrator through the official contact channel once one is published.
+</div>
+
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 VELORA. All Rights Reserved.</p>
+<p style="margin-top:10px">Charity & Giving | <a href="index.html">Return to VELORA</a></p>
+<p style="font-size:12px;margin-top:12px">Please verify the recipient and charity information before making a donation.</p>
+</footer>
+
+<script>
+const causeButtons=document.querySelectorAll('[data-cause]');
+const amountButtons=document.querySelectorAll('[data-amount]');
+const causeInput=document.getElementById('cause');
+const amountInput=document.getElementById('amount');
+const customAmount=document.getElementById('customAmount');
+const customValue=document.getElementById('customValue');
+const paymentMethod=document.getElementById('paymentMethod');
+const paymentBox=document.getElementById('paymentBox');
+const paymentTitle=document.getElementById('paymentTitle');
+const paymentDetails=document.getElementById('paymentDetails');
+
+causeButtons.forEach(button=>{
+button.addEventListener('click',()=>{
+causeButtons.forEach(item=>item.classList.remove('selected'));
+button.classList.add('selected');
+causeInput.value=button.dataset.cause;
+});
+});
+
+amountButtons.forEach(button=>{
+button.addEventListener('click',()=>{
+amountButtons.forEach(item=>item.classList.remove('selected'));
+button.classList.add('selected');
+amountInput.value=button.dataset.amount;
+customAmount.style.display=button.dataset.amount==='custom'?'block':'none';
+});
+});
+
+const accounts={
+GBP:{
+title:'GBP Bank Transfer — Guardian Account',
+html:`
+<div class="account">
+<strong>Account Name</strong><p>onyedikachi solomon chinwendu</p>
+<strong>Account Number</strong><p>44595240</p>
+<strong>Bank Name</strong><p>Clear Junction Limited</p>
+<strong>Sort Code</strong><p>04-13-07</p>
+<strong>Bank Address</strong><p>4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</p>
+</div>`
+},
+EUR:{
+title:'EUR Bank Transfer — Guardian Account',
+html:`
+<div class="account">
+<strong>Account Name</strong><p>onyedikachi solomon chinwendu</p>
+<strong>Bank Name</strong><p>Clear Junction Limited</p>
+<strong>SWIFT Code</strong><p>CLJUGB21XXX</p>
+<strong>IBAN</strong><p>GB77CLJU04130744595240</p>
+<strong>Bank Address</strong><p>4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</p>
+</div>`
+},
+USD:{
+title:'USD Bank Transfer — Guardian Account',
+html:`
+<div class="account">
+<strong>Account Name</strong><p>onyedikachi solomon chinwendu</p>
+<strong>Account Number</strong><p>219117296837</p>
+<strong>Bank Name</strong><p>Lead</p>
+<strong>ACH Routing</strong><p>101019644</p>
+<strong>Wire Routing</strong><p>101019644</p>
+<strong>Account Type</strong><p>Checking</p>
+<strong>Bank Address</strong><p>1801 Main St., Kansas City, MO 64108</p>
+</div>`
+},
+TRC20:{
+title:'USDT — TRC20 Network',
+html:`
+<div class="account">
+<strong>Asset</strong><p>USDT (Tether)</p>
+<strong>Network</strong><p>TRON — TRC20</p>
+<strong>Guardian Wallet Address</strong>
+<p id="walletAddress">TMEwKtpjxcq4TKtEN7xDpJ49fbFKvuz5dM</p>
+<button type="button" class="copy-btn" data-copy="TMEwKtpjxcq4TKtEN7xDpJ49fbFKvuz5dM">COPY WALLET ADDRESS</button>
+</div>`
+},
+ERC20:{
+title:'USDT — ERC20 Network',
+html:`
+<div class="account">
+<strong>Asset</strong><p>USDT (Tether)</p>
+<strong>Network</strong><p>Ethereum — ERC20</p>
+<strong>Guardian Wallet Address</strong>
+<p>0x79759C3f88542DE20f94186789A68a5Cd9B0A57A</p>
+<button type="button" class="copy-btn" data-copy="0x79759C3f88542DE20f94186789A68a5Cd9B0A57A">COPY WALLET ADDRESS</button>
+</div>`
+},
+BTC:{
+title:'Bitcoin — BTC Network',
+html:`
+<div class="account">
+<strong>Asset</strong><p>Bitcoin (BTC)</p>
+<strong>Network</strong><p>Bitcoin</p>
+<strong>Guardian Wallet Address</strong>
+<p>bc1q6ju5dhvjhcuklj5l6e6vkc3grjlvy6up708p02</p>
+<button type="button" class="copy-btn" data-copy="bc1q6ju5dhvjhcuklj5l6e6vkc3grjlvy6up708p02">COPY WALLET ADDRESS</button>
+</div>`
+}
+};
+
+paymentMethod.addEventListener('change',()=>{
+const selected=accounts[paymentMethod.value];
+if(!selected){
+paymentBox.classList.remove('show');
+return;
+}
+paymentTitle.textContent=selected.title;
+paymentDetails.innerHTML=selected.html;
+paymentBox.classList.add('show');
+});
+
+document.addEventListener('click',async event=>{
+const button=event.target.closest('[data-copy]');
+if(!button)return;
+const value=button.dataset.copy;
+try{
+await navigator.clipboard.writeText(value);
+button.textContent='COPIED!';
+}catch(error){
+button.textContent='COPY NOT AVAILABLE';
+}
+});
+
+document.getElementById('donationForm').addEventListener('submit',event=>{
+event.preventDefault();
+
+const method=paymentMethod.value;
+const amount=amountInput.value==='custom'?customValue.value:amountInput.value;
+
+if(!method){
+alert('Please select a payment method.');
+return;
+}
+if(amountInput.value==='custom'&&(!amount||Number(amount)<=0)){
+alert('Please enter a valid donation amount.');
+return;
+}
+
+if(!paymentBox.classList.contains('show')){
+alert('Please select a payment method to view payment details.');
+return;
+}
+
+document.getElementById('statusMessage').style.display='block';
+document.getElementById('statusMessage').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+
+</body>
+</html>
