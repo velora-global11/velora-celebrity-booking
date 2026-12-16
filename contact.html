@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ad0000">
 <title>Contact VELORA | Direct Access to Global Icons</title>
+<meta name="description" content="Contact VELORA for celebrity bookings, event enquiries, partnerships and general questions.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
@@ -29,6 +32,8 @@ p{font-size:14px;line-height:1.9;color:#777}
 .email{margin-top:25px;padding:20px;background:#1c293d;border-left:3px solid var(--gold)}
 .email small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:9px}
 .email strong{font-size:14px;overflow-wrap:anywhere}
+.email a{color:white;text-decoration:none}
+.email a:hover{color:var(--gold)}
 form{background:var(--cream);padding:35px}
 form h2{margin-top:0}
 .field{margin-bottom:19px}
@@ -38,8 +43,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 textarea{min-height:135px;resize:vertical}
 button{width:100%;background:var(--red);color:white;border:0;padding:17px;font-size:12px;font-weight:bold;letter-spacing:2px;cursor:pointer}
 button:hover{background:var(--gold);color:#111}
+button:disabled{opacity:.65;cursor:not-allowed}
 .note{font-size:11px;color:#888;margin-top:15px}
-footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-size:12px}
+.notice{display:none;margin-top:18px;padding:15px;line-height:1.7;font-size:13px;border-left:4px solid var(--gold)}
+.notice.show{display:block}
+.notice.success{background:#eaf7ed;color:#155c2c;border-color:#248442}
+.notice.error{background:#fff0f0;color:#8b0000;border-color:var(--red)}
+.hp-field{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-size:12px;line-height:2}
+footer a{color:var(--gold)}
 @media(max-width:750px){main{grid-template-columns:1fr;padding:45px 6%;gap:30px}form{padding:25px}.hero{padding:50px 6%}}
 </style>
 </head>
@@ -68,7 +80,7 @@ footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-siz
 
 <div class="email">
 <small>OFFICIAL EMAIL</small>
-<strong>EMAIL ADDRESS TO BE ADDED</strong>
+<strong><a href="mailto:managementsupportofficial76@gmail.com">managementsupportofficial76@gmail.com</a></strong>
 </div>
 
 <p style="margin-top:25px">For booking requests, please include the personality's name, event type, proposed date and location in your message.</p>
@@ -79,17 +91,17 @@ footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-siz
 
 <div class="field">
 <label for="name">FULL NAME</label>
-<input id="name" name="name" type="text" placeholder="Your full name" required>
+<input id="name" name="full_name" type="text" placeholder="Your full name" autocomplete="name" required>
 </div>
 
 <div class="field">
 <label for="email">EMAIL ADDRESS</label>
-<input id="email" name="email" type="email" placeholder="Your email address" required>
+<input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
 </div>
 
 <div class="field">
 <label for="subject">ENQUIRY TYPE</label>
-<select id="subject" name="subject" required>
+<select id="subject" name="enquiry_type" required>
 <option value="">Select enquiry type</option>
 <option>Celebrity Booking</option>
 <option>Event Partnership</option>
@@ -103,20 +115,77 @@ footer{background:var(--navy);color:#bbb;text-align:center;padding:35px;font-siz
 <textarea id="message" name="message" placeholder="Write your enquiry here..." required></textarea>
 </div>
 
-<button type="submit">SUBMIT ENQUIRY</button>
-<p class="note">The enquiry form is a design preview. Message delivery will be activated when the email/backend service is connected.</p>
+<div class="hp-field" aria-hidden="true">
+<label for="website">Leave this field empty</label>
+<input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<button type="submit" id="submitBtn">SUBMIT ENQUIRY</button>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+<p class="note">Your enquiry will be transmitted through FormSubmit to VELORA's official email address. Please do not include passwords or sensitive financial information.</p>
 </form>
 </main>
 
 <footer>
-VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
+VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br>
+Enquiries: <a href="mailto:managementsupportofficial76@gmail.com">managementsupportofficial76@gmail.com</a><br><br>
+<a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+<a href="terms.html">Terms of Service</a><br>
 © 2026 VELORA. All Rights Reserved.
 </footer>
 
 <script>
-document.getElementById('contactForm').addEventListener('submit',function(e){
+const form=document.getElementById('contactForm');
+const button=document.getElementById('submitBtn');
+const notice=document.getElementById('notice');
+
+form.addEventListener('submit',async function(e){
 e.preventDefault();
-alert('Thank you for contacting VELORA. The enquiry system is not yet connected. Please check back soon.');
+if(!form.reportValidity())return;
+if(document.getElementById('website').value)return;
+
+button.disabled=true;
+button.textContent='SENDING ENQUIRY...';
+notice.className='notice';
+notice.textContent='';
+
+try{
+const payload=Object.fromEntries(new FormData(form).entries());
+payload._subject='New VELORA Contact Enquiry';
+payload._template='table';
+
+const response=await fetch(
+'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json',
+'Accept':'application/json'
+},
+body:JSON.stringify(payload)
+}
+);
+
+const result=await response.json();
+
+if(!response.ok || !(result.success===true || result.success==='true')){
+throw new Error('Submission failed');
+}
+
+form.reset();
+notice.className='notice show success';
+notice.textContent='Thank you for contacting VELORA. Your enquiry has been submitted. Our team will review your message and respond by email.';
+notice.scrollIntoView({behavior:'smooth',block:'center'});
+
+}catch(error){
+notice.className='notice show error';
+notice.textContent='We could not submit your enquiry. Please try again or email managementsupportofficial76@gmail.com directly.';
+notice.scrollIntoView({behavior:'smooth',block:'center'});
+}finally{
+button.disabled=false;
+button.textContent='SUBMIT ENQUIRY';
+}
 });
 </script>
 </body>
