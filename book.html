@@ -327,6 +327,36 @@ submitBtn.textContent='SUBMIT BOOKING REQUEST';
 }
 });
 </script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const talent = params.get("talent");
 
+  if (!talent) return;
+
+  const categoryMap = {
+    "Music Performers": "Featured Performer",
+    "Actors & Entertainers": "Featured Entertainer",
+    "Speakers & Hosts": "Featured Speaker"
+  };
+
+  const target = categoryMap[talent];
+  if (!target) return;
+
+  const selects = document.querySelectorAll("select");
+
+  for (const select of selects) {
+    const option = Array.from(select.options).find(
+      item => item.text.trim() === target
+    );
+
+    if (option) {
+      select.value = option.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      break;
+    }
+  }
+})();
+</script>
 </body>
 </html>
