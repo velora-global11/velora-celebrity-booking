@@ -5,221 +5,155 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ad0000">
-<title>Celebrity Directory | VELORA</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Our Performers | VELORA</title>
+<meta name="description" content="Explore VELORA talent categories and enquire about booking performers, entertainers, speakers and hosts.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--red:#ad0000;--crimson:#8b0000;--gold:#d5b34a;--navy:#14243b;--cream:#f7f2ef;--blue:#1877ed}
+:root{
+--red:#ad0000;
+--darkred:#8b0000;
+--gold:#d5b34a;
+--navy:#101827;
+--cream:#f7f2ef;
+--white:#fff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#333}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);line-height:1.6}
 a{text-decoration:none;color:inherit}
-header{height:106px;background:var(--red);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:relative;z-index:5}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:48px;height:48px;background:white;color:var(--red);display:grid;place-items:center;font-size:36px}
-.brand-name{font: bold 29px Georgia,serif}
-.brand-sub{font:14px Georgia,serif}
-.menu{font-size:34px;background:none;border:0;color:white;cursor:pointer}
-nav{display:none;position:absolute;right:5%;top:90px;background:white;color:var(--navy);width:220px;box-shadow:0 8px 25px #0003}
-nav.open{display:block}
-nav a{display:block;padding:14px 18px;border-bottom:1px solid #eee}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(#101827df,#101827e8),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1600&q=85') center/cover;color:white}
-.hero small{color:var(--gold);letter-spacing:5px;font-weight:700}
-.hero h1{font: bold clamp(35px,5vw,48px) "Playfair Display",Georgia,serif;margin:13px 0}
-.hero p{max-width:650px;margin:auto;line-height:1.8;color:#eee}
-.marquee{background:var(--crimson);color:white;padding:16px 0;overflow:hidden;white-space:nowrap;border-block:1px solid var(--gold)}
-.track{display:flex;width:max-content;animation:scroll 28s linear infinite}
-.track span{padding-right:35px;font-weight:700;letter-spacing:2px}
-.track b{color:var(--gold)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-main{padding:60px 5% 80px}
-.heading{color:var(--crimson);font-size:32px;margin-bottom:10px}
-.subtitle{color:#777;margin-bottom:28px}
-.controls{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:35px}
-.controls input,.controls select{padding:14px;border:1px solid #ddd;border-radius:7px;background:white;font:inherit;flex:1;min-width:190px}
+header{background:var(--red);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;letter-spacing:2px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{font-size:13px;font-weight:700;color:white}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(90deg,rgba(16,24,39,.94),rgba(16,24,39,.68)),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;text-align:center;padding:100px 20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,65px);margin-bottom:15px}
+.hero p{max-width:700px;margin:auto;color:#eee;font-size:16px}
+.gold-line{width:75px;height:4px;background:var(--gold);margin:22px auto}
+.section{padding:65px 6%;max-width:1250px;margin:auto}
+.intro{text-align:center;max-width:800px;margin:0 auto 35px}
+.intro h2{font-family:'Playfair Display',serif;font-size:34px;margin-bottom:12px}
+.intro p{color:#606775}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
-.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 5px 22px #00000012;transition:.25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px #0002}
-.photo{height:330px;position:relative;background:#ddd}
-.photo img{width:100%;height:100%;object-fit:cover}
-.verified{position:absolute;right:15px;top:15px;background:var(--blue);color:white;border-radius:30px;padding:9px 13px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
-.verified svg{width:17px;height:17px;fill:white}
-.info{padding:21px}
-.info h3{color:var(--crimson);font-size:21px}
-.category{color:#777;font-size:13px;margin:6px 0 14px}
-.price{color:var(--navy);font-weight:600;margin-bottom:17px}
-.book{display:inline-block;background:var(--red);color:white;padding:11px 20px;border-radius:5px;font-weight:700;font-size:13px}
-.empty{display:none;text-align:center;padding:45px;background:white;border-radius:10px;color:#777}
-footer{background:#171c28;color:#ddd;text-align:center;padding:35px 15px}
-footer p{font-size:13px;line-height:2}
-footer a{color:var(--gold)}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){header{padding:0 18px}.grid{grid-template-columns:1fr}main{padding:45px 18px}.photo{height:350px}.hero{padding:55px 20px}}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px rgba(16,24,39,.09);transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(16,24,39,.15)}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card-content{padding:23px}
+.card h3{font-family:'Playfair Display',serif;font-size:23px;margin-bottom:9px}
+.card p{color:#606775;font-size:14px;min-height:68px}
+.price{color:var(--red);font-weight:800;margin:17px 0}
+.btn{display:inline-block;background:var(--red);color:white;padding:12px 20px;border-radius:5px;font-size:13px;font-weight:800;transition:.2s}
+.btn:hover{background:var(--darkred)}
+.note{background:#fff;border-left:4px solid var(--gold);padding:20px;margin-top:35px;color:#606775;font-size:14px}
+.cta{background:var(--navy);color:white;text-align:center;padding:65px 20px}
+.cta h2{font-family:'Playfair Display',serif;font-size:34px;margin-bottom:12px}
+.cta p{color:#ddd;margin:0 auto 23px;max-width:650px}
+footer{background:#0b1220;color:#ddd;padding:35px 6%;text-align:center;font-size:13px}
+footer a{color:var(--gold);margin:0 8px}
+footer p{margin:9px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:12px}
+nav a{font-size:12px}
+.hero{padding:75px 18px}
+.section{padding:48px 5%}
+.grid{grid-template-columns:1fr}
+.card p{min-height:0}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<a href="index.html" class="brand">
-<span class="logo">◆</span>
-<span><span class="brand-name">VELORA</span><span class="brand-sub" style="display:block">Celebrity Booking Platform...</span></span>
-</a>
-<button class="menu" id="menuBtn">☰</button>
-<nav id="nav">
+<a class="logo" href="index.html">VELORA</a>
+<nav aria-label="Main navigation">
 <a href="index.html">Home</a>
-<a href="index.html#about">About Us</a>
+<a href="about.html">About</a>
 <a href="index.html#services">Services</a>
 <a href="performers.html">Performers</a>
-<a href="book.html">Book a Celebrity</a>
+<a href="book.html">Book</a>
 <a href="tickets.html">Tickets</a>
+<a href="track-ticket.html">Track Tickets</a>
+<a href="donate.html">Donate</a>
+<a href="contact.html">Contact</a>
 </nav>
 </header>
 
 <section class="hero">
-<small>EXCLUSIVE TALENT DIRECTORY</small>
-<h1>Discover Our Celebrities</h1>
-<p>Explore performers, entertainers and distinguished personalities available for event enquiries and exclusive appearances.</p>
+<h1>Discover Our Talent</h1>
+<div class="gold-line"></div>
+<p>From outstanding performers to distinguished speakers, VELORA connects event organisers with talent for memorable occasions around the world.</p>
 </section>
 
-<div class="marquee">
-<div class="track">
-<span><b>◆</b> DISCOVER WORLD-CLASS TALENT - MAKE YOUR EVENT UNFORGETTABLE! &nbsp;&nbsp;</span>
-<span><b>◆</b> DISCOVER WORLD-CLASS TALENT - MAKE YOUR EVENT UNFORGETTABLE! &nbsp;&nbsp;</span>
-</div>
-</div>
-
-<main>
-<h2 class="heading">FEATURED CELEBRITIES</h2>
-<p class="subtitle">Explore our talent directory and submit a booking enquiry.</p>
-
-<div class="controls">
-<input type="search" id="search" placeholder="Search celebrities...">
-<select id="category">
-<option value="">All Categories</option>
-<option value="music">Music & Entertainment</option>
-<option value="acting">Acting & Film</option>
-<option value="sports">Sports</option>
-<option value="speaking">Speakers</option>
-</select>
+<main class="section">
+<div class="intro">
+<h2>Explore Talent Categories</h2>
+<p>Discover the type of talent you need for your event. Contact our team with your preferred performer, event details and requirements for availability and pricing.</p>
 </div>
 
-<div class="grid" id="grid">
+<div class="grid">
 
-<article class="card" data-name="featured performer" data-category="music">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Demo performer">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Performer</h3>
-<p class="category">Music & Entertainment</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85" alt="Live music performer entertaining an audience">
+<div class="card-content">
+<h3>Music Performers</h3>
+<p>Explore booking enquiries for singers, musicians, DJs, bands and live musical entertainment.</p>
+<div class="price">Price on Request</div>
+<a class="btn" href="book.html?talent=Music%20Performers">ENQUIRE NOW</a>
 </div>
 </article>
 
-<article class="card" data-name="featured entertainer" data-category="acting">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Demo entertainer">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Entertainer</h3>
-<p class="category">Acting & Film</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=85" alt="Theatre and stage entertainer performing">
+<div class="card-content">
+<h3>Actors & Entertainers</h3>
+<p>Make your occasion special with enquiries for actors, comedians, presenters and entertainers.</p>
+<div class="price">Price on Request</div>
+<a class="btn" href="book.html?talent=Actors%20%26%20Entertainers">ENQUIRE NOW</a>
 </div>
 </article>
 
-<article class="card" data-name="featured speaker" data-category="speaking">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Demo speaker">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Speaker</h3>
-<p class="category">Speakers</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
-</div>
-</article>
-
-<article class="card" data-name="featured athlete" data-category="sports">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=85" alt="Demo athlete">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Athlete</h3>
-<p class="category">Sports</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
-</div>
-</article>
-
-<article class="card" data-name="featured music artist" data-category="music">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85" alt="Demo music artist">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Music Artist</h3>
-<p class="category">Music & Entertainment</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
-</div>
-</article>
-
-<article class="card" data-name="featured public figure" data-category="speaking">
-<div class="photo">
-<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85" alt="Demo public figure">
-<span class="verified"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg>Verified</span>
-</div>
-<div class="info">
-<h3>Featured Public Figure</h3>
-<p class="category">Speakers</p>
-<p class="price">Price on enquiry</p>
-<a href="book.html" class="book">BOOK NOW</a>
+<article class="card">
+<img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85" alt="Speaker addressing an audience at an event">
+<div class="card-content">
+<h3>Speakers & Hosts</h3>
+<p>Enquire about keynote speakers, event hosts, moderators and special guest appearances.</p>
+<div class="price">Price on Request</div>
+<a class="btn" href="book.html?talent=Speakers%20%26%20Hosts">ENQUIRE NOW</a>
 </div>
 </article>
 
 </div>
 
-<div class="empty" id="empty">No matching celebrities found. Try another search.</div>
+<div class="note">
+<strong>Booking information:</strong> This page displays talent categories, not a confirmed roster of available individuals. Specific names, availability, fees and booking conditions will be confirmed by the VELORA team after your enquiry.
+</div>
 </main>
 
+<section class="cta">
+<h2>Planning Something Exceptional?</h2>
+<p>Tell us about your event and the kind of talent you are looking for. Our team will review your enquiry and respond by email.</p>
+<a class="btn" href="book.html">REQUEST A BOOKING</a>
+</section>
+
 <footer>
-<p style="font: bold 25px Georgia;color:white">VELORA</p>
-<p>Direct Access to Global Icons.</p>
-<p>© 2026 VELORA. All Rights Reserved.</p>
-<p><a href="index.html">Home</a> | <a href="book.html">Booking</a></p>
+<p><strong>VELORA</strong> — Direct Access to Global Icons.</p>
+<p>Email: <a href="mailto:managementsupportofficial76@gmail.com">managementsupportofficial76@gmail.com</a></p>
+<p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+<a href="contact.html">Contact</a>
+</p>
+<p>© 2026 VELORA. All rights reserved.</p>
 </footer>
 
-<script>
-const menuBtn=document.getElementById('menuBtn');
-const nav=document.getElementById('nav');
-menuBtn.onclick=()=>{
-nav.classList.toggle('open');
-menuBtn.textContent=nav.classList.contains('open')?'✕':'☰';
-};
-
-const search=document.getElementById('search');
-const category=document.getElementById('category');
-const cards=[...document.querySelectorAll('.card')];
-const empty=document.getElementById('empty');
-
-function filterCards(){
-let query=search.value.toLowerCase().trim();
-let selected=category.value;
-let visible=0;
-cards.forEach(card=>{
-let matchesName=card.dataset.name.includes(query);
-let matchesCategory=!selected||card.dataset.category===selected;
-let show=matchesName&&matchesCategory;
-card.style.display=show?'':'none';
-if(show)visible++;
-});
-empty.style.display=visible?'none':'block';
-}
-search.addEventListener('input',filterCards);
-category.addEventListener('change',filterCards);
-</script>
 </body>
 </html>
