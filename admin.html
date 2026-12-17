@@ -4,175 +4,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELORA Admin Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ad0000">
+<title>VELORA | Admin Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#f3f3f3;color:#252525}
-header{height:72px;background:var(--red);color:white;padding:0 5%;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:3px}
-header span{font-size:12px}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 72px)}
-aside{background:var(--navy);padding:30px 17px;color:white}
-.admin-label{font-size:10px;letter-spacing:3px;color:var(--gold);margin:5px 12px 25px}
-nav a{display:block;text-decoration:none;color:#d5d8df;padding:14px 13px;margin:5px 0;border-radius:3px;font-size:13px}
-nav a:hover,nav a.active{background:var(--red);color:white}
-main{padding:35px;min-width:0}
-.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px;font-weight:bold}
-h1,h2,h3{font-family:'Playfair Display',serif}
-h1{font-size:32px;color:var(--navy);margin:10px 0}
-.subtitle{color:#888;font-size:13px}
-.warning{background:#fff4dd;border-left:4px solid var(--gold);padding:16px;margin:25px 0;color:#71551c;font-size:12px;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:25px 0}
-.stat,.panel{background:white;padding:22px;border-radius:4px;box-shadow:0 4px 15px #00000008}
-.stat small{font-size:10px;color:#888;letter-spacing:1px}
-.stat h2{font-size:29px;color:var(--navy);margin-top:12px}
-.panel{margin-top:22px}
-.panel h2{font-size:22px;color:var(--navy);margin-bottom:18px}
-.panel p{font-size:13px;color:#777;line-height:1.8}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.field{margin:15px 0}
-label{display:block;font-size:11px;font-weight:bold;color:#555;margin-bottom:8px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;background:white;font:13px 'DM Sans',sans-serif}
-textarea{min-height:100px;resize:vertical}
-button{border:0;background:var(--red);color:white;padding:14px 20px;font-size:11px;font-weight:bold;letter-spacing:1px;cursor:pointer}
-button:hover{background:var(--gold);color:#111}
-.secondary{background:var(--navy)}
-.status{display:inline-block;background:#e9f2ff;color:#087bd5;padding:6px 10px;font-size:10px;font-weight:bold}
-footer{text-align:center;color:#999;font-size:11px;padding:30px}
-@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.layout{grid-template-columns:190px 1fr}}
-@media(max-width:650px){.layout{grid-template-columns:1fr}aside{padding:12px}nav{display:flex;overflow-x:auto;gap:5px}nav a{white-space:nowrap;padding:12px;font-size:11px}.admin-label{display:none}main{padding:22px 15px}.grid{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:15px}.stat h2{font-size:24px}}
+:root{--red:#ad0000;--darkred:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font-family:'DM Sans',sans-serif}
+header{background:var(--red);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font:800 27px 'Playfair Display',serif;letter-spacing:2px}
+button{cursor:pointer;border:0;border-radius:5px;padding:12px 17px;font-weight:800;font-family:inherit}
+.primary{background:var(--red);color:white}
+.primary:hover{background:var(--darkred)}
+.dark{background:var(--navy);color:white}
+.gold{background:var(--gold);color:var(--navy)}
+.danger{background:#ffe3e3;color:#9b0000}
+.hidden{display:none!important}
+main{max-width:1200px;margin:35px auto;padding:0 18px}
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:34px;margin-bottom:5px}
+.muted{color:#687080;font-size:14px}
+.card{background:white;padding:24px;border-radius:10px;box-shadow:0 5px 20px #10182712;margin-bottom:22px}
+.login{max-width:440px;margin:75px auto}
+label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:5px;font:14px 'DM Sans',sans-serif;background:white;color:var(--navy)}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.stat{background:white;padding:20px;border-radius:9px;border-bottom:3px solid var(--gold)}
+.stat strong{display:block;font-size:27px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #eee;font-size:13px}
+th{background:#faf7f3}
+.table-wrap{overflow-x:auto}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#eee}
+.live{background:#e0f5e8;color:#176b36}
+.photo{width:48px;height:48px;object-fit:cover;border-radius:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px;font-size:11px}
+#message{padding:12px;border-radius:5px;margin:12px 0;font-size:13px}
+.success{background:#e0f5e8;color:#176b36}
+.error{background:#ffe3e3;color:#990000}
+#editor{border-top:3px solid var(--gold)}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+header{padding:15px}
+main{margin:20px auto}
+.card{padding:17px}
+h1{font-size:29px}
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">VELORA</div>
-<span>ADMINISTRATION PANEL</span>
+<button id="logout" class="gold hidden" onclick="logout()">LOG OUT</button>
 </header>
 
-<div class="layout">
-<aside>
-<div class="admin-label">MANAGEMENT</div>
-<nav>
-<a class="active" href="#dashboard">Dashboard</a>
-<a href="#celebrities">Celebrities</a>
-<a href="#events">Events & Tickets</a>
-<a href="#bookings">Booking Requests</a>
-<a href="#gallery">Photo Gallery</a>
-<a href="index.html">View Public Website ↗</a>
-</nav>
-</aside>
+<main>
 
-<main id="dashboard">
-<div class="eyebrow">CONTROL CENTRE</div>
-<h1>Welcome to VELORA Admin</h1>
-<p class="subtitle">Manage your celebrity booking platform from one place.</p>
+<section id="loginPanel" class="card login">
+<h1>Admin Login</h1>
+<p class="muted">Sign in to manage the VELORA talent roster.</p>
+<div id="loginMessage"></div>
+<form id="loginForm">
+<label>Email Address</label>
+<input type="email" id="email" required autocomplete="username">
+<label>Password</label>
+<input type="password" id="password" required autocomplete="current-password">
+<button class="primary" style="width:100%;margin-top:20px">SIGN IN</button>
+</form>
+</section>
 
-<div class="warning">
-<strong>Setup notice:</strong> This dashboard is currently a visual preview. Administrator authentication, permanent database storage, photo uploads and live booking management are not connected yet. Do not publish private information or rely on this page for secure administration.
+<section id="dashboard" class="hidden">
+<div class="toolbar">
+<div>
+<h1>Admin Dashboard</h1>
+<p class="muted">Manage VELORA celebrity profiles and listings.</p>
 </div>
+<button class="primary" onclick="newCelebrity()">+ ADD CELEBRITY</button>
+</div>
+
+<div id="message" class="hidden"></div>
 
 <div class="stats">
-<div class="stat"><small>CELEBRITY PROFILES</small><h2>—</h2></div>
-<div class="stat"><small>BOOKING REQUESTS</small><h2>—</h2></div>
-<div class="stat"><small>ACTIVE EVENTS</small><h2>—</h2></div>
-<div class="stat"><small>GALLERY PHOTOS</small><h2>—</h2></div>
+<div class="stat"><span class="muted">Total Profiles</span><strong id="total">0</strong></div>
+<div class="stat"><span class="muted">Published</span><strong id="published">0</strong></div>
+<div class="stat"><span class="muted">Verified</span><strong id="verified">0</strong></div>
 </div>
 
-<section class="panel" id="celebrities">
-<div class="eyebrow">PROFILE MANAGEMENT</div>
-<h2>Add a Celebrity Profile</h2>
-<p>Prepare a profile for publication. Saving and publishing will be activated after the database is connected.</p>
+<section id="editor" class="card hidden">
+<div class="toolbar">
+<h2 id="editorTitle">Add Celebrity</h2>
+<button class="danger" onclick="closeEditor()">CLOSE</button>
+</div>
+
+<form id="celebrityForm">
+<input type="hidden" id="celebrityId">
 
 <div class="grid">
-<div class="field">
-<label>CELEBRITY NAME</label>
-<input type="text" placeholder="Enter full name">
+<div>
+<label>Full Name *</label>
+<input id="name" required>
 </div>
-<div class="field">
-<label>PROFESSION / CATEGORY</label>
-<select>
-<option>Select category</option>
-<option>Actor</option>
-<option>Musician</option>
-<option>Footballer</option>
-<option>Media Personality</option>
-<option>Influencer</option>
+<div>
+<label>Profile URL Slug *</label>
+<input id="slug" required placeholder="celebrity-name">
+</div>
+<div>
+<label>Category</label>
+<select id="category">
+<option value="">Select category</option>
+<option>Music Performers</option>
+<option>Actors & Entertainers</option>
+<option>Speakers & Hosts</option>
+<option>Sports Personalities</option>
 <option>Other</option>
 </select>
 </div>
+<div>
+<label>Country / Region</label>
+<input id="country" placeholder="Country">
+</div>
+<div>
+<label>Starting Booking Price (USD) *</label>
+<input id="price" type="number" min="0" step="0.01" required>
+</div>
+<div>
+<label>Profile Photo URL</label>
+<input id="photo" type="url" placeholder="https://...">
+</div>
 </div>
 
-<div class="field">
-<label>PROFILE PHOTOGRAPH</label>
-<input type="file" accept="image/*">
-</div>
-
-<div class="field">
-<label>SHORT BIOGRAPHY</label>
-<textarea placeholder="Write the celebrity biography..."></textarea>
-</div>
+<label>Biography</label>
+<textarea id="bio" placeholder="Write an accurate celebrity biography..."></textarea>
 
 <div class="grid">
-<div class="field">
-<label>LOCATION / REGION</label>
-<input type="text" placeholder="e.g. United Kingdom">
+<div>
+<label><input type="checkbox" id="isVerified" style="width:auto"> Verified identity</label>
 </div>
-<div class="field">
-<label>PROFILE STATUS</label>
-<select>
-<option>Draft</option>
-<option>Published</option>
-</select>
+<div>
+<label><input type="checkbox" id="isPublished" style="width:auto"> Publish profile publicly</label>
 </div>
 </div>
 
-<div class="field">
-<label>VERIFIED BADGE</label>
-<select>
-<option>Not verified</option>
-<option>Verified — approval confirmed</option>
-</select>
-</div>
-
-<button type="button" onclick="alert('Profile publishing will be enabled after secure database connection.')">SAVE CELEBRITY PROFILE</button>
+<button class="primary" type="submit" style="margin-top:18px">SAVE PROFILE</button>
+<button type="button" class="dark" onclick="closeEditor()">CANCEL</button>
+</form>
 </section>
 
-<section class="panel" id="events">
-<div class="eyebrow">EVENT MANAGEMENT</div>
-<h2>Events & Tickets</h2>
-<p>Create event listings, add event photographs, set ticket categories, dates, venues and prices. These features will be connected to permanent storage in the next development stage.</p>
-<div class="field">
-<label>EVENT TITLE</label>
-<input type="text" placeholder="Enter event title">
+<section class="card">
+<div class="toolbar">
+<h2>Celebrity Profiles</h2>
+<button class="dark" onclick="loadCelebrities()">REFRESH</button>
 </div>
-<div class="field">
-<label>EVENT DESCRIPTION</label>
-<textarea placeholder="Describe the event..."></textarea>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Photo</th>
+<th>Name</th>
+<th>Starting Price</th>
+<th>Published</th>
+<th>Verified</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="celebrityRows">
+<tr><td colspan="6">Loading profiles...</td></tr>
+</tbody>
+</table>
 </div>
-<button type="button" onclick="alert('Event publishing will be enabled after database connection.')">ADD EVENT</button>
 </section>
-
-<section class="panel" id="bookings">
-<div class="eyebrow">CLIENT ENQUIRIES</div>
-<h2>Booking Requests</h2>
-<p>Your booking enquiries will appear here once the booking form and database are connected.</p>
-<br>
-<span class="status">AWAITING BACKEND CONNECTION</span>
 </section>
-
-<section class="panel" id="gallery">
-<div class="eyebrow">MEDIA MANAGEMENT</div>
-<h2>Photo Gallery</h2>
-<p>Upload celebrity portraits, event photographs and approved promotional images here after secure media storage is connected.</p>
-<br>
-<span class="status">AWAITING STORAGE CONNECTION</span>
-</section>
-
-<footer>VELORA ADMINISTRATION · © 2026 VELORA</footer>
 </main>
-</div>
+
+<script>
+// ADD YOUR SUPABASE PROJECT URL AND ANON/PUBLISHABLE KEY BELOW.
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+
+const configured =
+!SUPABASE_URL.includes("YOUR_") &&
+!SUPABASE_KEY.includes("YOUR_");
+
+let db = null;
+let currentProfiles = [];
+
+if(configured){
+db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+}
+
+const $ = id => document.getElementById(id);
+
+function message(text,type="success"){
+$("message").textContent=text;
+$("message").className=type;
+$("message").classList.remove("hidden");
+}
+
+function loginMessage(text,type="error"){
+$("loginMessage").textContent=text;
+$("loginMessage").className=type;
+}
+
+async function init(){
+if(!configured){
+loginMessage("Supabase settings are missing. Add your project URL and publishable/anon key in this file.");
+return;
+}
+const {data:{session}}=await db.auth.getSession();
+if(session) await showDashboard();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!configured)return;
+loginMessage("Signing in...","success");
+const {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+if(error){
+loginMessage(error.message,"error");
+return;
+}
+await showDashboard();
+});
+
+async function showDashboard(){
+const {data:{user}}=await db.auth.getUser();
+if(!user || user.app_metadata?.role!=="admin"){
+await db.auth.signOut();
+loginMessage("This account does not have administrator permissions. Sign in again after the admin role is assigned.");
+return;
+}
+$("loginPanel").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("logout").classList.remove("hidden");
+await loadCelebrities();
+}
+
+async function logout(){
+await db.auth.signOut();
+$("dashboard").classList.add("hidden");
+$("logout").classList.add("hidden");
+$("loginPanel").classList.remove("hidden");
+}
+
+async function loadCelebrities(){
+const {data,error}=await db.from("celebrities")
+.select("*").order("created_at",{ascending:false});
+if(error){message(error.message,"error");return;}
+currentProfiles=data||[];
+$("total").textContent=currentProfiles.length;
+$("published").textContent=currentProfiles.filter(x=>x.published).length;
+$("verified").textContent=currentProfiles.filter(x=>x.verified).length;
+
+$("celebrityRows").innerHTML=currentProfiles.map(c=>`
+<tr>
+<td>${c.photo_url?`<img class="photo" src="${escapeHtml(c.photo_url)}" alt="">`:"—"}</td>
+<td><strong>${escapeHtml(c.full_name)}</strong><br><small>${escapeHtml(c.category||"Uncategorised")}</small></td>
+<td>$${Number(c.starting_price).toLocaleString("en-US")}</td>
+<td><span class="status ${c.published?"live":""}">${c.published?"Published":"Draft"}</span></td>
+<td>${c.verified?"Yes":"No"}</td>
+<td><div class="actions">
+<button class="dark" onclick="editCelebrity('${c.id}')">EDIT</button>
+<button class="primary" onclick="togglePublish('${c.id}')">${c.published?"UNPUBLISH":"PUBLISH"}</button>
+<button class="danger" onclick="deleteCelebrity('${c.id}')">DELETE</button>
+</div></td>
+</tr>`).join("") || '<tr><td colspan="6">No celebrity profiles yet. Add your first profile.</td></tr>';
+}
+
+function escapeHtml(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
+
+function newCelebrity(){
+$("celebrityForm").reset();
+$("celebrityId").value="";
+$("editorTitle").textContent="Add Celebrity";
+$("editor").classList.remove("hidden");
+window.scrollTo({top:$("editor").offsetTop,behavior:"smooth"});
+}
+
+function closeEditor(){
+$("editor").classList.add("hidden");
+}
+
+function editCelebrity(id){
+const c=currentProfiles.find(x=>x.id===id);
+if(!c)return;
+$("celebrityId").value=c.id;
+$("name").value=c.full_name||"";
+$("slug").value=c.slug||"";
+$("category").value=c.category||"";
+$("country").value=c.country||"";
+$("price").value=c.starting_price||0;
+$("photo").value=c.photo_url||"";
+$("bio").value=c.biography||"";
+$("isVerified").checked=!!c.verified;
+$("isPublished").checked=!!c.published;
+$("editorTitle").textContent="Edit Celebrity";
+$("editor").classList.remove("hidden");
+window.scrollTo({top:$("editor").offsetTop,behavior:"smooth"});
+}
+
+$("name").addEventListener("input",()=>{
+if(!$("celebrityId").value){
+$("slug").value=$("name").value.toLowerCase()
+.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+}
+});
+
+$("celebrityForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const id=$("celebrityId").value;
+const payload={
+full_name:$("name").value.trim(),
+slug:$("slug").value.trim().toLowerCase(),
+category:$("category").value||null,
+country:$("country").value.trim()||null,
+starting_price:Number($("price").value),
+currency:"USD",
+photo_url:$("photo").value.trim()||null,
+biography:$("bio").value.trim()||null,
+verified:$("isVerified").checked,
+published:$("isPublished").checked
+};
+if(!payload.slug.match(/^[a-z0-9-]+$/)){
+message("Use only lowercase letters, numbers and hyphens in the profile slug.","error");
+return;
+}
+const result=id
+?await db.from("celebrities").update(payload).eq("id",id)
+:await db.from("celebrities").insert(payload);
+if(result.error){message(result.error.message,"error");return;}
+message("Celebrity profile saved successfully.");
+closeEditor();
+await loadCelebrities();
+});
+
+async function togglePublish(id){
+const c=currentProfiles.find(x=>x.id===id);
+if(!c)return;
+const {error}=await db.from("celebrities")
+.update({published:!c.published}).eq("id",id);
+if(error){message(error.message,"error");return;}
+message("Profile publication status updated.");
+await loadCelebrities();
+}
+
+async function deleteCelebrity(id){
+const c=currentProfiles.find(x=>x.id===id);
+if(!c||!confirm("Permanently delete "+c.full_name+"?"))return;
+const {error}=await db.from("celebrities").delete().eq("id",id);
+if(error){message(error.message,"error");return;}
+message("Profile deleted.");
+await loadCelebrities();
+}
+
+init();
+</script>
 </body>
 </html>
