@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -250,113 +249,131 @@ Submitting a booking request does not confirm celebrity availability or guarante
 </footer>
 
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const nav=document.getElementById('nav');
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
 
-menuBtn.addEventListener('click',()=>{
-const isOpen=nav.classList.toggle('open');
-menuBtn.textContent=isOpen?'✕':'☰';
-menuBtn.setAttribute('aria-expanded',String(isOpen));
+menuBtn.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuBtn.textContent = isOpen ? '✕' : '☰';
+  menuBtn.setAttribute('aria-expanded', String(isOpen));
 });
 
-nav.querySelectorAll('a').forEach(a=>{
-a.addEventListener('click',()=>{
-nav.classList.remove('open');
-menuBtn.textContent='☰';
-menuBtn.setAttribute('aria-expanded','false');
+nav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
 });
-});
 
-const dateInput=document.getElementById('date');
-const today=new Date();
-const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
-.toISOString().split('T')[0];
-dateInput.min=localDate;
+const dateInput = document.getElementById('date');
+const today = new Date();
+dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split('T')[0];
 
-const form=document.getElementById('bookingForm');
-const submitBtn=document.getElementById('submitBtn');
-const notice=document.getElementById('notice');
+// Preserve the selected celebrity from the roster link.
+const params = new URLSearchParams(window.location.search);
+const talent = params.get('talent');
+const celebritySelect = document.getElementById('celebrity');
 
-form.addEventListener('submit',async function(e){
-e.preventDefault();
-
-if(!this.reportValidity())return;
-
-if(document.getElementById('website').value)return;
-
-notice.className='notice';
-notice.textContent='';
-submitBtn.disabled=true;
-submitBtn.textContent='SENDING YOUR REQUEST...';
-
-try{
-const payload=Object.fromEntries(new FormData(this).entries());
-payload._subject='New VELORA Celebrity Booking Enquiry';
-payload._template='table';
-
-const response=await fetch(
-'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
-{
-method:'POST',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify(payload)
-}
-);
-
-const result=await response.json();
-
-if(!response.ok || !(result.success===true || result.success==='true')){
-throw new Error(result.message || 'Submission could not be completed.');
-}
-
-form.reset();
-notice.className='notice show success';
-notice.textContent='Thank you! Your booking enquiry has been submitted successfully. Our management team will review your request and contact you by email.';
-notice.scrollIntoView({behavior:'smooth',block:'center'});
-
-}catch(error){
-notice.className='notice show error';
-notice.textContent='We could not send your enquiry just now. Please try again or email managementsupportofficial76@gmail.com directly.';
-notice.scrollIntoView({behavior:'smooth',block:'center'});
-}finally{
-submitBtn.disabled=false;
-submitBtn.textContent='SUBMIT BOOKING REQUEST';
-}
-});
-</script>
-<script>
-(function () {
-  const params = new URLSearchParams(window.location.search);
-  const talent = params.get("talent");
-
-  if (!talent) return;
-
+if (talent) {
   const categoryMap = {
-    "Music Performers": "Featured Performer",
-    "Actors & Entertainers": "Featured Entertainer",
-    "Speakers & Hosts": "Featured Speaker"
+    'Music Performers': 'Featured Performer',
+    'Actors & Entertainers': 'Featured Entertainer',
+    'Speakers & Hosts': 'Featured Speaker'
   };
 
-  const target = categoryMap[talent];
-  if (!target) return;
+  const selectedTalent = categoryMap[talent] || talent;
+  let option = Array.from(celebritySelect.options).find(
+    item => item.value.toLowerCase() === selectedTalent.toLowerCase() ||
+            item.textContent.trim().toLowerCase() === selectedTalent.toLowerCase()
+  );
 
-  const selects = document.querySelectorAll("select");
+  if (!option) {
+    option = document.createElement('option');
+    option.value = selectedTalent;
+    option.textContent = selectedTalent;
+    celebritySelect.add(option, 1);
+  }
 
-  for (const select of selects) {
-    const option = Array.from(select.options).find(
-      item => item.text.trim() === target
+  celebritySelect.value = option.value;
+}
+
+const form = document.getElementById('bookingForm');
+const submitBtn = document.getElementById('submitBtn');
+const notice = document.getElementById('notice');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!form.reportValidity()) return;
+  if (document.getElementById('website').value) return;
+
+  notice.className = 'notice';
+  notice.textContent = '';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'SENDING YOUR REQUEST...';
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const payload = Object.fromEntries(new FormData(form).entries());
+    payload._subject = 'New VELORA Celebrity Booking Enquiry';
+    payload._template = 'table';
+
+    const response = await fetch(
+      'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      }
     );
 
-    if (option) {
-      select.value = option.value;
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-      break;
+    const responseText = await response.text();
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error('The email service returned an unexpected response.');
     }
+
+    if (!response.ok ||
+        !(result.success === true || result.success === 'true')) {
+      throw new Error(result.message || 'Submission could not be completed.');
+    }
+
+    form.reset();
+
+    notice.className = 'notice show success';
+    notice.textContent =
+      'Thank you! Your booking enquiry was submitted successfully. Our management team will review your request and contact you by email.';
+
+  } catch (error) {
+    notice.className = 'notice show error';
+
+    if (error.name === 'AbortError') {
+      notice.textContent =
+        'The request timed out. We could not confirm whether it was received. Please check your email before submitting again.';
+    } else {
+      notice.textContent =
+        'We could not confirm your request was sent. Please check your internet connection or email managementsupportofficial76@gmail.com for assistance.';
+    }
+
+  } finally {
+    clearTimeout(timeout);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'SUBMIT BOOKING REQUEST';
+    notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
-})();
+});
 </script>
+
 </body>
 </html>
