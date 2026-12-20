@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,6 +137,11 @@ h1{font-size:29px}
 <div>
 <label>Profile Photo URL</label>
 <input id="photo" type="url" placeholder="https://...">
+
+<label for="photoFile">Or upload from your phone gallery</label>
+<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+
+<p class="muted">JPG, PNG or WEBP · Maximum 10 MB. A selected gallery photo replaces the photo URL when saved.</p>
 </div>
 </div>
 
@@ -185,9 +189,9 @@ h1{font-size:29px}
 </main>
 
 <script>
-// ADD YOUR SUPABASE PROJECT URL AND ANON/PUBLISHABLE KEY BELOW.
 const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+
 const configured =
 !SUPABASE_URL.includes("YOUR_") &&
 !SUPABASE_KEY.includes("YOUR_");
@@ -308,6 +312,7 @@ $("category").value=c.category||"";
 $("country").value=c.country||"";
 $("price").value=c.starting_price||0;
 $("photo").value=c.photo_url||"";
+$("photoFile").value="";
 $("bio").value=c.biography||"";
 $("isVerified").checked=!!c.verified;
 $("isPublished").checked=!!c.published;
@@ -326,7 +331,54 @@ $("slug").value=$("name").value.toLowerCase()
 
 $("celebrityForm").addEventListener("submit",async e=>{
 e.preventDefault();
+
 const id=$("celebrityId").value;
+const photoFile=$("photoFile").files[0];
+let photoUrl=$("photo").value.trim()||null;
+
+if(photoFile){
+  const allowedTypes=["image/jpeg","image/png","image/webp"];
+
+  if(!allowedTypes.includes(photoFile.type)){
+    message("Choose a JPG, PNG or WEBP image.","error");
+    return;
+  }
+
+  if(photoFile.size>10*1024*1024){
+    message("The photo is larger than 10 MB. Please choose a smaller image.","error");
+    return;
+  }
+
+  const extension=photoFile.type==="image/png"?"png":photoFile.type==="image/webp"?"webp":"jpg";
+
+  const safeSlug=$("slug").value.trim().toLowerCase()
+    .replace(/[^a-z0-9-]+/g,"-")
+    .replace(/^-|-$/g,"")||"celebrity";
+
+  const filePath=safeSlug+"/"+Date.now()+"."+extension;
+
+  message("Uploading celebrity photo...","success");
+
+  const {error:uploadError}=await db.storage
+    .from("celebrity-photos")
+    .upload(filePath,photoFile,{
+      cacheControl:"3600",
+      contentType:photoFile.type,
+      upsert:false
+    });
+
+  if(uploadError){
+    message("Photo upload failed: "+uploadError.message,"error");
+    return;
+  }
+
+  const {data:publicData}=db.storage
+    .from("celebrity-photos")
+    .getPublicUrl(filePath);
+
+  photoUrl=publicData.publicUrl;
+}
+
 const payload={
 full_name:$("name").value.trim(),
 slug:$("slug").value.trim().toLowerCase(),
@@ -334,20 +386,28 @@ category:$("category").value||null,
 country:$("country").value.trim()||null,
 starting_price:Number($("price").value),
 currency:"USD",
-photo_url:$("photo").value.trim()||null,
+photo_url:photoUrl,
 biography:$("bio").value.trim()||null,
 verified:$("isVerified").checked,
 published:$("isPublished").checked
 };
+
 if(!payload.slug.match(/^[a-z0-9-]+$/)){
 message("Use only lowercase letters, numbers and hyphens in the profile slug.","error");
 return;
 }
+
 const result=id
 ?await db.from("celebrities").update(payload).eq("id",id)
 :await db.from("celebrities").insert(payload);
-if(result.error){message(result.error.message,"error");return;}
-message("Celebrity profile saved successfully.");
+
+if(result.error){
+message(result.error.message,"error");
+return;
+}
+
+$("photoFile").value="";
+message(photoFile?"Celebrity profile and gallery photo saved successfully.":"Celebrity profile saved successfully.");
 closeEditor();
 await loadCelebrities();
 });
