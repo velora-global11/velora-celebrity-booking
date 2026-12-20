@@ -45,8 +45,10 @@ nav a:hover{color:var(--gold)}
 .card h3{font-family:'Playfair Display',serif;font-size:23px;margin-bottom:9px}
 .card p{color:#606775;font-size:14px;min-height:68px}
 .price{color:var(--red);font-weight:800;margin:17px 0}
-.btn{display:inline-block;background:var(--red);color:white;padding:12px 20px;border-radius:5px;font-size:13px;font-weight:800;transition:.2s;border:0;cursor:pointer}
+.btn{display:inline-block;background:var(--red);color:white;padding:12px 20px;border-radius:5px;font-size:13px;font-weight:800;transition:.2s;border:0;cursor:pointer;margin:4px 4px 4px 0}
 .btn:hover{background:var(--darkred)}
+.btn-secondary{background:var(--navy)}
+.btn-secondary:hover{background:#263750}
 .note{background:#fff;border-left:4px solid var(--gold);padding:20px;margin-top:35px;color:#606775;font-size:14px}
 .cta{background:var(--navy);color:white;text-align:center;padding:65px 20px}
 .cta h2{font-family:'Playfair Display',serif;font-size:34px;margin-bottom:12px}
@@ -54,7 +56,6 @@ nav a:hover{color:var(--gold)}
 footer{background:#0b1220;color:#ddd;padding:35px 6%;text-align:center;font-size:13px}
 footer a{color:var(--gold);margin:0 8px}
 footer p{margin:9px 0}
-
 .roster-section{margin-top:65px}
 .roster-heading{text-align:center;margin-bottom:30px}
 .roster-heading h2{font-family:'Playfair Display',serif;font-size:34px}
@@ -211,11 +212,15 @@ function formatPrice(price, currency) {
   const amount = Number(price);
   if (!Number.isFinite(amount)) return "Price on Request";
 
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: currency || "USD",
-    maximumFractionDigits: 0
-  }).format(amount) + " starting";
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: currency || "USD",
+      maximumFractionDigits: 0
+    }).format(amount) + " starting";
+  } catch (error) {
+    return amount.toLocaleString("en-US") + " " + (currency || "USD") + " starting";
+  }
 }
 
 async function loadCelebrityRoster() {
@@ -223,7 +228,7 @@ async function loadCelebrityRoster() {
 
   const { data, error } = await supabaseClient
     .from("celebrities")
-    .select("id,full_name,category,country,biography,photo_url,starting_price,currency,verified")
+    .select("id,full_name,slug,category,country,biography,photo_url,starting_price,currency,verified")
     .eq("published", true)
     .order("full_name", { ascending: true });
 
@@ -243,6 +248,7 @@ async function loadCelebrityRoster() {
     const category = escapeHTML(person.category || "Celebrity");
     const country = escapeHTML(person.country || "");
     const biography = escapeHTML(person.biography || "Contact VELORA for more information about this celebrity.");
+
     const photo = person.photo_url
       ? escapeHTML(person.photo_url)
       : "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85";
@@ -252,7 +258,11 @@ async function loadCelebrityRoster() {
       : '';
 
     const price = formatPrice(person.starting_price, person.currency);
+
     const bookingLink = "book.html?talent=" + encodeURIComponent(person.full_name || "");
+    const profileLink = person.slug
+      ? "celebrity.html?slug=" + encodeURIComponent(person.slug)
+      : "";
 
     return `
       <article class="roster-card">
@@ -268,6 +278,7 @@ async function loadCelebrityRoster() {
           <p>${category}${country ? " · " + country : ""}</p>
           <p>${biography}</p>
           <div class="roster-price">${escapeHTML(price)}</div>
+          ${profileLink ? `<a class="btn btn-secondary" href="${profileLink}">VIEW PROFILE</a>` : ""}
           <a class="btn" href="${bookingLink}">BOOK THIS CELEBRITY</a>
         </div>
       </article>
