@@ -633,7 +633,270 @@ form.addEventListener('submit', async function(e) {
     });
   }
 });
+
+<script>
+const SUPABASE_URL = 'https://mndlgcwrxtrawqemdanp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL';
+
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.textContent = open ? '✕' : '☰';
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+
+nav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.textContent = '☰';
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+const dateInput = document.getElementById('date');
+const today = new Date();
+dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split('T')[0];
+
+const params = new URLSearchParams(window.location.search);
+const talent = params.get('talent');
+const celebritySelect = document.getElementById('celebrity');
+
+if (talent && talent.trim().length <= 150) {
+  const selectedTalent = talent.trim();
+  let option = Array.from(celebritySelect.options).find(
+    item => item.value.toLowerCase() === selectedTalent.toLowerCase()
+  );
+
+  if (!option) {
+    option = document.createElement('option');
+    option.value = selectedTalent;
+    option.textContent = selectedTalent;
+    celebritySelect.add(option, 1);
+  }
+
+  celebritySelect.value = option.value;
+}
+
+const form = document.getElementById('bookingForm');
+const submitBtn = document.getElementById('submitBtn');
+const notice = document.getElementById('notice');
+
+function createBookingReference() {
+  const bytes = new Uint8Array(5);
+  crypto.getRandomValues(bytes);
+
+  const suffix = Array.from(bytes)
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('').toUpperCase();
+
+  const date = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  return 'VEL-' + date + '-' + suffix;
+}
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!form.reportValidity()) return;
+  if (document.getElementById('website').value) return;
+
+  notice.className = 'notice';
+  notice.textContent = '';
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'SAVING YOUR BOOKING...';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  const reference = createBookingReference();
+
+  const bookingMessage = [
+    'Event requirements: ' + data.description,
+    'Phone: ' + data.phone,
+    'Event location: ' + data.location
+  ].join('\n');
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+
+  try {
+    const dbResponse = await fetch(
+      SUPABASE_URL + '/rest/v1/booking_requests',
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          booking_reference: reference,
+          customer_name: data.full_name,
+          customer_email: data.email,
+          celebrity_name: data.celebrity,
+          event_date: data.booking_date,
+          event_type: data.event_type,
+          message: bookingMessage,
+          booking_status: 'Pending',
+          payment_status: 'Unverified'
+        }),
+        signal: controller.signal
+      }
+    );
+
+    if (!dbResponse.ok) {
+      throw new Error('Booking could not be saved: ' + await dbResponse.text());
+    }
+
+    // Save the details for the next page in this browser session.
+    sessionStorage.setItem('veloraBookingData', JSON.stringify({
+      reference: reference,
+      name: data.full_name,
+      email: data.email,
+      celebrity: data.celebrity
+    }));
+
+    // Notify VELORA management.
+    let emailSent = false;
+
+    try {
+      const emailResponse = await fetch(
+        'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            full_name: data.full_name,
+            email: data.email,
+            phone: data.phone,
+            celebrity: data.celebrity,
+            booking_date: data.booking_date,
+            event_type: data.event_type,
+            description: data.description,
+            location: data.location,
+            booking_reference: reference,
+            booking_status: 'Pending',
+            payment_status: 'Unverified',
+            _subject: 'New VELORA Booking - ' + reference,
+            _template: 'table'
+          })
+        }
+      );
+
+      const result = await emailResponse.json();
+      emailSent = emailResponse.ok &&
+        (result.success === true || result.success === 'true');
+
+    } catch (emailError) {
+      console.error('Management email notification failed.');
+    }
+
+    // Display the booking success screen.
+    form.style.display = 'none';
+
+    document.querySelector('.booking-card h2').style.display = 'none';
+
+    notice.className = 'notice show success';
+    notice.style.cssText = `
+      display:block;
+      border:1px solid #b8dfc1;
+      border-radius:16px;
+      padding:30px 22px;
+      text-align:center;
+      background:#f0fff3;
+      color:#174d29;
+    `;
+
+    notice.innerHTML = `
+      <div style="font-size:65px;margin-bottom:12px">✅</div>
+
+      <h2 style="font-size:29px;color:#176b32;margin-bottom:12px">
+        Booking Request Received Successfully!
+      </h2>
+
+      <div style="font-size:35px;margin:15px 0">🎉🎊</div>
+
+      <p style="margin:12px 0">
+        Congratulations, <strong>${escapeHTML(data.full_name)}</strong>!
+      </p>
+
+      <p>Your booking request has been successfully received by VELORA.</p>
+
+      <div style="
+        background:white;
+        border:1px solid #dcebdc;
+        border-radius:12px;
+        padding:18px;
+        margin:22px 0;
+        text-align:left;
+        line-height:2;
+      ">
+        <p><strong>Client:</strong> ${escapeHTML(data.full_name)}</p>
+        <p><strong>Celebrity:</strong> ${escapeHTML(data.celebrity)}</p>
+        <p><strong>Booking Reference:</strong></p>
+        <h3 style="color:#ad0000;overflow-wrap:anywhere">${escapeHTML(reference)}</h3>
+        <p><strong>Booking Status:</strong> Pending</p>
+        <p><strong>Payment Status:</strong> Unverified</p>
+      </div>
+
+      <p style="font-size:13px;margin-bottom:18px">
+        ${emailSent
+          ? 'VELORA management has also been notified.'
+          : 'Your booking has been saved. Email notification could not be confirmed.'}
+      </p>
+
+      <button type="button" id="continuePayment" style="
+        width:100%;
+        background:#ad0000;
+        color:white;
+        border:0;
+        border-radius:9px;
+        padding:17px;
+        font-size:16px;
+        font-weight:700;
+        cursor:pointer;
+      ">
+        OK — CONTINUE TO PAYMENT
+      </button>
+    `;
+
+    document.getElementById('continuePayment').addEventListener('click', () => {
+      window.location.href = 'payment.html?ref=' + encodeURIComponent(reference);
+    });
+
+    notice.scrollIntoView({behavior:'smooth', block:'center'});
+
+  } catch (error) {
+    console.error(error);
+
+    notice.className = 'notice show error';
+    notice.textContent = error.name === 'AbortError'
+      ? 'The request timed out. Please check with VELORA before submitting again.'
+      : 'We could not save your booking. Please try again.';
+
+  } finally {
+    clearTimeout(timeout);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'SUBMIT BOOKING REQUEST';
+  }
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
 </script>
+
 
 </body>
 </html>
