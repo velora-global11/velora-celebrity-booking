@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ad0000">
+<title>Secure Payment | VELORA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ad0000;--darkred:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f2ef;color:#172033;font-family:'DM Sans',sans-serif}
+header{background:linear-gradient(120deg,#850000,#ad0000);color:white;padding:23px 18px;text-align:center;border-bottom:4px solid var(--gold)}
+.logo{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:5px;font-weight:bold}
+header p{margin:5px 0 0;font-size:12px;letter-spacing:2px;color:#f3d987}
+main{max-width:760px;margin:28px auto;padding:0 15px 50px}
+.card{background:white;border-radius:16px;padding:23px;margin-bottom:18px;box-shadow:0 8px 28px #17171712;border:1px solid #eee}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:22px;margin:0 0 14px}
+p{line-height:1.6}
+.muted{color:#697386;font-size:13px}
+.reference{background:#fff8e5;border:1px solid #ead28b;padding:13px;border-radius:10px;margin:15px 0;overflow-wrap:anywhere}
+.reference strong{color:#8b0000}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.method{border:1px solid #ddd;border-radius:12px;padding:17px 8px;text-align:center;cursor:pointer;background:white;font-weight:700;color:#222}
+.method.active{border:2px solid var(--red);background:#fff5f5;color:var(--red)}
+.method span{display:block;font-size:25px;margin-bottom:8px}
+.panel{display:none;margin-top:18px}
+.panel.active{display:block}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8dbe1;border-radius:9px;font:inherit;background:white}
+input[type=file]{padding:10px;background:#fafafa}
+button{border:0;border-radius:9px;padding:14px 18px;background:var(--red);color:white;font-weight:800;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{width:100%;margin-top:18px}
+.copy{background:var(--navy);padding:10px 13px;margin-top:8px}
+.address{background:#f2f3f5;border-radius:9px;padding:13px;overflow-wrap:anywhere;font-family:monospace;font-size:14px}
+.bank{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:14px;margin:12px 0}
+.bank strong{color:#8b0000}
+.notice{display:none;padding:13px;border-radius:9px;margin-top:15px;font-size:14px}
+.notice.error{display:block;background:#fff0f0;color:#a00000}
+.notice.success{display:block;background:#eaf8ee;color:#176b32}
+.secure{font-size:12px;color:#667085;text-align:center;margin-top:15px}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+@media(max-width:520px){.methods{grid-template-columns:1fr}.method{text-align:left;display:flex;align-items:center;gap:13px}.method span{margin:0}.card{padding:18px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VELORA</div>
+ <p>DIRECT ACCESS TO GLOBAL ICONS</p>
+</header>
+
+<main>
+ <section class="card">
+  <h1>Complete Your Booking Payment</h1>
+  <p class="muted">Your booking request has been received. Choose one of our secured payment methods below. All payments are subject to manual verification by VELORA.</p>
+  <div class="reference">
+   Booking Reference: <strong id="bookingRef">Loading...</strong><br>
+   Client: <strong id="clientName">Loading...</strong><br>
+   Celebrity: <strong id="celebrityName">Loading...</strong>
+  </div>
+  <p class="muted">Please use the payment method selected below and submit your payment evidence. Your booking remains pending until our team verifies your payment.</p>
+ </section>
+
+ <section class="card">
+  <h2>Select Payment Method</h2>
+  <div class="methods">
+   <button type="button" class="method" data-method="bank"><span>🏦</span>Bank Transfer</button>
+   <button type="button" class="method" data-method="crypto"><span>₿</span>Crypto Payments</button>
+   <button type="button" class="method" data-method="gift"><span>🎁</span>Gift Cards</button>
+  </div>
+
+  <div id="bankPanel" class="panel">
+   <h2>Bank Transfer</h2>
+   <p class="muted">Choose the currency you wish to use. Transfer the full amount agreed for your booking.</p>
+   <label>Choose Currency</label>
+   <select id="bankCurrency">
+    <option value="GBP">GBP — British Pound</option>
+    <option value="EUR">EUR — Euro</option>
+    <option value="USD">USD — US Dollar</option>
+   </select>
+   <div id="bankDetails"></div>
+   <label>Upload Payment Receipt</label>
+   <input type="file" id="bankProof" accept="image/jpeg,image/png,image/webp,application/pdf">
+   <button class="primary" id="bankSubmit">SUBMIT BANK PAYMENT</button>
+  </div>
+
+  <div id="cryptoPanel" class="panel">
+   <h2>Cryptocurrency Payment</h2>
+   <p class="muted">Select your cryptocurrency carefully. Only the networks shown below are accepted.</p>
+   <label>Choose Cryptocurrency</label>
+   <select id="cryptoCurrency">
+    <option value="USDT">USDT — TRC20</option>
+    <option value="BTC">Bitcoin — BTC</option>
+   </select>
+   <div id="cryptoDetails"></div>
+   <label>Upload Payment Screenshot</label>
+   <input type="file" id="cryptoProof" accept="image/jpeg,image/png,image/webp,application/pdf">
+   <button class="primary" id="cryptoSubmit">SUBMIT CRYPTO PAYMENT</button>
+  </div>
+
+  <div id="giftPanel" class="panel">
+   <h2>Gift Card Payment</h2>
+   <label>Gift Card Format</label>
+   <select id="giftType">
+    <option value="Physical">Physical Gift Card</option>
+    <option value="E-code">Electronic Gift Card (E-code)</option>
+   </select>
+   <label>Gift Card Type / Brand</label>
+   <input id="giftBrand" placeholder="e.g. Apple, Steam, Amazon">
+   <label>Country of Gift Card</label>
+   <input id="giftCountry" placeholder="Enter country">
+   <label>Gift Card Amount</label>
+   <input id="giftAmount" type="number" min="1" step="0.01" placeholder="Enter card value">
+
+   <div id="physicalFields">
+    <label>Upload Front of Gift Card</label>
+    <input type="file" id="giftFront" accept="image/jpeg,image/png,image/webp">
+    <label>Upload Back of Gift Card</label>
+    <input type="file" id="giftBack" accept="image/jpeg,image/png,image/webp">
+   </div>
+
+   <div id="ecodeFields" style="display:none">
+    <label>Gift Card E-code</label>
+    <textarea id="giftCode" rows="4" placeholder="Paste your gift card code here"></textarea>
+   </div>
+   <button class="primary" id="giftSubmit">SUBMIT GIFT CARD</button>
+  </div>
+
+  <div id="notice" class="notice"></div>
+  <p class="secure">🔒 Secure submission · Manual payment verification · VELORA</p>
+ </section>
+</main>
+
+<footer>© 2026 VELORA. All rights reserved.</footer>
+
+<script>
+const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const params = new URLSearchParams(location.search);
+const ref = params.get("ref");
+let booking = {};
+
+try {
+ booking = JSON.parse(sessionStorage.getItem("veloraBookingData") || "{}");
+} catch(e) {}
+
+const email = booking.email || booking.customer_email || "";
+const name = booking.name || booking.customer_name || "Client";
+const celebrity = booking.celebrity || booking.celebrity_name || "Selected Celebrity";
+
+document.getElementById("bookingRef").textContent = ref || "Not found";
+document.getElementById("clientName").textContent = name;
+document.getElementById("celebrityName").textContent = celebrity;
+
+const notice = document.getElementById("notice");
+
+function message(text, type) {
+ notice.className = "notice " + type;
+ notice.textContent = text;
+ notice.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function validBooking() {
+ if (!ref || !email) {
+  message("Your booking session could not be found. Please return to your booking confirmation or contact VELORA support.", "error");
+  return false;
+ }
+ return true;
+}
+
+function choosePanel(method) {
+ document.querySelectorAll(".method").forEach(b => b.classList.toggle("active", b.dataset.method === method));
+ document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+ document.getElementById(method + "Panel").classList.add("active");
+ notice.className = "notice";
+}
+
+document.querySelectorAll(".method").forEach(button => {
+ button.addEventListener("click", () => choosePanel(button.dataset.method));
+});
+
+const bankCurrency = document.getElementById("bankCurrency");
+const bankDetails = document.getElementById("bankDetails");
+
+function renderBank() {
+ const common = `<p><strong>Account Name:</strong> onyedikachi solomon chinwendu</p>`;
+ const address = `<p><strong>Bank Address:</strong> 4th Floor Imperial House, 15 Kingsway, London, United Kingdom, WC2B 6UN</p>`;
+ let html = common;
+ if (bankCurrency.value === "GBP") {
+  html += `<div class="bank"><strong>GBP Account</strong>
+  <p><strong>Bank:</strong> Clear Junction Limited</p>
+  <p><strong>Account Number:</strong> 44595240</p>
+  <p><strong>Sort Code:</strong> 04-13-07</p>${address}</div>`;
+ } else if (bankCurrency.value === "EUR") {
+  html += `<div class="bank"><strong>EUR Account</strong>
+  <p><strong>Bank:</strong> Clear Junction Limited</p>
+  <p><strong>SWIFT:</strong> CLJUGB21XXX</p>
+  <p><strong>IBAN:</strong> GB77CLJU04130744595240</p>${address}</div>`;
+ } else {
+  html = `<div class="bank"><strong>USD Account</strong>${common}
+  <p><strong>Bank:</strong> Lead</p>
+  <p><strong>Account Number:</strong> 219117296837</p>
+  <p><strong>ACH Routing:</strong> 101019644</p>
+  <p><strong>Wire Routing:</strong> 101019644</p>
+  <p><strong>Account Type:</strong> Checking</p>
+  <p><strong>Bank Address:</strong> 1801 Main St., Kansas City, MO 64108</p></div>`;
+ }
+ bankDetails.innerHTML = html;
+}
+bankCurrency.addEventListener("change", renderBank);
+renderBank();
+
+const cryptoCurrency = document.getElementById("cryptoCurrency");
+const cryptoDetails = document.getElementById("cryptoDetails");
+
+function renderCrypto() {
+ const isUsdt = cryptoCurrency.value === "USDT";
+ const address = isUsdt
+  ? "TMEwKtpjxcq4TKtEN7xDpJ49fbFKvuz5dM"
+  : "bc1q6ju5dhvjhcuklj5l6e6vkc3grjlvy6up708p02";
+ const network = isUsdt ? "TRC20" : "Bitcoin Network";
+ cryptoDetails.innerHTML = `
+  <div class="bank">
+   <strong>${isUsdt ? "USDT — TRC20" : "Bitcoin — BTC"}</strong>
+   <p><strong>Network:</strong> ${network}</p>
+   <div class="address" id="walletAddress">${address}</div>
+   <button type="button" class="copy" id="copyWallet">COPY WALLET ADDRESS</button>
+   <p class="muted">Send only ${isUsdt ? "USDT using the TRC20 network" : "BTC using the Bitcoin network"} to this address. Transfers on other networks may be lost.</p>
+  </div>`;
+ document.getElementById("copyWallet").addEventListener("click", async () => {
+  try {
+   await navigator.clipboard.writeText(address);
+   document.getElementById("copyWallet").textContent = "COPIED ✓";
+  } catch(e) {
+   message("Please select and copy the wallet address manually.", "error");
+  }
+ });
+}
+cryptoCurrency.addEventListener("change", renderCrypto);
+renderCrypto();
+
+const giftType = document.getElementById("giftType");
+function renderGiftType() {
+ const physical = giftType.value === "Physical";
+ document.getElementById("physicalFields").style.display = physical ? "block" : "none";
+ document.getElementById("ecodeFields").style.display = physical ? "none" : "block";
+}
+giftType.addEventListener("change", renderGiftType);
+
+function safeFileName(file) {
+ return file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
+}
+
+async function uploadProof(file, label) {
+ if (!file) throw new Error("Please upload " + label + ".");
+ const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
+ if (!allowed.includes(file.type)) throw new Error("Unsupported file type for " + label + ".");
+ if (file.size > 5 * 1024 * 1024) throw new Error("Each file must be 5MB or smaller.");
+ const path = ref + "/" + Date.now() + "_" + Math.random().toString(36).slice(2,8) + "_" + safeFileName(file);
+ const {data,error} = await db.storage.from("velora-payment-proofs").upload(path,file,{
+  contentType:file.type,
+  upsert:false
+ });
+ if (error) throw error;
+ return data.path;
+}
+
+async function submitPayment(button, details) {
+ if (!validBooking()) return;
+ button.disabled = true;
+ button.textContent = "SUBMITTING SECURELY...";
+ try {
+  const {data,error} = await db.rpc("submit_velora_payment_submission", {
+   p_reference: ref,
+   p_email: email,
+   p_method: details.method,
+   p_currency: details.currency || null,
+   p_network: details.network || null,
+   p_gift_type: details.giftType || null,
+   p_gift_country: details.giftCountry || null,
+   p_gift_amount: details.giftAmount || null,
+   p_gift_code: details.giftCode || null,
+   p_proof_paths: details.paths || []
+  });
+  if (error) throw error;
+  if (!data || data.success !== true) throw new Error("Submission could not be confirmed.");
+  message("Payment information submitted successfully! Your booking reference is " + ref + ". VELORA will review your submission. Your payment is not verified until our team approves it.", "success");
+  button.textContent = "SUBMITTED ✓";
+ } catch(error) {
+  message(error.message || "Submission failed. Please check your details and try again.", "error");
+  button.disabled = false;
+  button.textContent = details.buttonText;
+ }
+}
+
+document.getElementById("bankSubmit").addEventListener("click", async function() {
+ if (!validBooking()) return;
+ this.disabled = true;
+ this.textContent = "UPLOADING RECEIPT...";
+ try {
+  const file = document.getElementById("bankProof").files[0];
+  const path = await uploadProof(file,"your bank receipt");
+  await submitPayment(this,{
+   method:"bank_transfer",
+   currency:bankCurrency.value,
+   paths:[path],
+   buttonText:"SUBMIT BANK PAYMENT"
+  });
+ } catch(error) {
+  message(error.message || "Receipt upload failed.", "error");
+  this.disabled = false;
+  this.textContent = "SUBMIT BANK PAYMENT";
+ }
+});
+
+document.getElementById("cryptoSubmit").addEventListener("click", async function() {
+ if (!validBooking()) return;
+ this.disabled = true;
+ this.textContent = "UPLOADING SCREENSHOT...";
+ try {
+  const file = document.getElementById("cryptoProof").files[0];
+  const path = await uploadProof(file,"your crypto payment screenshot");
+  const isUsdt = cryptoCurrency.value === "USDT";
+  await submitPayment(this,{
+   method:"crypto",
+   currency:cryptoCurrency.value,
+   network:isUsdt ? "TRC20" : "Bitcoin",
+   paths:[path],
+   buttonText:"SUBMIT CRYPTO PAYMENT"
+  });
+ } catch(error) {
+  message(error.message || "Screenshot upload failed.", "error");
+  this.disabled = false;
+  this.textContent = "SUBMIT CRYPTO PAYMENT";
+ }
+});
+
+document.getElementById("giftSubmit").addEventListener("click", async function() {
+ if (!validBooking()) return;
+ const type = giftType.value;
+ const brand = document.getElementById("giftBrand").value.trim();
+ const country = document.getElementById("giftCountry").value.trim();
+ const amount = Number(document.getElementById("giftAmount").value);
+ const code = document.getElementById("giftCode").value.trim();
+
+ if (!brand || !country || !amount || amount <= 0) {
+  message("Please enter the gift card brand, country and valid amount.", "error");
+  return;
+ }
+ if (type === "E-code" && !code) {
+  message("Please enter your gift card e-code.", "error");
+  return;
+ }
+
+ this.disabled = true;
+ this.textContent = "SUBMITTING GIFT CARD...";
+ try {
+  let paths = [];
+  if (type === "Physical") {
+   const front = document.getElementById("giftFront").files[0];
+   const back = document.getElementById("giftBack").files[0];
+   if (!front || !back) throw new Error("Upload both the front and back photos of your gift card.");
+   paths.push(await uploadProof(front,"the front photo"));
+   paths.push(await uploadProof(back,"the back photo"));
+  }
+  await submitPayment(this,{
+   method:"gift_card",
+   giftType:type,
+   giftCountry:country,
+   giftAmount:amount,
+   giftCode:type === "E-code" ? code : null,
+   paths,
+   buttonText:"SUBMIT GIFT CARD"
+  });
+ } catch(error) {
+  message(error.message || "Gift card submission failed.", "error");
+  this.disabled = false;
+  this.textContent = "SUBMIT GIFT CARD";
+ }
+});
+</script>
+</body>
+</html>
