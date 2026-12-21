@@ -107,6 +107,16 @@ overflow-wrap:anywhere
 .form-note{
 font-size:13px;color:#777;line-height:1.7;margin-top:18px
 }
+.proof-panel{
+margin-top:20px;padding:20px;background:#fff;
+border:1px solid #e6e6e6;border-radius:10px;color:#333
+}
+.proof-panel h3{color:var(--navy);margin-bottom:12px}
+.proof-panel p{font-size:14px;line-height:1.8;margin-bottom:12px}
+.proof-panel input[type="file"]{
+padding:12px;font-size:14px;margin-bottom:15px
+}
+.proof-status{font-size:14px;margin-top:14px;overflow-wrap:anywhere}
 footer{
 background:#171c28;color:#ddd;padding:35px 20px;text-align:center
 }
@@ -343,7 +353,7 @@ form.addEventListener('submit', async function(e) {
   const timeout = setTimeout(() => controller.abort(), 25000);
 
   try {
-    // STEP 1: SAVE THE BOOKING IN SUPABASE
+    // STEP 1: SAVE BOOKING IN SUPABASE
 
     const dbResponse = await fetch(
       SUPABASE_URL + '/rest/v1/booking_requests',
@@ -422,21 +432,184 @@ form.addEventListener('submit', async function(e) {
       console.error('Email notification failed:', emailError);
     }
 
-    // STEP 3: DISPLAY BOOKING REFERENCE
+    // STEP 3: DISPLAY BOOKING REFERENCE AND RECEIPT UPLOAD
 
     form.reset();
 
     notice.className = 'notice show success';
 
-    notice.textContent =
-      'Your booking request has been saved successfully! ' +
-      'Your VELORA booking reference is: ' + reference +
-      '. Booking status: Pending. Payment status: Unverified. ' +
-      (
-        emailSent
-          ? 'Our management team has also been notified by email.'
-          : 'Your booking is saved, but email notification could not be confirmed.'
-      );
+    notice.innerHTML = `
+      <h3 style="margin-bottom:12px;color:#155c2c">
+        Booking Request Saved Successfully!
+      </h3>
+
+      <p>Your VELORA booking reference:</p>
+
+      <h3 style="color:#ad0000;margin:12px 0">
+        ${reference}
+      </h3>
+
+      <p>Booking Status: Pending</p>
+      <p>Payment Status: Unverified</p>
+
+      <div class="proof-panel">
+        <h3>Submit Payment Proof</h3>
+
+        <p>
+          Select your payment receipt from your phone gallery
+          or files. Accepted formats: JPG, PNG, WEBP or PDF.
+          Maximum file size: 5MB.
+        </p>
+
+        <input
+          type="file"
+          id="paymentProof"
+          accept="image/jpeg,image/png,image/webp,application/pdf"
+        >
+
+        <button
+          type="button"
+          id="uploadProofBtn"
+          class="submit"
+        >
+          UPLOAD PAYMENT RECEIPT
+        </button>
+
+        <p id="proofMessage" class="proof-status"></p>
+
+        <p style="margin-top:12px;font-size:12px">
+          Uploading a receipt does not automatically verify
+          payment. VELORA management will review your submission.
+        </p>
+      </div>
+
+      <p style="margin-top:15px;font-size:13px">
+        ${
+          emailSent
+            ? 'Our management team has also been notified by email.'
+            : 'Your booking is saved, but email notification could not be confirmed.'
+        }
+      </p>
+    `;
+
+    // STEP 4: HANDLE RECEIPT UPLOAD
+
+    document.getElementById('uploadProofBtn')
+    .addEventListener('click', async () => {
+
+      const fileInput = document.getElementById('paymentProof');
+      const uploadBtn = document.getElementById('uploadProofBtn');
+      const proofMessage = document.getElementById('proofMessage');
+
+      const file = fileInput.files[0];
+
+      if (!file) {
+        proofMessage.textContent = 'Please select your receipt first.';
+        proofMessage.style.color = '#ad0000';
+        return;
+      }
+
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'application/pdf'
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        proofMessage.textContent = 'Unsupported file format.';
+        proofMessage.style.color = '#ad0000';
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        proofMessage.textContent = 'File must not exceed 5MB.';
+        proofMessage.style.color = '#ad0000';
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = 'UPLOADING RECEIPT...';
+      proofMessage.textContent = 'Please wait while your receipt is uploaded.';
+
+      const extension = ({
+        'image/jpeg': 'jpg',
+        'image/png': 'png',
+        'image/webp': 'webp',
+        'application/pdf': 'pdf'
+      })[file.type];
+
+      const storagePath =
+        reference + '/receipt-' + crypto.randomUUID() + '.' + extension;
+
+      try {
+
+        // Upload receipt to private Supabase Storage bucket
+
+        const uploadResponse = await fetch(
+          SUPABASE_URL +
+          '/storage/v1/object/velora-payment-proofs/' +
+          storagePath.split('/').map(encodeURIComponent).join('/'),
+          {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_KEY,
+              'Content-Type': file.type,
+              'x-upsert': 'false'
+            },
+            body: file
+          }
+        );
+
+        if (!uploadResponse.ok) {
+          throw new Error(await uploadResponse.text());
+        }
+
+        // Attach receipt path to the booking using secure RPC
+
+        const recordResponse = await fetch(
+          SUPABASE_URL + '/rest/v1/rpc/submit_velora_booking_proof',
+          {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              p_reference: reference,
+              p_email: data.email,
+              p_storage_path: storagePath
+            })
+          }
+        );
+
+        if (!recordResponse.ok) {
+          throw new Error(await recordResponse.text());
+        }
+
+        proofMessage.style.color = '#155c2c';
+        proofMessage.textContent =
+          'Payment receipt uploaded successfully! VELORA management will review it.';
+
+        fileInput.disabled = true;
+        uploadBtn.textContent = 'RECEIPT SUBMITTED';
+
+      } catch (error) {
+
+        console.error('Receipt upload error:', error);
+
+        proofMessage.style.color = '#ad0000';
+        proofMessage.textContent =
+          'Receipt upload failed. Please try again or contact VELORA management.';
+
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'UPLOAD PAYMENT RECEIPT';
+
+      }
+
+    });
 
   } catch (error) {
     console.error(error);
