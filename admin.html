@@ -90,10 +90,12 @@ td{color:#e4e1dc}
 .filters input,.filters select,.field input,.field select,.field textarea{background:#111116;color:white;border:1px solid var(--line);border-radius:8px;padding:11px;outline:none}
 .filters input{min-width:190px}
 .filters select{min-width:130px}
-.action-row{display:flex;gap:6px}
+.action-row{display:flex;gap:6px;flex-wrap:wrap}
 .action-row button{padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:#292930;color:white;font-size:10px}
 .action-row .approve{background:#174d39;border-color:#267b59}
 .action-row .reject{background:#521c29;border-color:#8c2c43}
+.action-row .verify{background:#174d39;border-color:#267b59;color:#b5f3d3}
+.action-row .reverse{background:#521c29;border-color:#8c2c43;color:#ffb4c0}
 .empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px}
 .section-note{padding:18px;border:1px dashed #45434b;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.8}
 .notice{position:fixed;right:22px;bottom:22px;background:#25252c;border:1px solid var(--line);padding:14px 18px;border-radius:9px;z-index:60;font-size:12px;display:none;max-width:320px;box-shadow:0 10px 30px #0008}
@@ -193,7 +195,7 @@ h1{font-size:26px}
 </section>
 
 <section class="page" id="page-bookings">
- <div class="page-head"><div><div class="eyebrow">CLIENT OPERATIONS</div><h1>Booking Requests</h1><p class="sub">Review incoming celebrity booking enquiries.</p></div><button class="secondary" onclick="loadData()">↻ Refresh</button></div>
+ <div class="page-head"><div><div class="eyebrow">CLIENT OPERATIONS</div><h1>Booking Requests</h1><p class="sub">Review incoming celebrity booking enquiries and verify full payments.</p></div><button class="secondary" onclick="loadData()">↻ Refresh</button></div>
  <div class="panel">
   <div class="filters"><input id="bookingSearch" placeholder="Search name or reference..."><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Rejected</option></select></div>
   <div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>CLIENT</th><th>EMAIL</th><th>PERFORMER</th><th>EVENT DATE</th><th>BOOKING STATUS</th><th>PAYMENT</th><th>ACTIONS</th></tr></thead><tbody id="bookingRows"><tr><td colspan="8">Loading bookings...</td></tr></tbody></table></div>
@@ -272,7 +274,7 @@ $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 async function loadData(){
  toast("Refreshing VELORA records...");
  const [b,c]=await Promise.all([
-  db.from("booking_requests").select("booking_reference,customer_name,customer_email,celebrity_name,event_date,booking_status,payment_status,created_at").order("created_at",{ascending:false}).limit(500),
+  db.from("booking_requests").select("booking_reference,customer_name,customer_email,celebrity_name,event_date,booking_status,payment_status,created_at,payment_verified_at,payment_verified_by").order("created_at",{ascending:false}).limit(500),
   db.from("celebrities").select("id,full_name,country,category,photo_url,starting_price,currency,published,verified").order("full_name")
  ]);
  if(b.error){toast("Booking data: "+b.error.message);$("bookingRows").innerHTML='<tr><td colspan="8">Could not load bookings. Check administrator database permissions.</td></tr>'}
@@ -312,8 +314,16 @@ function renderBookings(){
  $("bookingRows").innerHTML=list.map(b=>`<tr>
  <td><strong>${safe(b.booking_reference)}</strong></td><td>${safe(b.customer_name)}</td><td>${safe(b.customer_email)}</td>
  <td>${safe(b.celebrity_name)}</td><td>${b.event_date?safe(b.event_date):"—"}</td>
- <td>${badge(b.booking_status)}</td><td><span class="status ${b.payment_status==="Verified"?"confirmed":"unverified"}">${safe(b.payment_status)}</span></td>
- <td><div class="action-row"><button onclick="viewBooking('${safe(b.booking_reference)}')">VIEW</button><button class="approve" onclick="changeStatus('${safe(b.booking_reference)}','Confirmed')">APPROVE</button><button class="reject" onclick="changeStatus('${safe(b.booking_reference)}','Rejected')">REJECT</button></div></td>
+ <td>${badge(b.booking_status)}</td>
+ <td><span class="status ${b.payment_status==="Verified"?"confirmed":"unverified"}">${safe(b.payment_status)}</span></td>
+ <td><div class="action-row">
+ <button onclick="viewBooking('${safe(b.booking_reference)}')">VIEW</button>
+ <button class="approve" onclick="changeStatus('${safe(b.booking_reference)}','Confirmed')">APPROVE</button>
+ <button class="reject" onclick="changeStatus('${safe(b.booking_reference)}','Rejected')">REJECT</button>
+ ${b.payment_status==="Verified"
+ ? `<button class="reverse" onclick="changePaymentStatus('${safe(b.booking_reference)}','Unverified')">REVERSE PAYMENT</button>`
+ : `<button class="verify" onclick="changePaymentStatus('${safe(b.booking_reference)}','Verified')">VERIFY PAYMENT</button>`}
+ </div></td>
  </tr>`).join("")||'<tr><td colspan="8" class="empty">No matching booking requests found.</td></tr>';
 }
 function renderRecent(){
@@ -322,13 +332,40 @@ function renderRecent(){
 }
 function viewBooking(ref){
  const b=bookings.find(x=>x.booking_reference===ref);if(!b)return;
- alert("BOOKING DETAILS\n\nReference: "+b.booking_reference+"\nClient: "+b.customer_name+"\nEmail: "+b.customer_email+"\nPerformer: "+b.celebrity_name+"\nEvent date: "+(b.event_date||"Not specified")+"\nBooking status: "+b.booking_status+"\nPayment status: "+b.payment_status);
+ alert("BOOKING DETAILS\n\nReference: "+b.booking_reference+"\nClient: "+b.customer_name+"\nEmail: "+b.customer_email+"\nPerformer: "+b.celebrity_name+"\nEvent date: "+(b.event_date||"Not specified")+"\nBooking status: "+b.booking_status+"\nPayment status: "+b.payment_status+"\nPayment verified at: "+(b.payment_verified_at?new Date(b.payment_verified_at).toLocaleString():"Not verified")+"\nVerified by admin ID: "+(b.payment_verified_by||"Not recorded"));
 }
 async function changeStatus(ref,status){
  if(!confirm("Change booking "+ref+" to "+status+"?"))return;
  const {error}=await db.from("booking_requests").update({booking_status:status,updated_at:new Date().toISOString()}).eq("booking_reference",ref);
  if(error){toast("Could not update booking: "+error.message);return}
  toast("Booking status updated.");
+ await loadData();
+}
+async function changePaymentStatus(ref,status){
+ const b=bookings.find(x=>x.booking_reference===ref);
+ if(!b)return;
+
+ if(status==="Verified"){
+  if(!confirm("Have you checked the payment evidence and confirmed that the FULL payment has arrived in VELORA's account or wallet? Only proceed if the funds have actually arrived."))return;
+ }else{
+  if(!confirm("Reverse payment verification for "+ref+"?"))return;
+ }
+
+ const now=new Date().toISOString();
+
+ const {error}=await db.from("booking_requests").update({
+  payment_status:status,
+  payment_verified_at:status==="Verified"?now:null,
+  payment_verified_by:status==="Verified"?currentUser.id:null,
+  updated_at:now
+ }).eq("booking_reference",ref);
+
+ if(error){
+  toast("Payment update failed: "+error.message);
+  return;
+ }
+
+ toast(status==="Verified"?"Payment verified successfully.":"Payment verification reversed.");
  await loadData();
 }
 function renderChart(){
@@ -349,7 +386,7 @@ function renderActivity(){
  $("activity").innerHTML=html;$("notificationList").innerHTML=html;
 }
 function renderCelebrities(){
- $("celebrityRows").innerHTML=celebrities.map(c=>`<tr><td>${c.photo_url?`<img src="${safe(c.photo_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px">`:"♛"}</td><td>${safe(c.full_name)}</td><td>${safe(c.country||"—")}</td><td>${safe(c.currency||"USD")} ${Number(c.starting_price||0).toLocaleString()}</td><td>${c.published?'<span class="status confirmed">Published</span>':'<span class="status pending">Draft</span>'}</td><td>${c.verified?"Verified":"—"}</td></tr>`).join("")||'<tr><td colspan="6">No talent profiles found.</td></tr>';
+ $("celebrityRows").innerHTML=celebrities.map(c=>`<tr><td>${c.photo_url?`<img src="${safe(c.photo_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px">`:"♛"}</td><td>${safe(c.full_name)}</td><td>${safe(c.country||"—")}</td><td>${safe(c.currency||"USD")} ${Number(c.starting_price||0).toLocaleString()}</td><td>${c.published?'<span class="status confirmed">Published</span>':'<span class="status pending">Draft'}</span></td><td>${c.verified?"Verified":"—"}</td></tr>`).join("")||'<tr><td colspan="6">No talent profiles found.</td></tr>';
 }
 function renderClients(){
  const map={};bookings.forEach(b=>{const k=b.customer_email||b.customer_name;if(!map[k])map[k]={name:b.customer_name,email:b.customer_email,count:0,date:b.created_at};map[k].count++;if(b.created_at>map[k].date)map[k].date=b.created_at});
