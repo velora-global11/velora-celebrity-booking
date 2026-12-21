@@ -1,436 +1,360 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ad0000">
-<title>VELORA | Admin Dashboard</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>VELORA | Executive Command Centre</title>
+<link rel="icon" href="favicon.svg">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#ad0000;--darkred:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+:root{--bg:#101014;--panel:#19191f;--panel2:#202027;--line:#303039;--red:#C41E3A;--gold:#D4AF37;--text:#f4f1eb;--muted:#92919b;--green:#37c98b;--yellow:#e6bd50;--blue:#70a9ed}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--navy);font-family:'DM Sans',sans-serif}
-header{background:var(--red);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font:800 27px 'Playfair Display',serif;letter-spacing:2px}
-button{cursor:pointer;border:0;border-radius:5px;padding:12px 17px;font-weight:800;font-family:inherit}
-.primary{background:var(--red);color:white}
-.primary:hover{background:var(--darkred)}
-.dark{background:var(--navy);color:white}
-.gold{background:var(--gold);color:var(--navy)}
-.danger{background:#ffe3e3;color:#9b0000}
-.hidden{display:none!important}
-main{max-width:1200px;margin:35px auto;padding:0 18px}
-h1,h2{font-family:'Playfair Display',serif}
-h1{font-size:34px;margin-bottom:5px}
-.muted{color:#687080;font-size:14px}
-.card{background:white;padding:24px;border-radius:10px;box-shadow:0 5px 20px #10182712;margin-bottom:22px}
-.login{max-width:440px;margin:75px auto}
-label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:5px;font:14px 'DM Sans',sans-serif;background:white;color:var(--navy)}
-textarea{min-height:110px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
-.stat{background:white;padding:20px;border-radius:9px;border-bottom:3px solid var(--gold)}
-.stat strong{display:block;font-size:27px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #eee;font-size:13px}
-th{background:#faf7f3}
-.table-wrap{overflow-x:auto}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#eee}
-.live{background:#e0f5e8;color:#176b36}
-.photo{width:48px;height:48px;object-fit:cover;border-radius:5px}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.actions button{padding:8px 10px;font-size:11px}
-#message{padding:12px;border-radius:5px;margin:12px 0;font-size:13px}
-.success{background:#e0f5e8;color:#176b36}
-.error{background:#ffe3e3;color:#990000}
-#editor{border-top:3px solid var(--gold)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#151519;border-right:1px solid var(--line);padding:25px 16px;z-index:20;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;padding:0 12px 30px;border-bottom:1px solid var(--line)}
+.logo-mark{width:39px;height:39px;background:var(--red);display:grid;place-items:center;border-radius:11px;color:white;font-size:22px}
+.logo strong{font:800 25px 'Playfair Display';letter-spacing:2px}
+.logo small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:3px}
+.nav-label{font-size:10px;color:#666570;letter-spacing:2px;font-weight:800;padding:25px 12px 10px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#aaa9b2;text-align:left;padding:12px;border-radius:9px;font-size:13px;display:flex;align-items:center;gap:12px;transition:.2s}
+.nav button:hover,.nav button.active{background:#292027;color:white}
+.nav button.active{border-left:3px solid var(--red)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.count{margin-left:auto;background:var(--red);color:white;border-radius:20px;padding:3px 7px;font-size:10px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+.main{margin-left:250px;padding:0 34px 45px}
+.topbar{height:83px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;background:#101014ed;backdrop-filter:blur(15px);z-index:10}
+.search{width:min(390px,45%);position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 15px 12px 40px;color:white;outline:none}
+.search span{position:absolute;left:14px;top:10px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:13px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:white;border-radius:9px;padding:11px 13px;position:relative}
+.admin-profile{display:flex;align-items:center;gap:10px}
+.avatar{width:37px;height:37px;border-radius:50%;background:linear-gradient(140deg,var(--gold),var(--red));display:grid;place-items:center;font-weight:800}
+.admin-profile strong{font-size:12px;display:block}
+.admin-profile small{font-size:10px;color:var(--muted)}
+.primary{border:0;background:var(--red);color:white;border-radius:8px;padding:12px 16px;font-weight:800;font-size:12px;transition:.2s}
+.primary:hover{background:#e02b49;transform:translateY(-1px)}
+.secondary{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:8px;padding:10px 13px;font-size:12px}
+.page{display:none;padding-top:30px;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:2px}
+h1{font:700 30px 'Playfair Display';margin:8px 0}
+h2{font:700 20px 'Playfair Display';margin:0}
+h3{font-size:14px;margin:0}
+.sub{color:var(--muted);font-size:12px;line-height:1.7}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 8px 25px #0002}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:34px;height:34px;border-radius:9px;background:#c41e3a22;color:#ed6b7d;display:grid;place-items:center}
+.stat strong{display:block;font-size:28px;margin:15px 0 4px}
+.stat small{color:var(--muted);font-size:10px}
+.content-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:17px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.chart{height:205px;display:flex;align-items:end;gap:8px;padding:10px 4px 25px;border-bottom:1px solid var(--line);position:relative}
+.chart-col{flex:1;height:100%;display:flex;align-items:end;position:relative}
+.chart-bar{width:100%;min-height:3px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#86132a,var(--red));transition:height .5s}
+.chart-col span{position:absolute;top:calc(100% + 8px);font-size:9px;color:var(--muted);left:50%;transform:translateX(-50%)}
+.legend{display:flex;gap:17px;color:var(--muted);font-size:10px;margin-top:18px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:14px 11px;font-size:11px;white-space:nowrap}
+th{color:var(--muted);font-size:10px;font-weight:700}
+td{color:#e4e1dc}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800}
+.pending{background:#e6bd5020;color:var(--yellow)}
+.confirmed{background:#37c98b20;color:var(--green)}
+.rejected{background:#c41e3a25;color:#ff7185}
+.unverified{background:#70a9ed20;color:var(--blue)}
+.activity{display:grid;gap:17px}
+.activity-item{display:flex;gap:12px;font-size:11px;line-height:1.6}
+.activity-icon{width:28px;height:28px;flex:none;border-radius:50%;background:#c41e3a22;color:#ef7184;display:grid;place-items:center}
+.activity small{display:block;color:var(--muted);margin-top:3px}
+.talent-list{display:grid;gap:13px}
+.talent{display:flex;align-items:center;gap:11px}
+.talent img{width:39px;height:39px;border-radius:9px;object-fit:cover;background:#333}
+.talent strong{font-size:12px}
+.talent small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.talent b{margin-left:auto;font-size:11px;color:var(--gold)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.filters input,.filters select,.field input,.field select,.field textarea{background:#111116;color:white;border:1px solid var(--line);border-radius:8px;padding:11px;outline:none}
+.filters input{min-width:190px}
+.filters select{min-width:130px}
+.action-row{display:flex;gap:6px}
+.action-row button{padding:7px 9px;border-radius:6px;border:1px solid var(--line);background:#292930;color:white;font-size:10px}
+.action-row .approve{background:#174d39;border-color:#267b59}
+.action-row .reject{background:#521c29;border-color:#8c2c43}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:12px}
+.section-note{padding:18px;border:1px dashed #45434b;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.8}
+.notice{position:fixed;right:22px;bottom:22px;background:#25252c;border:1px solid var(--line);padding:14px 18px;border-radius:9px;z-index:60;font-size:12px;display:none;max-width:320px;box-shadow:0 10px 30px #0008}
+.login-wrap{max-width:420px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px}
+.login-wrap .logo{padding:0 0 20px;margin-bottom:20px}
+.field{margin:15px 0}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%}
+.login-wrap button{width:100%;margin-top:10px}
+.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:215px}.main{margin-left:215px;padding:0 20px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
 @media(max-width:650px){
-.stats{grid-template-columns:1fr 1fr}
-.grid{grid-template-columns:1fr}
-header{padding:15px}
-main{margin:20px auto}
-.card{padding:17px}
-h1{font-size:29px}
+.sidebar{transform:translateX(-100%);transition:.25s;width:265px;box-shadow:15px 0 40px #0008}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;padding:0 14px 35px}
+.topbar{height:70px}
+.mobile-menu{display:block}
+.search{width:45%}
+.search input{padding:10px 8px 10px 30px;font-size:11px}
+.search span{left:9px}
+.admin-profile .profile-text{display:none}
+.top-actions{gap:7px}
+.top-actions .primary{padding:10px;font-size:10px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat strong{font-size:23px}
+.stat-top{font-size:10px}
+.page-head{align-items:flex-start;flex-direction:column}
+h1{font-size:26px}
+.panel{padding:15px}
 }
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo">VELORA</div>
-<button id="logout" class="gold hidden" onclick="logout()">LOG OUT</button>
+<div id="loginScreen" class="login-wrap" style="display:none">
+ <div class="logo"><div class="logo-mark">◆</div><div><strong>VELORA</strong><small>EXECUTIVE ACCESS</small></div></div>
+ <h2>Welcome back.</h2>
+ <p class="sub">Sign in to your executive management account.</p>
+ <div id="loginError" class="sub"></div>
+ <form id="loginForm">
+  <div class="field"><label>ADMIN EMAIL</label><input id="email" type="email" required autocomplete="username"></div>
+  <div class="field"><label>PASSWORD</label><input id="password" type="password" required autocomplete="current-password"></div>
+  <button class="primary">SECURE SIGN IN</button>
+ </form>
+</div>
+
+<div class="app" id="app" style="display:none">
+<aside class="sidebar" id="sidebar">
+ <div class="logo"><div class="logo-mark">◆</div><div><strong>VELORA</strong><small>EXECUTIVE COMMAND</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+  <button data-page="bookings"><span class="nav-icon">▤</span>Booking Requests <span class="count" id="pendingCount">0</span></button>
+  <button data-page="celebrities"><span class="nav-icon">♛</span>Celebrities / Talent</button>
+  <button data-page="events"><span class="nav-icon">▣</span>Events & Tickets</button>
+  <button data-page="clients"><span class="nav-icon">♙</span>Clients</button>
+  <button data-page="messages"><span class="nav-icon">✉</span>Messages / Inquiries</button>
+  <button data-page="analytics"><span class="nav-icon">▥</span>Analytics</button>
+  <button data-page="notifications"><span class="nav-icon">♧</span>Notifications</button>
+ </nav>
+ <div class="nav-label">PREFERENCES</div>
+ <nav class="nav"><button data-page="settings"><span class="nav-icon">⚙</span>Settings</button></nav>
+ <div class="sidebar-bottom"><button id="logout" style="width:100%;background:transparent;color:#e77b8b;text-align:left;padding:12px;border:0">↪ &nbsp; Log out</button></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+ <div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search bookings, celebrities..."></div>
+ <div class="top-actions">
+  <button class="icon-btn" id="bell">♧</button>
+  <button class="primary" id="newBooking">+ New Booking</button>
+  <div class="admin-profile"><div class="avatar">V</div><div class="profile-text"><strong id="adminName">Administrator</strong><small>Executive Admin</small></div></div>
+ </div>
 </header>
 
-<main>
-
-<section id="loginPanel" class="card login">
-<h1>Admin Login</h1>
-<p class="muted">Sign in to manage the VELORA talent roster.</p>
-<div id="loginMessage"></div>
-<form id="loginForm">
-<label>Email Address</label>
-<input type="email" id="email" required autocomplete="username">
-<label>Password</label>
-<input type="password" id="password" required autocomplete="current-password">
-<button class="primary" style="width:100%;margin-top:20px">SIGN IN</button>
-</form>
+<section class="page active" id="page-dashboard">
+ <div class="page-head"><div><div class="eyebrow">OVERVIEW / DECEMBER 2026</div><h1>Good to see you.</h1><p class="sub">Your VELORA business at a glance.</p></div><button class="secondary" id="refresh">↻ &nbsp; Refresh data</button></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">Total Bookings <span class="stat-icon">▤</span></div><strong id="totalBookings">—</strong><small>All recorded requests</small></div>
+  <div class="stat"><div class="stat-top">Pending Requests <span class="stat-icon">◷</span></div><strong id="pendingBookings">—</strong><small>Awaiting review</small></div>
+  <div class="stat"><div class="stat-top">Confirmed Bookings <span class="stat-icon">✓</span></div><strong id="confirmedBookings">—</strong><small>Confirmed requests</small></div>
+  <div class="stat"><div class="stat-top">Revenue This Month <span class="stat-icon">◇</span></div><strong style="font-size:20px">Not connected</strong><small>Payment records required</small></div>
+  <div class="stat"><div class="stat-top">Active Celebrities <span class="stat-icon">♛</span></div><strong id="activeCelebrities">—</strong><small>Published talent profiles</small></div>
+  <div class="stat"><div class="stat-top">Visitors Today <span class="stat-icon">◉</span></div><strong>Not connected</strong><small>Visitor analytics not installed</small></div>
+ </div>
+ <div class="content-grid">
+  <div class="panel"><div class="panel-head"><div><h2>Bookings Overview</h2><p class="sub">Requests received over the last 30 days</p></div><span class="eyebrow">30 DAYS</span></div><div class="chart" id="bookingChart"></div><div class="legend"><span><i class="dot"></i>Booking requests</span></div></div>
+  <div class="panel"><div class="panel-head"><div><h2>Top Requested Talent</h2><p class="sub">Based on recorded booking requests</p></div></div><div class="talent-list" id="topTalent"><div class="empty">Loading talent data...</div></div></div>
+ </div>
+ <div class="content-grid">
+  <div class="panel"><div class="panel-head"><h2>Recent Booking Requests</h2><button class="secondary" onclick="showPage('bookings')">View all →</button></div><div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>CLIENT</th><th>PERFORMER</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></div>
+  <div class="panel"><div class="panel-head"><h2>Live Activity</h2><span class="eyebrow">LATEST</span></div><div class="activity" id="activity"><div class="empty">Activity will appear here.</div></div></div>
+ </div>
+ <div class="panel"><div class="panel-head"><h2>Upcoming Events</h2><span class="sub">Events management</span></div><div class="section-note">Your event and ticket management area is ready for integration. Event schedules and ticket inventory will appear here when connected to the events database.</div></div>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="toolbar">
-<div>
-<h1>Admin Dashboard</h1>
-<p class="muted">Manage VELORA celebrity profiles and listings.</p>
-</div>
-<button class="primary" onclick="newCelebrity()">+ ADD CELEBRITY</button>
-</div>
-
-<div id="message" class="hidden"></div>
-
-<div class="stats">
-<div class="stat"><span class="muted">Total Profiles</span><strong id="total">0</strong></div>
-<div class="stat"><span class="muted">Published</span><strong id="published">0</strong></div>
-<div class="stat"><span class="muted">Verified</span><strong id="verified">0</strong></div>
-</div>
-
-<section id="editor" class="card hidden">
-<div class="toolbar">
-<h2 id="editorTitle">Add Celebrity</h2>
-<button class="danger" onclick="closeEditor()">CLOSE</button>
-</div>
-
-<form id="celebrityForm">
-<input type="hidden" id="celebrityId">
-
-<div class="grid">
-<div>
-<label>Full Name *</label>
-<input id="name" required>
-</div>
-<div>
-<label>Profile URL Slug *</label>
-<input id="slug" required placeholder="celebrity-name">
-</div>
-<div>
-<label>Category</label>
-<select id="category">
-<option value="">Select category</option>
-<option>Music Performers</option>
-<option>Actors & Entertainers</option>
-<option>Speakers & Hosts</option>
-<option>Sports Personalities</option>
-<option>Other</option>
-</select>
-</div>
-<div>
-<label>Country / Region</label>
-<input id="country" placeholder="Country">
-</div>
-<div>
-<label>Starting Booking Price (USD) *</label>
-<input id="price" type="number" min="0" step="0.01" required>
-</div>
-<div>
-<label>Profile Photo URL</label>
-<input id="photo" type="url" placeholder="https://...">
-
-<label for="photoFile">Or upload from your phone gallery</label>
-<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
-
-<p class="muted">JPG, PNG or WEBP · Maximum 10 MB. A selected gallery photo replaces the photo URL when saved.</p>
-</div>
-</div>
-
-<label>Biography</label>
-<textarea id="bio" placeholder="Write an accurate celebrity biography..."></textarea>
-
-<div class="grid">
-<div>
-<label><input type="checkbox" id="isVerified" style="width:auto"> Verified identity</label>
-</div>
-<div>
-<label><input type="checkbox" id="isPublished" style="width:auto"> Publish profile publicly</label>
-</div>
-</div>
-
-<button class="primary" type="submit" style="margin-top:18px">SAVE PROFILE</button>
-<button type="button" class="dark" onclick="closeEditor()">CANCEL</button>
-</form>
+<section class="page" id="page-bookings">
+ <div class="page-head"><div><div class="eyebrow">CLIENT OPERATIONS</div><h1>Booking Requests</h1><p class="sub">Review incoming celebrity booking enquiries.</p></div><button class="secondary" onclick="loadData()">↻ Refresh</button></div>
+ <div class="panel">
+  <div class="filters"><input id="bookingSearch" placeholder="Search name or reference..."><select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Rejected</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>REFERENCE</th><th>CLIENT</th><th>EMAIL</th><th>PERFORMER</th><th>EVENT DATE</th><th>BOOKING STATUS</th><th>PAYMENT</th><th>ACTIONS</th></tr></thead><tbody id="bookingRows"><tr><td colspan="8">Loading bookings...</td></tr></tbody></table></div>
+ </div>
 </section>
 
-<section class="card">
-<div class="toolbar">
-<h2>Celebrity Profiles</h2>
-<button class="dark" onclick="loadCelebrities()">REFRESH</button>
-</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Photo</th>
-<th>Name</th>
-<th>Starting Price</th>
-<th>Published</th>
-<th>Verified</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody id="celebrityRows">
-<tr><td colspan="6">Loading profiles...</td></tr>
-</tbody>
-</table>
-</div>
+<section class="page" id="page-celebrities">
+ <div class="page-head"><div><div class="eyebrow">TALENT DIRECTORY</div><h1>Celebrities & Talent</h1><p class="sub">Manage your public roster and profile listings.</p></div><button class="primary" id="addCelebrity">+ Add Celebrity</button></div>
+ <div class="panel"><div class="panel-head"><h2>Talent Directory</h2><button class="secondary" onclick="loadData()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>PROFILE</th><th>NAME</th><th>COUNTRY</th><th>PRICE</th><th>VISIBILITY</th><th>VERIFIED</th></tr></thead><tbody id="celebrityRows"><tr><td colspan="6">Loading talent...</td></tr></tbody></table></div><p class="sub" style="margin-top:14px">For full profile editing and gallery uploads, use the existing celebrity editor.</p><a href="admin.html#talent-editor" class="sub">Open talent editor</a></div>
 </section>
-</section>
+
+<section class="page" id="page-events"><div class="page-head"><div><div class="eyebrow">EVENT OPERATIONS</div><h1>Events & Tickets</h1></div></div><div class="panel"><h2>Event management</h2><p class="sub">Create events, manage ticket types, inventory and ticket delivery.</p><div class="section-note" style="margin-top:20px">Event and ticket database integration is the next module. No sample ticket sales or event records are being presented as real data.</div></div></section>
+<section class="page" id="page-clients"><div class="page-head"><div><div class="eyebrow">CUSTOMER RELATIONSHIPS</div><h1>Clients</h1></div></div><div class="panel"><h2>Client directory</h2><p class="sub">Customers are currently identified from booking records.</p><div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>EMAIL</th><th>BOOKINGS</th><th>LATEST REQUEST</th></tr></thead><tbody id="clientRows"></tbody></table></div></div></section>
+<section class="page" id="page-messages"><div class="page-head"><div><div class="eyebrow">COMMUNICATIONS</div><h1>Messages & Inquiries</h1></div></div><div class="panel"><h2>Customer communications</h2><div class="section-note" style="margin-top:18px">Contact form and email inbox integration will be connected here. No messages are displayed until a message source is connected.</div></div></section>
+<section class="page" id="page-analytics"><div class="page-head"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Analytics</h1></div></div><div class="stats"><div class="stat"><div class="stat-top">Total bookings</div><strong id="analyticsBookings">—</strong></div><div class="stat"><div class="stat-top">Confirmed</div><strong id="analyticsConfirmed">—</strong></div><div class="stat"><div class="stat-top">Pending</div><strong id="analyticsPending">—</strong></div></div><div class="panel"><h2>Booking activity</h2><p class="sub">Live booking counts from your booking database.</p><div class="chart" id="analyticsChart"></div></div></section>
+<section class="page" id="page-notifications"><div class="page-head"><div><div class="eyebrow">SYSTEM ALERTS</div><h1>Notifications</h1></div></div><div class="panel"><h2>Recent activity</h2><div id="notificationList" class="activity"></div></div></section>
+<section class="page" id="page-settings"><div class="page-head"><div><div class="eyebrow">PREFERENCES & SECURITY</div><h1>Settings</h1></div></div><div class="panel"><h2>Administrator account</h2><p class="sub" id="settingsEmail"></p><div class="section-note" style="margin-top:20px">Administrator access is protected by Supabase authentication and the VELORA admin role. Account roles must be assigned securely in Supabase.</div></div></section>
 </main>
+</div>
+<div class="notice" id="toast"></div>
 
 <script>
-const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const SUPABASE_URL="https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY="sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let bookings=[],celebrities=[],currentUser=null;
 
-const configured =
-!SUPABASE_URL.includes("YOUR_") &&
-!SUPABASE_KEY.includes("YOUR_");
-
-let db = null;
-let currentProfiles = [];
-
-if(configured){
-db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name)?.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("sidebar").classList.remove("open");
 }
-
-const $ = id => document.getElementById(id);
-
-function message(text,type="success"){
-$("message").textContent=text;
-$("message").className=type;
-$("message").classList.remove("hidden");
-}
-
-function loginMessage(text,type="error"){
-$("loginMessage").textContent=text;
-$("loginMessage").className=type;
-}
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+$("newBooking").onclick=()=>{window.location.href="book.html"};
+$("bell").onclick=()=>showPage("notifications");
+$("refresh").onclick=loadData;
+$("bookingSearch").oninput=renderBookings;
+$("statusFilter").onchange=renderBookings;
+$("globalSearch").oninput=e=>{showPage("bookings");$("bookingSearch").value=e.target.value;renderBookings()};
+$("addCelebrity").onclick=()=>window.location.href="admin.html#talent-editor";
 
 async function init(){
-if(!configured){
-loginMessage("Supabase settings are missing. Add your project URL and publishable/anon key in this file.");
-return;
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){$("loginScreen").style.display="block";return}
+ await enterDashboard();
 }
-const {data:{session}}=await db.auth.getSession();
-if(session) await showDashboard();
-}
-
 $("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-if(!configured)return;
-loginMessage("Signing in...","success");
-const {error}=await db.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
+ e.preventDefault();
+ $("loginError").textContent="Signing in...";
+ const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){$("loginError").textContent=error.message;return}
+ await enterDashboard();
 });
-if(error){
-loginMessage(error.message,"error");
-return;
+async function enterDashboard(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user||user.app_metadata?.role!=="admin"){
+  await db.auth.signOut();
+  $("loginScreen").style.display="block";
+  $("loginError").textContent="Administrator access required. This account does not have the VELORA admin role.";
+  return;
+ }
+ currentUser=user;
+ $("loginScreen").style.display="none";
+ $("app").style.display="block";
+ $("adminName").textContent=user.email?.split("@")[0]||"Administrator";
+ $("settingsEmail").textContent="Signed in as "+user.email;
+ await loadData();
 }
-await showDashboard();
-});
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 
-async function showDashboard(){
-const {data:{user}}=await db.auth.getUser();
-if(!user || user.app_metadata?.role!=="admin"){
-await db.auth.signOut();
-loginMessage("This account does not have administrator permissions. Sign in again after the admin role is assigned.");
-return;
+async function loadData(){
+ toast("Refreshing VELORA records...");
+ const [b,c]=await Promise.all([
+  db.from("booking_requests").select("booking_reference,customer_name,customer_email,celebrity_name,event_date,booking_status,payment_status,created_at").order("created_at",{ascending:false}).limit(500),
+  db.from("celebrities").select("id,full_name,country,category,photo_url,starting_price,currency,published,verified").order("full_name")
+ ]);
+ if(b.error){toast("Booking data: "+b.error.message);$("bookingRows").innerHTML='<tr><td colspan="8">Could not load bookings. Check administrator database permissions.</td></tr>'}
+ else bookings=b.data||[];
+ if(c.error){toast("Celebrity data: "+c.error.message)}
+ else celebrities=c.data||[];
+ renderAll();
 }
-$("loginPanel").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("logout").classList.remove("hidden");
-await loadCelebrities();
+function badge(status){
+ const s=String(status||"Pending");
+ const cls=s.toLowerCase()==="confirmed"?"confirmed":s.toLowerCase()==="rejected"?"rejected":"pending";
+ return `<span class="status ${cls}">${safe(s)}</span>`;
 }
-
-async function logout(){
-await db.auth.signOut();
-$("dashboard").classList.add("hidden");
-$("logout").classList.add("hidden");
-$("loginPanel").classList.remove("hidden");
+function renderAll(){
+ const pending=bookings.filter(b=>b.booking_status==="Pending").length;
+ const confirmed=bookings.filter(b=>b.booking_status==="Confirmed").length;
+ $("totalBookings").textContent=bookings.length;
+ $("pendingBookings").textContent=pending;
+ $("confirmedBookings").textContent=confirmed;
+ $("pendingCount").textContent=pending;
+ $("activeCelebrities").textContent=celebrities.filter(c=>c.published).length;
+ $("analyticsBookings").textContent=bookings.length;
+ $("analyticsConfirmed").textContent=confirmed;
+ $("analyticsPending").textContent=pending;
+ renderBookings();
+ renderRecent();
+ renderChart();
+ renderTalent();
+ renderClients();
+ renderActivity();
+ renderCelebrities();
 }
-
-async function loadCelebrities(){
-const {data,error}=await db.from("celebrities")
-.select("*").order("created_at",{ascending:false});
-if(error){message(error.message,"error");return;}
-currentProfiles=data||[];
-$("total").textContent=currentProfiles.length;
-$("published").textContent=currentProfiles.filter(x=>x.published).length;
-$("verified").textContent=currentProfiles.filter(x=>x.verified).length;
-
-$("celebrityRows").innerHTML=currentProfiles.map(c=>`
-<tr>
-<td>${c.photo_url?`<img class="photo" src="${escapeHtml(c.photo_url)}" alt="">`:"—"}</td>
-<td><strong>${escapeHtml(c.full_name)}</strong><br><small>${escapeHtml(c.category||"Uncategorised")}</small></td>
-<td>$${Number(c.starting_price).toLocaleString("en-US")}</td>
-<td><span class="status ${c.published?"live":""}">${c.published?"Published":"Draft"}</span></td>
-<td>${c.verified?"Yes":"No"}</td>
-<td><div class="actions">
-<button class="dark" onclick="editCelebrity('${c.id}')">EDIT</button>
-<button class="primary" onclick="togglePublish('${c.id}')">${c.published?"UNPUBLISH":"PUBLISH"}</button>
-<button class="danger" onclick="deleteCelebrity('${c.id}')">DELETE</button>
-</div></td>
-</tr>`).join("") || '<tr><td colspan="6">No celebrity profiles yet. Add your first profile.</td></tr>';
+function renderBookings(){
+ const q=($("bookingSearch")?.value||"").toLowerCase();
+ const status=$("statusFilter")?.value||"";
+ const list=bookings.filter(b=>(!status||b.booking_status===status)&&(!q||[b.booking_reference,b.customer_name,b.customer_email,b.celebrity_name].some(x=>String(x||"").toLowerCase().includes(q))));
+ $("bookingRows").innerHTML=list.map(b=>`<tr>
+ <td><strong>${safe(b.booking_reference)}</strong></td><td>${safe(b.customer_name)}</td><td>${safe(b.customer_email)}</td>
+ <td>${safe(b.celebrity_name)}</td><td>${b.event_date?safe(b.event_date):"—"}</td>
+ <td>${badge(b.booking_status)}</td><td><span class="status ${b.payment_status==="Verified"?"confirmed":"unverified"}">${safe(b.payment_status)}</span></td>
+ <td><div class="action-row"><button onclick="viewBooking('${safe(b.booking_reference)}')">VIEW</button><button class="approve" onclick="changeStatus('${safe(b.booking_reference)}','Confirmed')">APPROVE</button><button class="reject" onclick="changeStatus('${safe(b.booking_reference)}','Rejected')">REJECT</button></div></td>
+ </tr>`).join("")||'<tr><td colspan="8" class="empty">No matching booking requests found.</td></tr>';
 }
-
-function escapeHtml(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
+function renderRecent(){
+ const list=bookings.slice(0,6);
+ $("recentRows").innerHTML=list.map(b=>`<tr><td>${safe(b.booking_reference)}</td><td>${safe(b.customer_name)}</td><td>${safe(b.celebrity_name)}</td><td>${badge(b.booking_status)}</td><td>${new Date(b.created_at).toLocaleDateString()}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No booking requests yet.</td></tr>';
 }
-
-function newCelebrity(){
-$("celebrityForm").reset();
-$("celebrityId").value="";
-$("editorTitle").textContent="Add Celebrity";
-$("editor").classList.remove("hidden");
-window.scrollTo({top:$("editor").offsetTop,behavior:"smooth"});
+function viewBooking(ref){
+ const b=bookings.find(x=>x.booking_reference===ref);if(!b)return;
+ alert("BOOKING DETAILS\n\nReference: "+b.booking_reference+"\nClient: "+b.customer_name+"\nEmail: "+b.customer_email+"\nPerformer: "+b.celebrity_name+"\nEvent date: "+(b.event_date||"Not specified")+"\nBooking status: "+b.booking_status+"\nPayment status: "+b.payment_status);
 }
-
-function closeEditor(){
-$("editor").classList.add("hidden");
+async function changeStatus(ref,status){
+ if(!confirm("Change booking "+ref+" to "+status+"?"))return;
+ const {error}=await db.from("booking_requests").update({booking_status:status,updated_at:new Date().toISOString()}).eq("booking_reference",ref);
+ if(error){toast("Could not update booking: "+error.message);return}
+ toast("Booking status updated.");
+ await loadData();
 }
-
-function editCelebrity(id){
-const c=currentProfiles.find(x=>x.id===id);
-if(!c)return;
-$("celebrityId").value=c.id;
-$("name").value=c.full_name||"";
-$("slug").value=c.slug||"";
-$("category").value=c.category||"";
-$("country").value=c.country||"";
-$("price").value=c.starting_price||0;
-$("photo").value=c.photo_url||"";
-$("photoFile").value="";
-$("bio").value=c.biography||"";
-$("isVerified").checked=!!c.verified;
-$("isPublished").checked=!!c.published;
-$("editorTitle").textContent="Edit Celebrity";
-$("editor").classList.remove("hidden");
-window.scrollTo({top:$("editor").offsetTop,behavior:"smooth"});
+function renderChart(){
+ const days=[];
+ for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);days.push({key,label:d.toLocaleDateString("en",{day:"numeric",month:"short"}),count:bookings.filter(b=>String(b.created_at).slice(0,10)===key).length})}
+ const max=Math.max(1,...days.map(x=>x.count));
+ const html=days.map(d=>`<div class="chart-col"><div class="chart-bar" title="${d.count} bookings" style="height:${Math.max(3,d.count/max*100)}%"></div><span>${d.label.split(" ")[0]}</span></div>`).join("");
+ $("bookingChart").innerHTML=html;$("analyticsChart").innerHTML=html;
 }
-
-$("name").addEventListener("input",()=>{
-if(!$("celebrityId").value){
-$("slug").value=$("name").value.toLowerCase()
-.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function renderTalent(){
+ const counts={};bookings.forEach(b=>{const n=b.celebrity_name||"Unknown";counts[n]=(counts[n]||0)+1});
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ $("topTalent").innerHTML=top.map(([name,count])=>`<div class="talent"><div class="avatar">♛</div><div><strong>${safe(name)}</strong><small>Booking requests</small></div><b>${count}</b></div>`).join("")||'<div class="empty">No booking data yet.</div>';
 }
-});
-
-$("celebrityForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const id=$("celebrityId").value;
-const photoFile=$("photoFile").files[0];
-let photoUrl=$("photo").value.trim()||null;
-
-if(photoFile){
-  const allowedTypes=["image/jpeg","image/png","image/webp"];
-
-  if(!allowedTypes.includes(photoFile.type)){
-    message("Choose a JPG, PNG or WEBP image.","error");
-    return;
-  }
-
-  if(photoFile.size>10*1024*1024){
-    message("The photo is larger than 10 MB. Please choose a smaller image.","error");
-    return;
-  }
-
-  const extension=photoFile.type==="image/png"?"png":photoFile.type==="image/webp"?"webp":"jpg";
-
-  const safeSlug=$("slug").value.trim().toLowerCase()
-    .replace(/[^a-z0-9-]+/g,"-")
-    .replace(/^-|-$/g,"")||"celebrity";
-
-  const filePath=safeSlug+"/"+Date.now()+"."+extension;
-
-  message("Uploading celebrity photo...","success");
-
-  const {error:uploadError}=await db.storage
-    .from("celebrity-photos")
-    .upload(filePath,photoFile,{
-      cacheControl:"3600",
-      contentType:photoFile.type,
-      upsert:false
-    });
-
-  if(uploadError){
-    message("Photo upload failed: "+uploadError.message,"error");
-    return;
-  }
-
-  const {data:publicData}=db.storage
-    .from("celebrity-photos")
-    .getPublicUrl(filePath);
-
-  photoUrl=publicData.publicUrl;
+function renderActivity(){
+ const recent=bookings.slice(0,7);
+ const html=recent.map(b=>`<div class="activity-item"><div class="activity-icon">▤</div><div><strong>${safe(b.customer_name)}</strong> submitted a booking request for ${safe(b.celebrity_name)}.<small>${new Date(b.created_at).toLocaleString()}</small></div></div>`).join("")||'<div class="empty">New booking activity will appear here.</div>';
+ $("activity").innerHTML=html;$("notificationList").innerHTML=html;
 }
-
-const payload={
-full_name:$("name").value.trim(),
-slug:$("slug").value.trim().toLowerCase(),
-category:$("category").value||null,
-country:$("country").value.trim()||null,
-starting_price:Number($("price").value),
-currency:"USD",
-photo_url:photoUrl,
-biography:$("bio").value.trim()||null,
-verified:$("isVerified").checked,
-published:$("isPublished").checked
-};
-
-if(!payload.slug.match(/^[a-z0-9-]+$/)){
-message("Use only lowercase letters, numbers and hyphens in the profile slug.","error");
-return;
+function renderCelebrities(){
+ $("celebrityRows").innerHTML=celebrities.map(c=>`<tr><td>${c.photo_url?`<img src="${safe(c.photo_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px">`:"♛"}</td><td>${safe(c.full_name)}</td><td>${safe(c.country||"—")}</td><td>${safe(c.currency||"USD")} ${Number(c.starting_price||0).toLocaleString()}</td><td>${c.published?'<span class="status confirmed">Published</span>':'<span class="status pending">Draft</span>'}</td><td>${c.verified?"Verified":"—"}</td></tr>`).join("")||'<tr><td colspan="6">No talent profiles found.</td></tr>';
 }
-
-const result=id
-?await db.from("celebrities").update(payload).eq("id",id)
-:await db.from("celebrities").insert(payload);
-
-if(result.error){
-message(result.error.message,"error");
-return;
+function renderClients(){
+ const map={};bookings.forEach(b=>{const k=b.customer_email||b.customer_name;if(!map[k])map[k]={name:b.customer_name,email:b.customer_email,count:0,date:b.created_at};map[k].count++;if(b.created_at>map[k].date)map[k].date=b.created_at});
+ $("clientRows").innerHTML=Object.values(map).map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.email)}</td><td>${c.count}</td><td>${new Date(c.date).toLocaleDateString()}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No clients recorded yet.</td></tr>';
 }
-
-$("photoFile").value="";
-message(photoFile?"Celebrity profile and gallery photo saved successfully.":"Celebrity profile saved successfully.");
-closeEditor();
-await loadCelebrities();
-});
-
-async function togglePublish(id){
-const c=currentProfiles.find(x=>x.id===id);
-if(!c)return;
-const {error}=await db.from("celebrities")
-.update({published:!c.published}).eq("id",id);
-if(error){message(error.message,"error");return;}
-message("Profile publication status updated.");
-await loadCelebrities();
-}
-
-async function deleteCelebrity(id){
-const c=currentProfiles.find(x=>x.id===id);
-if(!c||!confirm("Permanently delete "+c.full_name+"?"))return;
-const {error}=await db.from("celebrities").delete().eq("id",id);
-if(error){message(error.message,"error");return;}
-message("Profile deleted.");
-await loadCelebrities();
-}
-
 init();
 </script>
 </body>
