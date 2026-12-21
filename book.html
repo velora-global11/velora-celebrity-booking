@@ -41,7 +41,6 @@ box-shadow:0 8px 25px #0003
 nav.open{display:block}
 nav a{display:block;padding:14px 18px;border-bottom:1px solid #eee}
 nav a:hover{color:var(--red);background:#fff5f5}
-
 .booking-hero{
 min-height:250px;padding:55px 20px;
 display:flex;flex-direction:column;justify-content:center;
@@ -107,16 +106,6 @@ overflow-wrap:anywhere
 .form-note{
 font-size:13px;color:#777;line-height:1.7;margin-top:18px
 }
-.proof-panel{
-margin-top:20px;padding:20px;background:#fff;
-border:1px solid #e6e6e6;border-radius:10px;color:#333
-}
-.proof-panel h3{color:var(--navy);margin-bottom:12px}
-.proof-panel p{font-size:14px;line-height:1.8;margin-bottom:12px}
-.proof-panel input[type="file"]{
-padding:12px;font-size:14px;margin-bottom:15px
-}
-.proof-status{font-size:14px;margin-top:14px;overflow-wrap:anywhere}
 footer{
 background:#171c28;color:#ddd;padding:35px 20px;text-align:center
 }
@@ -168,7 +157,7 @@ input,select,textarea{font-size:16px}
 
 <main class="form-area">
 <div class="booking-card">
-<h2>Booking Details</h2>
+<h2 id="formHeading">Booking Details</h2>
 
 <form id="bookingForm">
 
@@ -240,7 +229,7 @@ input,select,textarea{font-size:16px}
 <input type="text" id="website" name="_honey" tabindex="-1" autocomplete="off">
 </div>
 
-<button type="submit" class="submit" id="submitBtn">SUBMIT BOOKING REQUEST</button>
+<button type="submit" class="submit" id="submitBtn">BOOK CELEBRITY</button>
 
 <div class="notice" id="notice" role="status" aria-live="polite"></div>
 
@@ -259,380 +248,6 @@ Submitting a booking request does not confirm celebrity availability or guarante
 <p>© 2026 VELORA. All Rights Reserved.</p>
 <p><a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service</a></p>
 </footer>
-
-<script>
-const SUPABASE_URL = 'https://mndlgcwrxtrawqemdanp.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL';
-
-const menuBtn = document.getElementById('menuBtn');
-const nav = document.getElementById('nav');
-
-menuBtn.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuBtn.textContent = isOpen ? '✕' : '☰';
-  menuBtn.setAttribute('aria-expanded', String(isOpen));
-});
-
-nav.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuBtn.textContent = '☰';
-    menuBtn.setAttribute('aria-expanded', 'false');
-  });
-});
-
-const dateInput = document.getElementById('date');
-const today = new Date();
-dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-  .toISOString().split('T')[0];
-
-const params = new URLSearchParams(window.location.search);
-const talent = params.get('talent');
-const celebritySelect = document.getElementById('celebrity');
-
-if (talent) {
-  const selectedTalent = talent.trim();
-
-  if (selectedTalent.length <= 150) {
-    let option = Array.from(celebritySelect.options).find(
-      item => item.value.toLowerCase() === selectedTalent.toLowerCase()
-    );
-
-    if (!option) {
-      option = document.createElement('option');
-      option.value = selectedTalent;
-      option.textContent = selectedTalent;
-      celebritySelect.add(option, 1);
-    }
-
-    celebritySelect.value = option.value;
-  }
-}
-
-const form = document.getElementById('bookingForm');
-const submitBtn = document.getElementById('submitBtn');
-const notice = document.getElementById('notice');
-
-function createBookingReference() {
-  const bytes = new Uint8Array(5);
-  crypto.getRandomValues(bytes);
-
-  const suffix = Array.from(bytes)
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('').toUpperCase();
-
-  const date = new Date().toISOString()
-    .slice(0, 10).replace(/-/g, '');
-
-  return 'VEL-' + date + '-' + suffix;
-}
-
-form.addEventListener('submit', async function(e) {
-  e.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  if (document.getElementById('website').value) return;
-
-  notice.className = 'notice';
-  notice.textContent = '';
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'SAVING YOUR BOOKING...';
-
-  const data = Object.fromEntries(new FormData(form).entries());
-  const reference = createBookingReference();
-
-  const message = [
-    'Event requirements: ' + data.description,
-    'Phone: ' + data.phone,
-    'Event location: ' + data.location
-  ].join('\n');
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
-
-  try {
-    // STEP 1: SAVE BOOKING IN SUPABASE
-
-    const dbResponse = await fetch(
-      SUPABASE_URL + '/rest/v1/booking_requests',
-      {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': 'Bearer ' + SUPABASE_KEY,
-          'Content-Type': 'application/json',
-          'Prefer': 'return=minimal'
-        },
-        body: JSON.stringify({
-          booking_reference: reference,
-          customer_name: data.full_name,
-          customer_email: data.email,
-          celebrity_name: data.celebrity,
-          event_date: data.booking_date,
-          event_type: data.event_type,
-          message: message,
-          booking_status: 'Pending',
-          payment_status: 'Unverified'
-        }),
-        signal: controller.signal
-      }
-    );
-
-    if (!dbResponse.ok) {
-      const errorText = await dbResponse.text();
-      console.error('Supabase error:', errorText);
-      throw new Error('Booking could not be saved.');
-    }
-
-    // STEP 2: SEND MANAGEMENT EMAIL
-
-    let emailSent = false;
-
-    try {
-      const emailPayload = {
-        full_name: data.full_name,
-        email: data.email,
-        phone: data.phone,
-        celebrity: data.celebrity,
-        booking_date: data.booking_date,
-        event_type: data.event_type,
-        description: data.description,
-        location: data.location,
-        booking_reference: reference,
-        booking_status: 'Pending',
-        payment_status: 'Unverified',
-        _subject: 'New VELORA Booking - ' + reference,
-        _template: 'table'
-      };
-
-      const emailResponse = await fetch(
-        'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(emailPayload),
-          signal: controller.signal
-        }
-      );
-
-      const emailResult = await emailResponse.json();
-
-      emailSent = emailResponse.ok &&
-        (
-          emailResult.success === true ||
-          emailResult.success === 'true'
-        );
-
-    } catch (emailError) {
-      console.error('Email notification failed:', emailError);
-    }
-
-    // STEP 3: DISPLAY BOOKING REFERENCE AND RECEIPT UPLOAD
-
-    form.reset();
-
-    notice.className = 'notice show success';
-
-    notice.innerHTML = `
-      <h3 style="margin-bottom:12px;color:#155c2c">
-        Booking Request Saved Successfully!
-      </h3>
-
-      <p>Your VELORA booking reference:</p>
-
-      <h3 style="color:#ad0000;margin:12px 0">
-        ${reference}
-      </h3>
-
-      <p>Booking Status: Pending</p>
-      <p>Payment Status: Unverified</p>
-
-      <div class="proof-panel">
-        <h3>Submit Payment Proof</h3>
-
-        <p>
-          Select your payment receipt from your phone gallery
-          or files. Accepted formats: JPG, PNG, WEBP or PDF.
-          Maximum file size: 5MB.
-        </p>
-
-        <input
-          type="file"
-          id="paymentProof"
-          accept="image/jpeg,image/png,image/webp,application/pdf"
-        >
-
-        <button
-          type="button"
-          id="uploadProofBtn"
-          class="submit"
-        >
-          UPLOAD PAYMENT RECEIPT
-        </button>
-
-        <p id="proofMessage" class="proof-status"></p>
-
-        <p style="margin-top:12px;font-size:12px">
-          Uploading a receipt does not automatically verify
-          payment. VELORA management will review your submission.
-        </p>
-      </div>
-
-      <p style="margin-top:15px;font-size:13px">
-        ${
-          emailSent
-            ? 'Our management team has also been notified by email.'
-            : 'Your booking is saved, but email notification could not be confirmed.'
-        }
-      </p>
-    `;
-
-    // STEP 4: HANDLE RECEIPT UPLOAD
-
-    document.getElementById('uploadProofBtn')
-    .addEventListener('click', async () => {
-
-      const fileInput = document.getElementById('paymentProof');
-      const uploadBtn = document.getElementById('uploadProofBtn');
-      const proofMessage = document.getElementById('proofMessage');
-
-      const file = fileInput.files[0];
-
-      if (!file) {
-        proofMessage.textContent = 'Please select your receipt first.';
-        proofMessage.style.color = '#ad0000';
-        return;
-      }
-
-      const allowedTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/webp',
-        'application/pdf'
-      ];
-
-      if (!allowedTypes.includes(file.type)) {
-        proofMessage.textContent = 'Unsupported file format.';
-        proofMessage.style.color = '#ad0000';
-        return;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        proofMessage.textContent = 'File must not exceed 5MB.';
-        proofMessage.style.color = '#ad0000';
-        return;
-      }
-
-      uploadBtn.disabled = true;
-      uploadBtn.textContent = 'UPLOADING RECEIPT...';
-      proofMessage.textContent = 'Please wait while your receipt is uploaded.';
-
-      const extension = ({
-        'image/jpeg': 'jpg',
-        'image/png': 'png',
-        'image/webp': 'webp',
-        'application/pdf': 'pdf'
-      })[file.type];
-
-      const storagePath =
-        reference + '/receipt-' + crypto.randomUUID() + '.' + extension;
-
-      try {
-
-        // Upload receipt to private Supabase Storage bucket
-
-        const uploadResponse = await fetch(
-          SUPABASE_URL +
-          '/storage/v1/object/velora-payment-proofs/' +
-          storagePath.split('/').map(encodeURIComponent).join('/'),
-          {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': 'Bearer ' + SUPABASE_KEY,
-              'Content-Type': file.type,
-              'x-upsert': 'false'
-            },
-            body: file
-          }
-        );
-
-        if (!uploadResponse.ok) {
-          throw new Error(await uploadResponse.text());
-        }
-
-        // Attach receipt path to the booking using secure RPC
-
-        const recordResponse = await fetch(
-          SUPABASE_URL + '/rest/v1/rpc/submit_velora_booking_proof',
-          {
-            method: 'POST',
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Authorization': 'Bearer ' + SUPABASE_KEY,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              p_reference: reference,
-              p_email: data.email,
-              p_storage_path: storagePath
-            })
-          }
-        );
-
-        if (!recordResponse.ok) {
-          throw new Error(await recordResponse.text());
-        }
-
-        proofMessage.style.color = '#155c2c';
-        proofMessage.textContent =
-          'Payment receipt uploaded successfully! VELORA management will review it.';
-
-        fileInput.disabled = true;
-        uploadBtn.textContent = 'RECEIPT SUBMITTED';
-
-      } catch (error) {
-
-        console.error('Receipt upload error:', error);
-
-        proofMessage.style.color = '#ad0000';
-        proofMessage.textContent =
-          'Receipt upload failed. Please try again or contact VELORA management.';
-
-        uploadBtn.disabled = false;
-        uploadBtn.textContent = 'UPLOAD PAYMENT RECEIPT';
-
-      }
-
-    });
-
-  } catch (error) {
-    console.error(error);
-
-    notice.className = 'notice show error';
-
-    notice.textContent =
-      error.name === 'AbortError'
-        ? 'The request timed out. Please contact VELORA management before submitting again, as we could not confirm the result.'
-        : 'We could not save your booking. Please try again later or contact managementsupportofficial76@gmail.com.';
-
-  } finally {
-    clearTimeout(timeout);
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'SUBMIT BOOKING REQUEST';
-
-    notice.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
-  }
-});
 
 <script>
 const SUPABASE_URL = 'https://mndlgcwrxtrawqemdanp.supabase.co';
@@ -684,6 +299,16 @@ const form = document.getElementById('bookingForm');
 const submitBtn = document.getElementById('submitBtn');
 const notice = document.getElementById('notice');
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
 function createBookingReference() {
   const bytes = new Uint8Array(5);
   crypto.getRandomValues(bytes);
@@ -700,6 +325,7 @@ form.addEventListener('submit', async function(e) {
   e.preventDefault();
 
   if (!form.reportValidity()) return;
+
   if (document.getElementById('website').value) return;
 
   notice.className = 'notice';
@@ -716,9 +342,6 @@ form.addEventListener('submit', async function(e) {
     'Phone: ' + data.phone,
     'Event location: ' + data.location
   ].join('\n');
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
 
   try {
     const dbResponse = await fetch(
@@ -741,16 +364,17 @@ form.addEventListener('submit', async function(e) {
           message: bookingMessage,
           booking_status: 'Pending',
           payment_status: 'Unverified'
-        }),
-        signal: controller.signal
+        })
       }
     );
 
     if (!dbResponse.ok) {
-      throw new Error('Booking could not be saved: ' + await dbResponse.text());
+      const errorText = await dbResponse.text();
+      console.error('Supabase error:', errorText);
+      throw new Error('Booking could not be saved. Please try again.');
     }
 
-    // Save the details for the next page in this browser session.
+    // Keep the booking details available on the payment page.
     sessionStorage.setItem('veloraBookingData', JSON.stringify({
       reference: reference,
       name: data.full_name,
@@ -758,7 +382,7 @@ form.addEventListener('submit', async function(e) {
       celebrity: data.celebrity
     }));
 
-    // Notify VELORA management.
+    // Send management notification without blocking booking confirmation.
     let emailSent = false;
 
     try {
@@ -788,18 +412,17 @@ form.addEventListener('submit', async function(e) {
         }
       );
 
-      const result = await emailResponse.json();
+      const emailResult = await emailResponse.json();
       emailSent = emailResponse.ok &&
-        (result.success === true || result.success === 'true');
+        (emailResult.success === true || emailResult.success === 'true');
 
     } catch (emailError) {
       console.error('Management email notification failed.');
     }
 
-    // Display the booking success screen.
+    // Show success confirmation.
     form.style.display = 'none';
-
-    document.querySelector('.booking-card h2').style.display = 'none';
+    document.getElementById('formHeading').style.display = 'none';
 
     notice.className = 'notice show success';
     notice.style.cssText = `
@@ -839,7 +462,9 @@ form.addEventListener('submit', async function(e) {
         <p><strong>Client:</strong> ${escapeHTML(data.full_name)}</p>
         <p><strong>Celebrity:</strong> ${escapeHTML(data.celebrity)}</p>
         <p><strong>Booking Reference:</strong></p>
-        <h3 style="color:#ad0000;overflow-wrap:anywhere">${escapeHTML(reference)}</h3>
+        <h3 style="color:#ad0000;overflow-wrap:anywhere">
+          ${escapeHTML(reference)}
+        </h3>
         <p><strong>Booking Status:</strong> Pending</p>
         <p><strong>Payment Status:</strong> Unverified</p>
       </div>
@@ -875,28 +500,17 @@ form.addEventListener('submit', async function(e) {
     console.error(error);
 
     notice.className = 'notice show error';
-    notice.textContent = error.name === 'AbortError'
-      ? 'The request timed out. Please check with VELORA before submitting again.'
-      : 'We could not save your booking. Please try again.';
+    notice.textContent = error.message ||
+      'We could not save your booking. Please try again.';
+
+    notice.scrollIntoView({behavior:'smooth', block:'center'});
 
   } finally {
-    clearTimeout(timeout);
     submitBtn.disabled = false;
-    submitBtn.textContent = 'SUBMIT BOOKING REQUEST';
+    submitBtn.textContent = 'BOOK CELEBRITY';
   }
 });
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  })[char]);
-}
 </script>
-
 
 </body>
 </html>
