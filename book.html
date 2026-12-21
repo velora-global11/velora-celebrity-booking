@@ -382,43 +382,110 @@ form.addEventListener('submit', async function(e) {
       celebrity: data.celebrity
     }));
 
-    // Send management notification without blocking booking confirmation.
-    let emailSent = false;
 
-    try {
-      const emailResponse = await fetch(
-        'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            full_name: data.full_name,
-            email: data.email,
-            phone: data.phone,
-            celebrity: data.celebrity,
-            booking_date: data.booking_date,
-            event_type: data.event_type,
-            description: data.description,
-            location: data.location,
-            booking_reference: reference,
-            booking_status: 'Pending',
-            payment_status: 'Unverified',
-            _subject: 'New VELORA Booking - ' + reference,
-            _template: 'table'
-          })
-        }
-      );
+    // Send management notification separately.
+    // Customer confirmation must not wait for the email service.
+    fetch(
+      'https://formsubmit.co/ajax/managementsupportofficial76@gmail.com',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          full_name: data.full_name,
+          email: data.email,
+          phone: data.phone,
+          celebrity: data.celebrity,
+          booking_date: data.booking_date,
+          event_type: data.event_type,
+          description: data.description,
+          location: data.location,
+          booking_reference: reference,
+          booking_status: 'Pending',
+          payment_status: 'Unverified',
+          _subject: 'New VELORA Booking - ' + reference,
+          _template: 'table'
+        })
+      }
+    ).catch(error => {
+      console.error('Management notification failed:', error);
+    });
 
-      const emailResult = await emailResponse.json();
-      emailSent = emailResponse.ok &&
-        (emailResult.success === true || emailResult.success === 'true');
+    // Show success confirmation immediately.
+    form.style.display = 'none';
+    document.getElementById('formHeading').style.display = 'none';
 
-    } catch (emailError) {
-      console.error('Management email notification failed.');
-    }
+    notice.className = 'notice show success';
+    notice.style.cssText = `
+      display:block;
+      border:1px solid #b8dfc1;
+      border-radius:16px;
+      padding:30px 22px;
+      text-align:center;
+      background:#f0fff3;
+      color:#174d29;
+    `;
+
+    notice.innerHTML = `
+      <div style="font-size:65px;margin-bottom:12px">✅</div>
+
+      <h2 style="font-size:29px;color:#176b32;margin-bottom:12px">
+        Booking Request Received Successfully!
+      </h2>
+
+      <div style="font-size:35px;margin:15px 0">🎉🎊</div>
+
+      <p style="margin:12px 0">
+        Congratulations, <strong>${escapeHTML(data.full_name)}</strong>!
+      </p>
+
+      <p>Your booking request has been successfully received by VELORA.</p>
+
+      <div style="
+        background:white;
+        border:1px solid #dcebdc;
+        border-radius:12px;
+        padding:18px;
+        margin:22px 0;
+        text-align:left;
+        line-height:2;
+      ">
+        <p><strong>Client:</strong> ${escapeHTML(data.full_name)}</p>
+        <p><strong>Celebrity:</strong> ${escapeHTML(data.celebrity)}</p>
+        <p><strong>Booking Reference:</strong></p>
+        <h3 style="color:#ad0000;overflow-wrap:anywhere">
+          ${escapeHTML(reference)}
+        </h3>
+        <p><strong>Booking Status:</strong> Pending</p>
+        <p><strong>Payment Status:</strong> Unverified</p>
+      </div>
+
+      <p style="font-size:13px;margin-bottom:18px">
+        Your booking has been saved. VELORA management will review your request.
+      </p>
+
+      <button type="button" id="continuePayment" style="
+        width:100%;
+        background:#ad0000;
+        color:white;
+        border:0;
+        border-radius:9px;
+        padding:17px;
+        font-size:16px;
+        font-weight:700;
+        cursor:pointer;
+      ">
+        OK — CONTINUE TO PAYMENT
+      </button>
+    `;
+
+    document.getElementById('continuePayment').addEventListener('click', () => {
+      window.location.href = 'payment.html?ref=' + encodeURIComponent(reference);
+    });
+
+    notice.scrollIntoView({behavior:'smooth', block:'center'});
 
     // Show success confirmation.
     form.style.display = 'none';
