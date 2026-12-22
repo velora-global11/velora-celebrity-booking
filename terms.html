@@ -1,101 +1,471 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ad0000">
 <title>Terms & Conditions | VELORA</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Read the terms and conditions governing the use of the VELORA celebrity booking platform and booking enquiries.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+:root{
+--red:#ad0000;
+--crimson:#8b0000;
+--gold:#d5b34a;
+--navy:#101827;
+--cream:#f7f2ef;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;color:#333}
-header{background:var(--red);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}
-header a{color:white;text-decoration:none;font-size:12px}
-.hero{background:linear-gradient(90deg,rgba(10,17,30,.95),rgba(10,17,30,.55)),url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=85') center/cover;min-height:280px;padding:60px 8%;display:flex;align-items:center;color:white}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:bold}
-h1,h2{font-family:'Playfair Display',serif}
-h1{font-size:clamp(38px,6vw,58px);margin-top:15px}
-.marquee{background:var(--red);color:white;padding:15px;overflow:hidden;white-space:nowrap;font-size:12px;letter-spacing:3px}
-.marquee span{display:inline-block;animation:move 22s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-main{max-width:950px;margin:auto;padding:65px 7%}
-.updated{background:var(--cream);padding:17px;margin-bottom:35px;border-left:3px solid var(--gold);font-size:12px;color:#777}
-h2{color:var(--navy);font-size:24px;margin:32px 0 12px}
-p,li{font-size:14px;line-height:1.9;color:#666}
-ul{padding-left:22px;margin-top:10px}
-footer{background:var(--navy);color:#bbb;text-align:center;padding:35px 15px;font-size:12px}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#26364c}
+a{text-decoration:none;color:inherit}
+
+header{
+min-height:95px;background:var(--red);color:white;
+display:flex;align-items:center;justify-content:space-between;
+padding:15px 5%;position:sticky;top:0;z-index:1000;
+box-shadow:0 3px 12px #0002;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+width:46px;height:46px;background:white;color:var(--red);
+display:grid;place-items:center;font-size:29px;font-weight:bold;
+}
+.brand-name{font-family:"Playfair Display",Georgia,serif;font-size:28px;font-weight:800;letter-spacing:2px}
+.brand-sub{font-size:10px;letter-spacing:1px;margin-top:5px}
+.menu-btn{background:none;border:0;color:white;font-size:32px;cursor:pointer}
+.nav{
+display:none;position:absolute;right:5%;top:85px;
+background:white;color:var(--navy);width:245px;
+border-radius:9px;box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.nav.open{display:block}
+.nav a{display:block;padding:14px 20px;border-bottom:1px solid #eee;font-size:13px;font-weight:600}
+.nav a:hover{background:#fff0f0;color:var(--red)}
+
+.hero{
+min-height:340px;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:60px 20px;color:white;
+background:radial-gradient(ellipse at 50% 100%,#ad000055,transparent 55%),
+linear-gradient(135deg,#101827,#260d19 60%,#510000);
+border-bottom:4px solid var(--gold);
+}
+.hero-content{max-width:800px}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,6vw,60px);margin:20px 0}
+.hero p{font-size:14px;line-height:2;color:#eee}
+
+main{max-width:1050px;margin:auto;padding:65px 22px 80px}
+.updated{
+font-size:12px;color:#777;margin-bottom:25px;
+padding:13px 17px;background:white;border-left:3px solid var(--gold);
+}
+.intro{font-size:14px;line-height:2;color:#596575;margin-bottom:30px}
+.terms-card{
+background:white;padding:28px 30px;margin-bottom:18px;
+border-radius:8px;border-left:3px solid var(--gold);
+box-shadow:0 4px 18px #00000008;
+}
+.terms-card h2{
+font-family:"Playfair Display",Georgia,serif;
+font-size:22px;color:var(--crimson);margin-bottom:13px;
+}
+.terms-card p,.terms-card li{
+font-size:13px;line-height:2;color:#596575;
+}
+.terms-card ul{padding-left:20px;margin-top:10px}
+.terms-card li{padding-left:4px;margin-bottom:6px}
+.terms-card a{color:var(--red);font-weight:600}
+.important{
+background:#fff8e8;border-left:4px solid var(--gold);
+padding:18px;margin-top:15px;border-radius:4px;
+}
+.important p{color:#5b4a20}
+
+footer{background:#171c28;color:#ddd;padding:50px 6% 24px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px}
+footer h3{color:white;font-size:15px;margin-bottom:16px}
+footer p,footer a{font-size:12px;line-height:2;color:#bbb}
+footer a:hover{color:var(--gold)}
+.footer-links a{display:block}
+.contact-email{color:var(--gold);overflow-wrap:anywhere}
+.copyright{text-align:center;border-top:1px solid #ffffff22;margin-top:32px;padding-top:20px;font-size:11px;color:#aaa}
+
+@media(max-width:650px){
+header{min-height:90px;padding:12px 18px}
+.brand-name{font-size:26px}
+.brand-sub{font-size:9px}
+main{padding:45px 15px 60px}
+.terms-card{padding:23px 20px}
+.terms-card h2{font-size:20px}
+.footer-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">VELORA</div>
-<a href="index.html">← BACK TO HOME</a>
+<a href="index.html" class="brand">
+<span class="brand-mark">◆</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub" style="display:block">DIRECT ACCESS TO GLOBAL ICONS</span>
+</span>
+</a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+<nav class="nav" id="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About VELORA</a>
+<a href="index.html#services">Our Services</a>
+<a href="performers.html">Celebrity Roster</a>
+<a href="book.html">Request a Booking</a>
+<a href="tickets.html">Events & Tickets</a>
+<a href="track-ticket.html">Track Booking</a>
+<a href="contact.html">Contact</a>
+</nav>
 </header>
 
-<section class="hero">
-<div>
-<div class="eyebrow">CLEAR EXPECTATIONS · PROFESSIONAL SERVICE</div>
+<div class="hero">
+<div class="hero-content">
+<div class="kicker">CLIENT INFORMATION</div>
 <h1>Terms & Conditions</h1>
+<p>
+Please read these terms carefully before using the VELORA platform
+or submitting a booking enquiry.
+</p>
+</div>
+</div>
+
+<main>
+
+<div class="updated">Last updated: 22 December 2026</div>
+
+<p class="intro">
+These Terms and Conditions govern your access to and use of the
+VELORA website and its booking enquiry services. By accessing the
+website or submitting a request, you acknowledge that you have
+read and understood these terms.
+</p>
+
+<section class="terms-card">
+<h2>1. About VELORA</h2>
+<p>
+VELORA operates an online platform through which visitors can
+explore listed personalities, submit celebrity and entertainment
+booking enquiries, access event information and communicate with
+the client support team.
+</p>
+<p>
+VELORA's role in any particular booking will depend on the
+arrangements confirmed for that request. A listing on this website
+does not, by itself, establish that a personality has appointed
+VELORA as their exclusive agent or representative.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>2. Booking Enquiries</h2>
+<p>
+Submitting a booking form is a request for consideration. It is
+not an automatic acceptance, reservation or confirmation of a booking.
+</p>
+<ul>
+<li>Clients must provide accurate contact and event information.</li>
+<li>Clients should identify their preferred personality and intended event date.</li>
+<li>Availability must be checked before a booking can be confirmed.</li>
+<li>Additional information may be requested where necessary.</li>
+<li>Booking terms must be communicated and accepted before final confirmation.</li>
+</ul>
+</section>
+
+<section class="terms-card">
+<h2>3. Availability and Booking Confirmation</h2>
+<p>
+All requests are subject to availability and the applicable
+arrangements for the requested personality or service.
+</p>
+<p>
+A booking is not confirmed merely because a form has been submitted,
+a reference has been generated or payment evidence has been uploaded.
+Confirmation requires completion of the relevant checks and
+explicit confirmation through the appropriate VELORA communication channel.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>4. Pricing and Full Payment</h2>
+<p>
+Prices displayed on the website are starting prices or indicative
+booking figures where identified as such. The final amount must
+be confirmed for the specific booking.
+</p>
+<ul>
+<li>Full upfront payment is required for a booking under the confirmed payment terms.</li>
+<li>Deposits and instalment arrangements are not offered as standard VELORA booking options.</li>
+<li>Clients must use the payment methods and instructions communicated for their booking.</li>
+<li>Clients are responsible for checking payment details before sending funds.</li>
+<li>Any applicable bank, network or transfer fees should be considered before payment.</li>
+</ul>
+<p>
+Uploading a payment receipt or proof of transfer does not mean
+that funds have been received or verified. Payment verification
+must be completed before the booking is treated as paid.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>5. Accepted Payment Methods</h2>
+<p>
+Available payment methods may include the following, subject to
+the instructions issued for the specific booking:
+</p>
+<ul>
+<li>Bank transfers in supported GBP, EUR and USD currencies.</li>
+<li>Bitcoin (BTC).</li>
+<li>USDT on the TRON network (TRC20).</li>
+<li>Eligible gift card payments where expressly approved and supported.</li>
+</ul>
+<p>
+Do not send funds to an address or account obtained from an
+unverified message. Always confirm payment instructions through
+the appropriate official VELORA communication channel.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>6. Payment Evidence and Verification</h2>
+<p>
+Where a payment proof upload is provided, clients must submit
+accurate and genuine evidence relating to their booking.
+</p>
+<ul>
+<li>Payment evidence is subject to manual review.</li>
+<li>Submitting evidence does not automatically verify payment.</li>
+<li>False, altered or misleading payment documents may result in further review or rejection.</li>
+<li>Clients should retain their own transaction records.</li>
+</ul>
+</section>
+
+<section class="terms-card">
+<h2>7. Cancellations, Changes and Refund Requests</h2>
+<p>
+Any cancellation, rescheduling or refund request must be submitted
+in writing through the official VELORA contact channel.
+</p>
+<p>
+The applicable outcome depends on the confirmed booking terms,
+the status of the arrangements and any commitments already made
+in connection with the booking.
+</p>
+<p>
+No refund or cancellation outcome is guaranteed by the submission
+of a request alone. Applicable consumer rights under relevant law
+remain unaffected by this section.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>8. Client Responsibilities</h2>
+<p>Clients agree to:</p>
+<ul>
+<li>Provide truthful and complete information.</li>
+<li>Use the website and its services lawfully.</li>
+<li>Respect confirmed booking conditions and event requirements.</li>
+<li>Keep booking references and correspondence secure.</li>
+<li>Avoid submitting fraudulent payment evidence or misleading information.</li>
+<li>Contact VELORA promptly if booking details need correction.</li>
+</ul>
+</section>
+
+<section class="terms-card">
+<h2>9. Website Content and Celebrity Listings</h2>
+<p>
+Celebrity names, photographs, biographies and other listing
+information are presented to help visitors identify personalities
+they may wish to enquire about.
+</p>
+<p>
+Information may be updated as listings change. A profile or
+photograph should not be interpreted as a guarantee of availability,
+endorsement or formal representation by the personality.
+</p>
+<p>
+Clients should request confirmation of relevant details before
+making a booking decision.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>10. Intellectual Property</h2>
+<p>
+Website design, VELORA branding, original written content and
+platform materials are protected by applicable intellectual
+property laws where relevant.
+</p>
+<p>
+Celebrity names, photographs, trademarks and third-party materials
+remain the property of their respective owners. Their appearance
+on the website does not transfer ownership to VELORA.
+</p>
+<p>
+Visitors must not copy, republish or commercially exploit
+protected website materials without the necessary permission.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>11. Website Availability and External Services</h2>
+<p>
+VELORA aims to maintain access to its website but does not
+guarantee uninterrupted availability. Technical maintenance,
+service interruptions or third-party provider issues may
+occasionally affect access.
+</p>
+<p>
+External services and payment networks may operate under their
+own terms and privacy policies. VELORA is not responsible for
+the independent operation of third-party services.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>12. Limitation of Liability</h2>
+<p>
+To the extent permitted by applicable law, VELORA is not liable
+for indirect or consequential losses arising from website
+interruptions, inaccurate third-party information or circumstances
+outside its reasonable control.
+</p>
+<p>
+Nothing in these terms excludes or limits liability where doing
+so would be unlawful, including rights that cannot legally be
+excluded under applicable consumer protection laws.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>13. Privacy and Personal Information</h2>
+<p>
+Personal information submitted through the website is handled
+in accordance with the VELORA Privacy Policy.
+</p>
+<p>
+Please review our <a href="privacy.html">Privacy Policy</a>
+to understand how information is collected, used and protected.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>14. Changes to These Terms</h2>
+<p>
+VELORA may update these terms when necessary to reflect changes
+to the platform, booking processes or applicable requirements.
+The latest version will be published on this page with an
+updated revision date.
+</p>
+</section>
+
+<section class="terms-card">
+<h2>15. Contact and Questions</h2>
+<p>
+For questions about these terms, booking conditions or payment
+instructions, contact the VELORA client support team.
+</p>
+<p>
+Email:
+<a href="mailto:managementsupportofficial76@gmail.com">
+managementsupportofficial76@gmail.com
+</a>
+</p>
+<p>
+You can also visit our <a href="contact.html">Contact Page</a>
+to send an enquiry.
+</p>
+
+<div class="important">
+<p>
+Please do not send passwords, card PINs, private account
+credentials or other sensitive login information through
+the contact form or email.
+</p>
 </div>
 </section>
 
-<div class="marquee"><span>VELORA ✦ BOOKING TERMS ✦ TRANSPARENCY ✦ PROFESSIONAL EXPERIENCES ✦</span></div>
-
-<main>
-<div class="updated"><strong>Last updated:</strong> December 15, 2026</div>
-
-<p>These Terms & Conditions explain the general terms for using the VELORA website and submitting enquiries for celebrity appearances, performances and related experiences. By using this website, you agree to these terms.</p>
-
-<h2>1. About VELORA</h2>
-<p>VELORA provides a platform for submitting enquiries relating to celebrity bookings and event experiences. A profile, listing or enquiry form does not by itself guarantee that a personality is represented by VELORA, available for an event or committed to an appearance.</p>
-
-<h2>2. Booking Enquiries</h2>
-<ul>
-<li>Submitting a booking form is a request for consideration, not a confirmed booking.</li>
-<li>All requests are subject to availability, management approval and any applicable agreements.</li>
-<li>Clients must provide accurate event details and valid contact information.</li>
-<li>VELORA may request additional information before reviewing a request.</li>
-</ul>
-
-<h2>3. Quotes and Payments</h2>
-<p>Any quote, fee, deposit or payment schedule must be communicated and agreed in writing before payment is made. Do not send money based solely on an unconfirmed profile or enquiry submission.</p>
-<p>A booking is confirmed only after the relevant parties have accepted the written terms and VELORA has communicated confirmation.</p>
-
-<h2>4. Cancellations and Changes</h2>
-<p>Cancellation, postponement, rescheduling and refund conditions will be set out in the written agreement for each confirmed booking. Clients should review those terms before making payment.</p>
-
-<h2>5. Client Responsibilities</h2>
-<p>Clients are responsible for providing accurate information, arranging suitable event facilities and permissions, and complying with applicable laws and safety requirements. Any additional responsibilities will be specified in the booking agreement.</p>
-
-<h2>6. Availability and Changes</h2>
-<p>Celebrity availability, event details and service offerings may change. VELORA does not guarantee that any personality, event or experience shown on the website will remain available.</p>
-
-<h2>7. Website Content</h2>
-<p>Some profiles, photographs, event examples and descriptions may be illustrative or demonstration content. They should not be treated as proof of representation, endorsement, availability or a confirmed event unless expressly confirmed in writing.</p>
-
-<h2>8. Intellectual Property</h2>
-<p>Website design, branding, text and other materials may be protected by intellectual property laws. You may not reproduce or commercially use VELORA materials without permission from the relevant rights holder.</p>
-
-<h2>9. Limitation of Liability</h2>
-<p>To the extent permitted by applicable law, VELORA is not responsible for losses arising from reliance on unconfirmed listings, inaccurate information supplied by users or interruptions beyond its reasonable control. Nothing in these terms excludes liability that cannot lawfully be excluded.</p>
-
-<h2>10. Third-Party Services</h2>
-<p>The website may link to third-party services. Those services operate under their own terms and policies, and VELORA is not responsible for their independent operations.</p>
-
-<h2>11. Privacy</h2>
-<p>Information submitted through the website may be handled as described in our Privacy Policy.</p>
-
-<h2>12. Changes to These Terms</h2>
-<p>VELORA may revise these terms as its services develop. Updated terms will be published on this page with a revised date.</p>
-
-<h2>13. Contact</h2>
-<p>For questions about these terms, please use the VELORA contact page. The official email address will be added once confirmed.</p>
 </main>
 
 <footer>
-VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
+
+<div class="footer-grid">
+
+<div>
+<div class="brand" style="margin-bottom:18px">
+<span class="brand-mark">◆</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub" style="display:block">DIRECT ACCESS TO GLOBAL ICONS</span>
+</span>
+</div>
+<p>
+A dedicated platform for celebrity booking enquiries,
+live entertainment and distinguished event experiences.
+</p>
+</div>
+
+<div class="footer-links">
+<h3>QUICK LINKS</h3>
+<a href="index.html">Home</a>
+<a href="about.html">About VELORA</a>
+<a href="performers.html">Celebrity Roster</a>
+<a href="book.html">Request a Booking</a>
+<a href="tickets.html">Events & Tickets</a>
+<a href="track-ticket.html">Track Booking</a>
+</div>
+
+<div>
+<h3>CLIENT SUPPORT</h3>
+<p>For booking enquiries and assistance:</p>
+<p>
+<a class="contact-email" href="mailto:managementsupportofficial76@gmail.com">
+managementsupportofficial76@gmail.com
+</a>
+</p>
+</div>
+
+</div>
+
+<div class="copyright">
 © 2026 VELORA. All Rights Reserved.
+| <a href="privacy.html">Privacy Policy</a>
+| <a href="terms.html">Terms & Conditions</a>
+</div>
+
 </footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("nav");
+
+menuBtn.addEventListener("click",()=>{
+const opened=nav.classList.toggle("open");
+menuBtn.textContent=opened?"✕":"☰";
+menuBtn.setAttribute("aria-expanded",String(opened));
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+nav.classList.remove("open");
+menuBtn.textContent="☰";
+menuBtn.setAttribute("aria-expanded","false");
+});
+});
+</script>
+
 </body>
 </html>
