@@ -3,94 +3,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ad0000">
 <title>Privacy Policy | VELORA</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Learn how VELORA collects, uses, stores and protects personal information submitted through our celebrity booking platform.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--red:#ad0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
+:root{
+  --red:#ad0000;
+  --crimson:#8b0000;
+  --gold:#d5b34a;
+  --cream:#f7f2ef;
+  --dark:#171313;
+  --muted:#777;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;color:#333}
-header{background:var(--red);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:3px}
-header a{color:white;text-decoration:none;font-size:12px}
-.hero{background:linear-gradient(90deg,rgba(10,17,30,.95),rgba(10,17,30,.55)),url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=85') center/cover;min-height:280px;padding:60px 8%;display:flex;align-items:center;color:white}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:bold}
-h1,h2{font-family:'Playfair Display',serif}
-h1{font-size:clamp(38px,6vw,58px);margin-top:15px}
-.marquee{background:var(--red);color:white;padding:15px;overflow:hidden;white-space:nowrap;font-size:12px;letter-spacing:3px}
-.marquee span{display:inline-block;animation:move 22s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-main{max-width:950px;margin:auto;padding:65px 7%}
-.updated{background:var(--cream);padding:17px;margin-bottom:35px;border-left:3px solid var(--gold);font-size:12px;color:#777}
-h2{color:var(--navy);font-size:24px;margin:32px 0 12px}
-p,li{font-size:14px;line-height:1.9;color:#666}
-ul{padding-left:22px;margin-top:10px}
-footer{background:var(--navy);color:#bbb;text-align:center;padding:35px 15px;font-size:12px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.8;
+}
+header{
+  background:linear-gradient(120deg,var(--red),var(--crimson));
+  padding:19px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 5px 20px #0002;
+}
+.logo{
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-decoration:none;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+nav a:hover{color:var(--gold)}
+.hero{
+  background:linear-gradient(135deg,#780000,#ad0000);
+  color:white;
+  text-align:center;
+  padding:75px 20px 65px;
+  border-bottom:4px solid var(--gold);
+}
+.hero .eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:700;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,58px);
+  margin:12px 0;
+}
+.hero p{color:#f4dddd;font-size:14px}
+.container{
+  max-width:960px;
+  margin:55px auto;
+  padding:0 22px;
+}
+.intro{
+  background:white;
+  border-left:4px solid var(--gold);
+  padding:25px;
+  border-radius:8px;
+  margin-bottom:30px;
+  box-shadow:0 8px 30px #00008;
+}
+section{
+  background:white;
+  padding:27px;
+  margin-bottom:18px;
+  border-radius:9px;
+  box-shadow:0 5px 22px #00000008;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  color:var(--crimson);
+  font-size:22px;
+  margin-bottom:12px;
+}
+p{margin-bottom:12px;font-size:14px}
+ul{padding-left:22px;margin:10px 0 14px}
+li{font-size:14px;margin:6px 0}
+a{color:var(--red)}
+.contact{
+  border:1px solid #ead9a7;
+  background:#fffdf7;
+}
+footer{
+  background:#190b0b;
+  color:#ddd;
+  padding:35px 7%;
+  text-align:center;
+  margin-top:65px;
+}
+footer strong{
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  letter-spacing:3px;
+  font-size:23px;
+}
+footer p{font-size:12px;margin-top:10px;color:#c7bcbc}
+.footer-links{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin:17px 0;
+}
+.footer-links a{color:#eee;text-decoration:none;font-size:12px}
+.footer-links a:hover{color:var(--gold)}
+@media(max-width:700px){
+  header{flex-direction:column;padding:15px}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:11px}
+  .container{margin:30px auto}
+  section{padding:21px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">VELORA</div>
-<a href="index.html">← BACK TO HOME</a>
+  <a class="logo" href="index.html">VELORA</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="performers.html">Performers</a>
+    <a href="book.html">Book</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
 
-<section class="hero">
-<div>
-<div class="eyebrow">YOUR PRIVACY MATTERS</div>
-<h1>Privacy Policy</h1>
+<div class="hero">
+  <div class="eyebrow">Your Information Matters</div>
+  <h1>Privacy Policy</h1>
+  <p>How VELORA handles information submitted through our platform.</p>
 </div>
+
+<main class="container">
+
+<div class="intro">
+  <p><strong>Effective date: 22 December 2026</strong></p>
+  <p>VELORA respects your privacy. This policy explains what information we may collect when you visit our website, submit a booking request, make a payment, upload payment evidence or contact our team. It also explains how that information may be used and the choices available to you.</p>
+</div>
+
+<section>
+<h2>1. Information We Collect</h2>
+<p>Depending on how you use our website, we may collect information you voluntarily provide, including:</p>
+<ul>
+<li>Your full name and contact details, including email address and phone number.</li>
+<li>The celebrity, performer or speaker you wish to book.</li>
+<li>Event dates, event type, location and booking details you provide.</li>
+<li>Messages, enquiries and other information submitted through our forms.</li>
+<li>Booking references and information connected with your booking request.</li>
+<li>Payment method details and payment evidence, such as an uploaded transfer receipt or transaction screenshot.</li>
+</ul>
+<p>Please avoid submitting unnecessary sensitive personal information through our forms.</p>
 </section>
 
-<div class="marquee"><span>VELORA ✦ PRIVACY ✦ TRANSPARENCY ✦ RESPONSIBLE INFORMATION HANDLING ✦</span></div>
-
-<main>
-<div class="updated"><strong>Last updated:</strong> December 15, 2026</div>
-
-<p>This Privacy Policy explains how VELORA ("we", "our" or "us") may collect, use, store and protect information when visitors use our website or contact us about our services.</p>
-
-<h2>1. Information We May Collect</h2>
-<p>Depending on how you interact with VELORA, we may collect information such as:</p>
+<section>
+<h2>2. How We Use Your Information</h2>
+<p>Information submitted to VELORA may be used to:</p>
 <ul>
-<li>Your name and email address.</li>
-<li>Booking and event enquiry details.</li>
-<li>Messages and information you voluntarily provide.</li>
-<li>Basic technical information, such as browser type and pages visited, where collected by our hosting or website services.</li>
+<li>Receive, review and manage booking requests.</li>
+<li>Contact you about your enquiry or booking.</li>
+<li>Check payment evidence and update payment records.</li>
+<li>Confirm booking status and provide relevant updates.</li>
+<li>Respond to customer support requests.</li>
+<li>Maintain website operations, prevent misuse and keep appropriate business records.</li>
+<li>Meet applicable legal, regulatory and recordkeeping requirements.</li>
 </ul>
+</section>
 
-<h2>2. How We Use Information</h2>
-<p>Information may be used to respond to enquiries, review booking requests, communicate about services, improve the website, maintain security and meet applicable legal obligations.</p>
+<section>
+<h2>3. Booking and Payment Information</h2>
+<p>When you submit a booking request, the information you provide may be stored in our booking management system so our team can review and process your enquiry.</p>
+<p>If you upload payment evidence, that file may be stored securely for administrative review, payment verification and recordkeeping. Uploading a receipt or screenshot does not automatically mean that a payment has been verified or that a booking is confirmed.</p>
+<p>VELORA may offer bank transfers in supported currencies, BTC, USDT TRC20 and other payment options expressly approved by our team. Payment information is handled for the purpose of processing and reviewing the relevant transaction.</p>
+<p>Do not send passwords, private wallet keys, recovery phrases or other account access credentials to VELORA.</p>
+</section>
 
-<h2>3. Sharing of Information</h2>
-<p>We do not sell personal information. Information may be shared with relevant representatives, service providers or professional advisers when reasonably necessary to handle an enquiry, operate the website, protect our rights or comply with the law.</p>
+<section>
+<h2>4. How Information Is Stored and Processed</h2>
+<p>VELORA uses third-party technology providers to operate parts of its website and booking system. These providers may process information on our behalf, including website hosting, database services and file storage.</p>
+<p>Information submitted through the website may therefore be processed using services such as Supabase and other infrastructure providers used to operate the platform. Messages sent by email may also be processed by the email services involved in delivering those messages.</p>
+<p>Access to information should be limited to people and service providers who need it for legitimate operational purposes. No online system can be guaranteed completely secure, so please take care when submitting personal information online.</p>
+</section>
 
-<h2>4. Data Storage and Security</h2>
-<p>We take reasonable steps to protect information against unauthorised access, loss or misuse. However, no internet transmission or electronic storage system can be guaranteed to be completely secure.</p>
+<section>
+<h2>5. When Information May Be Shared</h2>
+<p>VELORA does not make customer booking information publicly available as part of the normal operation of this website.</p>
+<p>Information may be shared where reasonably necessary with:</p>
+<ul>
+<li>Relevant service providers who help operate the website and booking process.</li>
+<li>People or organisations involved in reviewing or fulfilling a booking, where necessary.</li>
+<li>Professional advisers or authorities where required for legitimate legal or regulatory purposes.</li>
+<li>Relevant parties where disclosure is necessary to address fraud, misuse or security concerns.</li>
+</ul>
+<p>We do not sell personal information as a product or customer list.</p>
+</section>
 
-<h2>5. Cookies and Technical Data</h2>
-<p>Our hosting provider or third-party website services may use cookies or similar technologies for essential website operation, security or performance. Additional analytics or advertising technologies should be disclosed here if introduced.</p>
-
+<section>
 <h2>6. Data Retention</h2>
-<p>Information may be retained for as long as reasonably necessary to respond to enquiries, manage business records, resolve disputes and comply with legal requirements.</p>
+<p>We retain personal information only for as long as reasonably necessary for the purposes described in this policy, including handling bookings, reviewing payments, resolving enquiries, maintaining business records and meeting applicable legal obligations.</p>
+<p>Retention periods may vary depending on the type of information and the circumstances of the booking or enquiry.</p>
+</section>
 
-<h2>7. Your Privacy Rights</h2>
-<p>Depending on your location and applicable law, you may have rights to request access to, correction of or deletion of your personal information, or to object to certain processing. You may contact VELORA to make a privacy request.</p>
+<section>
+<h2>7. Cookies and Website Technologies</h2>
+<p>Our website and its service providers may use essential technical features, browser storage or server logs to support website functionality, security and reliable operation.</p>
+<p>Your browser may allow you to control or clear locally stored website data. Disabling certain technical features may affect how parts of the website operate.</p>
+</section>
 
-<h2>8. Third-Party Links</h2>
-<p>Our website may contain links to third-party websites. We are not responsible for their privacy practices or content. Please review their policies separately.</p>
+<section>
+<h2>8. Your Privacy Choices</h2>
+<p>Depending on the laws that apply to you, you may have rights to request access to personal information we hold about you, ask for corrections, request deletion or object to certain processing.</p>
+<p>You may contact our team to make a privacy request. We may need to verify your identity before acting on a request, and some information may need to be retained where the law permits or requires it.</p>
+</section>
 
-<h2>9. Children's Privacy</h2>
-<p>Our website is not intended to collect personal information from children without appropriate authorisation. If you believe a child has provided personal information improperly, contact us.</p>
+<section>
+<h2>9. External Websites</h2>
+<p>Our website may contain links to third-party websites or services. Those websites operate under their own privacy policies and practices. VELORA is not responsible for how external websites collect or use information.</p>
+<p>Please review the privacy policy of any external service before providing it with personal information.</p>
+</section>
 
-<h2>10. Changes to This Policy</h2>
-<p>We may update this policy as our website and services develop. Any revised version will be published on this page with an updated date.</p>
+<section>
+<h2>10. Children's Privacy</h2>
+<p>VELORA's website is not specifically directed at children. If a booking enquiry involves a minor, a parent or legal guardian should be involved in submitting and managing the enquiry where appropriate.</p>
+<p>If you believe a child has provided personal information through our website without appropriate permission, please contact us so the matter can be reviewed.</p>
+</section>
 
-<h2>11. Contact</h2>
-<p>For privacy questions or requests, please contact VELORA through the contact page. Our official email address will be published there once confirmed.</p>
+<section>
+<h2>11. Changes to This Policy</h2>
+<p>We may update this Privacy Policy when our website, booking processes, service providers or legal requirements change. The latest version will be published on this page with an updated effective date where appropriate.</p>
+</section>
+
+<section class="contact">
+<h2>12. Contact VELORA</h2>
+<p>For privacy questions, access requests, corrections or other concerns about personal information, contact our team:</p>
+<p><strong>Email:</strong> <a href="mailto:managementsupportofficial76@gmail.com">managementsupportofficial76@gmail.com</a></p>
+<p>Please include enough information for us to understand your request. Do not include passwords or private financial credentials.</p>
+</section>
+
 </main>
 
 <footer>
-VELORA — DIRECT ACCESS TO GLOBAL ICONS.<br><br>
-© 2026 VELORA. All Rights Reserved.
+  <strong>VELORA</strong>
+  <p>Direct Access to Global Icons.</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="performers.html">Performers</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>© 2026 VELORA. All rights reserved.</p>
 </footer>
+
 </body>
 </html>
