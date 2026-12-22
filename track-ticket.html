@@ -6,78 +6,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ad0000">
 <title>Track Your Booking | VELORA</title>
+<meta name="description" content="Check your VELORA celebrity booking and payment status securely.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--red:#ad0000;--crimson:#8b0000;--gold:#d5b34a;--navy:#101827;--cream:#f7f2ef}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#26364c}
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:var(--navy)}
 a{text-decoration:none;color:inherit}
-.topbar{height:100px;background:var(--red);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
+.topbar{min-height:85px;background:var(--red);color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
 .brand{display:flex;align-items:center;gap:10px}
-.brand-mark{width:46px;height:46px;background:white;color:var(--red);display:grid;place-items:center;font-size:32px;font-weight:bold}
-.brand-name{font:700 29px Georgia,serif}
-.brand-sub{font:14px Georgia,serif;display:block;margin-top:3px}
-.home-link{font-size:13px;font-weight:700}
-.hero{min-height:300px;background:linear-gradient(#101827bb,#101827cc),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 20px;color:white}
+.brand-mark{width:43px;height:43px;background:white;color:var(--red);display:grid;place-items:center;font-size:29px;font-weight:bold}
+.brand-name{font:700 27px Georgia,serif}
+.brand-sub{font:11px Poppins,sans-serif;display:block;margin-top:3px;letter-spacing:1px}
+.home-link{font-size:12px;font-weight:700}
+.hero{background:linear-gradient(120deg,#101827,#263248);text-align:center;padding:75px 20px 125px;color:white}
 .hero small{color:var(--gold);font-weight:800;letter-spacing:4px}
-.hero h1{font:700 clamp(36px,6vw,55px) "Playfair Display",Georgia,serif;margin:15px 0}
-.hero p{line-height:1.8;color:#eee;max-width:650px}
-.tracking-section{padding:65px 18px 85px}
-.tracking-card{max-width:720px;margin:-105px auto 0;position:relative;background:white;border-radius:15px;padding:38px;box-shadow:0 12px 40px #0002}
-.card-icon{width:65px;height:65px;background:#fff3d3;color:var(--crimson);border-radius:50%;display:grid;place-items:center;font-size:30px;margin:0 auto 20px}
-.tracking-card h2{text-align:center;color:var(--crimson);font-size:27px}
-.intro{text-align:center;color:#777;font-size:14px;line-height:1.8;margin:12px 0 28px}
-label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:18px 0 9px}
-input{width:100%;padding:16px;border:1px solid #ddd;border-radius:6px;font:15px Poppins,Arial;outline:none}
+.hero h1{font:700 clamp(35px,6vw,51px) "Playfair Display",Georgia,serif;margin:15px 0}
+.hero p{line-height:1.8;color:#eee;max-width:600px;margin:auto;font-size:14px}
+.tracking-section{padding:0 18px 80px}
+.tracking-card{max-width:650px;margin:-75px auto 0;position:relative;background:white;border-radius:15px;padding:38px;box-shadow:0 12px 40px #0002}
+.card-icon{width:62px;height:62px;background:#fff3d3;color:var(--crimson);border-radius:50%;display:grid;place-items:center;font-size:28px;margin:0 auto 20px}
+.tracking-card h2{text-align:center;color:var(--crimson);font:700 27px "Playfair Display",Georgia,serif}
+.intro{text-align:center;color:#777;font-size:13px;line-height:1.8;margin:12px 0 28px}
+label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:18px 0 9px;letter-spacing:.5px}
+input{width:100%;padding:16px;border:1px solid #ddd;border-radius:7px;font:14px Poppins,Arial;outline:none;background:#fff}
 input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5b34a22}
-.track-button{width:100%;padding:16px;background:var(--red);color:white;border:0;border-radius:6px;margin-top:22px;font-weight:800;font-size:14px;cursor:pointer}
+.track-button{width:100%;padding:16px;background:var(--red);color:white;border:0;border-radius:7px;margin-top:22px;font-weight:800;font-size:13px;letter-spacing:.5px;cursor:pointer}
 .track-button:disabled{opacity:.65;cursor:wait}
-.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:14px;margin-top:22px;color:#705d2e;font-size:12px;line-height:1.8}
+.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:14px;margin-top:22px;color:#705d2e;font-size:11px;line-height:1.8}
 .result{display:none;margin-top:25px;padding:22px;border:1px solid #e8e8e8;border-radius:10px}
-.result h3{color:var(--crimson);margin-bottom:12px}
-.result p{font-size:13px;line-height:2;color:#555;overflow-wrap:anywhere}
-.status{display:inline-block;background:#fff3d3;color:#806016;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:8px 0 15px}
-.help{text-align:center;margin-top:35px;font-size:13px;color:#777;line-height:2}
+.result h3{color:var(--crimson);margin-bottom:12px;font-size:17px}
+.result p{font-size:12px;line-height:2;color:#555;overflow-wrap:anywhere}
+.status{display:inline-block;background:#fff3d3;color:#806016;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:700;margin:8px 0 15px}
+.help{text-align:center;margin-top:30px;font-size:12px;color:#777;line-height:2}
 .help a{color:var(--red);font-weight:700}
-footer{background:#171c28;color:#bbb;text-align:center;padding:30px 15px;font-size:12px;line-height:2}
+footer{background:#101827;color:#bbb;text-align:center;padding:30px 15px;font-size:11px;line-height:2}
 footer a{color:var(--gold)}
-@media(max-width:560px){.topbar{height:85px;padding:0 17px}.brand-name{font-size:25px}.brand-mark{width:40px;height:40px}.home-link{font-size:11px}.tracking-card{padding:25px 19px}.tracking-card h2{font-size:23px}}
+@media(max-width:560px){
+.topbar{padding:12px 15px}
+.brand-name{font-size:24px}
+.brand-mark{width:39px;height:39px}
+.home-link{font-size:10px}
+.tracking-card{padding:27px 19px}
+.tracking-card h2{font-size:23px}
+}
 </style>
 </head>
+
 <body>
+
 <header class="topbar">
 <a href="index.html" class="brand">
 <span class="brand-mark">◆</span>
-<span><span class="brand-name">VELORA</span><span class="brand-sub">Celebrity Booking Platform</span></span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub">DIRECT ACCESS TO GLOBAL ICONS</span>
+</span>
 </a>
-<a href="index.html" class="home-link">← BACK TO HOME</a>
+<a href="index.html" class="home-link">← HOME</a>
 </header>
 
 <section class="hero">
 <div>
-<small>VELORA CUSTOMER SERVICES</small>
+<small>VELORA BOOKING SERVICES</small>
 <h1>Track Your Booking</h1>
-<p>Securely check your booking information and payment status.</p>
+<p>Access your booking information and check the latest booking and payment status using your private reference details.</p>
 </div>
 </section>
 
 <main class="tracking-section">
 <div class="tracking-card">
+
 <div class="card-icon">🎟️</div>
-<h2>Booking Tracking</h2>
-<p class="intro">Enter the booking reference and the email address you used when submitting your booking.</p>
+<h2>Booking Status</h2>
+
+<p class="intro">
+Enter the booking reference provided after your booking request and the email address used when submitting it.
+</p>
 
 <form id="trackingForm">
+
 <label for="reference">BOOKING REFERENCE NUMBER</label>
-<input id="reference" type="text" placeholder="Example: VEL-20261221-XXXXXXXXXX" autocomplete="off" required>
+<input
+id="reference"
+type="text"
+placeholder="Enter your VELORA reference"
+autocomplete="off"
+required
+>
 
 <label for="email">BOOKING EMAIL ADDRESS</label>
-<input id="email" type="email" placeholder="Enter your booking email" autocomplete="email" required>
+<input
+id="email"
+type="email"
+placeholder="Enter your booking email"
+autocomplete="email"
+required
+>
 
-<button class="track-button" id="trackButton" type="submit">TRACK MY BOOKING</button>
+<button class="track-button" id="trackButton" type="submit">
+CHECK BOOKING STATUS
+</button>
+
 </form>
 
-<div class="notice"><strong>Important:</strong> Your booking reference and booking email must match our records. Keep your reference private.</div>
+<div class="notice">
+<strong>Security notice:</strong>
+Your booking reference and email address must match our records. Keep your booking reference private.
+</div>
 
 <div class="result" id="result" aria-live="polite">
 <h3>Booking Information</h3>
@@ -85,13 +122,23 @@ footer a{color:var(--gold)}
 <p id="resultMessage"></p>
 </div>
 
-<div class="help">Need assistance with your booking?<br>Contact the VELORA support team through the official contact channel.</div>
+<div class="help">
+Need assistance?<br>
+<a href="contact.html">Contact VELORA Support</a>
+</div>
+
 </div>
 </main>
 
 <footer>
+<p>VELORA — DIRECT ACCESS TO GLOBAL ICONS.</p>
 <p>© 2026 VELORA. All Rights Reserved.</p>
-<p><a href="index.html">Home</a> · <a href="tickets.html">Events & Tickets</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<p>
+<a href="index.html">Home</a> ·
+<a href="tickets.html">Events & Tickets</a> ·
+<a href="privacy.html">Privacy Policy</a> ·
+<a href="terms.html">Terms of Service</a>
+</p>
 </footer>
 
 <script>
@@ -150,7 +197,7 @@ form.addEventListener('submit', async function(event) {
     }
 
     const booking = rows[0];
-    statusLabel.textContent = 'BOOKING: ' + booking.booking_status.toUpperCase();
+    statusLabel.textContent = 'BOOKING: ' + String(booking.booking_status || 'Pending').toUpperCase();
 
     const date = booking.event_date
       ? new Date(booking.event_date + 'T00:00:00').toLocaleDateString()
@@ -171,9 +218,10 @@ form.addEventListener('submit', async function(event) {
     resultMessage.textContent = error.message || 'Unable to check your booking right now. Please try again.';
   } finally {
     button.disabled = false;
-    button.textContent = 'TRACK MY BOOKING';
+    button.textContent = 'CHECK BOOKING STATUS';
   }
 });
 </script>
+
 </body>
 </html>
