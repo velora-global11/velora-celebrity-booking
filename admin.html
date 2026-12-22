@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -106,6 +105,8 @@ td{color:#e4e1dc}
 .field input,.field select,.field textarea{width:100%}
 .login-wrap button{width:100%;margin-top:10px}
 .mobile-menu{display:none}
+.proof-link{color:#e7c75d;text-decoration:none;margin-right:12px}
+.proof-link:hover{text-decoration:underline}
 @media(max-width:900px){.sidebar{width:215px}.main{margin-left:215px;padding:0 20px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
 @media(max-width:650px){
 .sidebar{transform:translateX(-100%);transition:.25s;width:265px;box-shadow:15px 0 40px #0008}
@@ -150,6 +151,7 @@ h1{font-size:26px}
  <nav class="nav">
   <button class="active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
   <button data-page="bookings"><span class="nav-icon">▤</span>Booking Requests <span class="count" id="pendingCount">0</span></button>
+  <button data-page="payments"><span class="nav-icon">◇</span>Payment Submissions <span class="count" id="paymentCount">0</span></button>
   <button data-page="celebrities"><span class="nav-icon">♛</span>Celebrities / Talent</button>
   <button data-page="events"><span class="nav-icon">▣</span>Events & Tickets</button>
   <button data-page="clients"><span class="nav-icon">♙</span>Clients</button>
@@ -202,6 +204,44 @@ h1{font-size:26px}
  </div>
 </section>
 
+<section class="page" id="page-payments">
+ <div class="page-head">
+  <div>
+   <div class="eyebrow">PAYMENT OPERATIONS</div>
+   <h1>Payment Submissions</h1>
+   <p class="sub">Review customer payment details and inspect uploaded payment evidence.</p>
+  </div>
+  <button class="secondary" onclick="loadData()">↻ Refresh</button>
+ </div>
+ <div class="panel">
+  <div class="panel-head">
+   <div>
+    <h2>Customer Payment Evidence</h2>
+    <p class="sub">Submissions are evidence only. Review funds independently before verifying a booking.</p>
+   </div>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>BOOKING REFERENCE</th>
+      <th>CUSTOMER EMAIL</th>
+      <th>METHOD</th>
+      <th>PAYMENT DETAILS</th>
+      <th>GIFT CARD CODE</th>
+      <th>REVIEW STATUS</th>
+      <th>SUBMITTED</th>
+      <th>PROOF FILES</th>
+     </tr>
+    </thead>
+    <tbody id="paymentRows">
+     <tr><td colspan="8" class="empty">Loading payment submissions...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
 <section class="page" id="page-celebrities">
  <div class="page-head"><div><div class="eyebrow">TALENT DIRECTORY</div><h1>Celebrities & Talent</h1><p class="sub">Manage your public roster and profile listings.</p></div><button class="primary" id="addCelebrity">+ Add Celebrity</button></div>
  <div class="panel"><div class="panel-head"><h2>Talent Directory</h2><button class="secondary" onclick="loadData()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>PROFILE</th><th>NAME</th><th>COUNTRY</th><th>PRICE</th><th>VISIBILITY</th><th>VERIFIED</th></tr></thead><tbody id="celebrityRows"><tr><td colspan="6">Loading talent...</td></tr></tbody></table></div><p class="sub" style="margin-top:14px">For full profile editing and gallery uploads, use the existing celebrity editor.</p><a href="admin.html#talent-editor" class="sub">Open talent editor</a></div>
@@ -221,17 +261,28 @@ h1{font-size:26px}
 const SUPABASE_URL="https://mndlgcwrxtrawqemdanp.supabase.co";
 const SUPABASE_KEY="sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let bookings=[],celebrities=[],currentUser=null;
+
+let bookings=[],celebrities=[],paymentSubmissions=[],paymentLoadError="",currentUser=null;
 
 const $=id=>document.getElementById(id);
-function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function toast(t){
+ $("toast").textContent=t;
+ $("toast").style.display="block";
+ setTimeout(()=>$("toast").style.display="none",3500);
+}
+
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+name)?.classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  $("sidebar").classList.remove("open");
 }
+
 document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 $("newBooking").onclick=()=>{window.location.href="book.html"};
@@ -239,66 +290,125 @@ $("bell").onclick=()=>showPage("notifications");
 $("refresh").onclick=loadData;
 $("bookingSearch").oninput=renderBookings;
 $("statusFilter").onchange=renderBookings;
-$("globalSearch").oninput=e=>{showPage("bookings");$("bookingSearch").value=e.target.value;renderBookings()};
+$("globalSearch").oninput=e=>{
+ showPage("bookings");
+ $("bookingSearch").value=e.target.value;
+ renderBookings();
+};
 $("addCelebrity").onclick=()=>window.location.href="admin.html#talent-editor";
 
 async function init(){
  const {data:{session}}=await db.auth.getSession();
- if(!session){$("loginScreen").style.display="block";return}
+ if(!session){
+  $("loginScreen").style.display="block";
+  return;
+ }
  await enterDashboard();
 }
+
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  $("loginError").textContent="Signing in...";
- const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
- if(error){$("loginError").textContent=error.message;return}
+ const {error}=await db.auth.signInWithPassword({
+  email:$("email").value.trim(),
+  password:$("password").value
+ });
+ if(error){
+  $("loginError").textContent=error.message;
+  return;
+ }
  await enterDashboard();
 });
+
 async function enterDashboard(){
  const {data:{user},error}=await db.auth.getUser();
+
  if(error||!user||user.app_metadata?.role!=="admin"){
   await db.auth.signOut();
   $("loginScreen").style.display="block";
   $("loginError").textContent="Administrator access required. This account does not have the VELORA admin role.";
   return;
  }
+
  currentUser=user;
  $("loginScreen").style.display="none";
  $("app").style.display="block";
  $("adminName").textContent=user.email?.split("@")[0]||"Administrator";
  $("settingsEmail").textContent="Signed in as "+user.email;
+
  await loadData();
 }
-$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+
+$("logout").onclick=async()=>{
+ await db.auth.signOut();
+ location.reload();
+};
 
 async function loadData(){
  toast("Refreshing VELORA records...");
- const [b,c]=await Promise.all([
-  db.from("booking_requests").select("booking_reference,customer_name,customer_email,celebrity_name,event_date,booking_status,payment_status,created_at,payment_verified_at,payment_verified_by").order("created_at",{ascending:false}).limit(500),
-  db.from("celebrities").select("id,full_name,country,category,photo_url,starting_price,currency,published,verified").order("full_name")
+
+ const [b,c,p]=await Promise.all([
+  db.from("booking_requests")
+   .select("booking_reference,customer_name,customer_email,celebrity_name,event_date,booking_status,payment_status,created_at,payment_verified_at,payment_verified_by")
+   .order("created_at",{ascending:false})
+   .limit(500),
+
+  db.from("celebrities")
+   .select("id,full_name,country,category,photo_url,starting_price,currency,published,verified")
+   .order("full_name"),
+
+  db.from("booking_payment_submissions")
+   .select("booking_reference,customer_email,payment_method,payment_currency,crypto_network,gift_card_type,gift_card_country,gift_card_amount,gift_card_code,proof_paths,review_status,submitted_at")
+   .order("submitted_at",{ascending:false})
+   .limit(500)
  ]);
- if(b.error){toast("Booking data: "+b.error.message);$("bookingRows").innerHTML='<tr><td colspan="8">Could not load bookings. Check administrator database permissions.</td></tr>'}
- else bookings=b.data||[];
- if(c.error){toast("Celebrity data: "+c.error.message)}
- else celebrities=c.data||[];
+
+ if(b.error){
+  toast("Booking data: "+b.error.message);
+  $("bookingRows").innerHTML='<tr><td colspan="8">Could not load bookings. Check administrator database permissions.</td></tr>';
+ }else{
+  bookings=b.data||[];
+ }
+
+ if(c.error){
+  toast("Celebrity data: "+c.error.message);
+ }else{
+  celebrities=c.data||[];
+ }
+
+ if(p.error){
+  paymentSubmissions=[];
+  paymentLoadError=p.error.message;
+  toast("Payment submissions: "+p.error.message);
+ }else{
+  paymentSubmissions=p.data||[];
+  paymentLoadError="";
+ }
+
  renderAll();
 }
+
 function badge(status){
  const s=String(status||"Pending");
  const cls=s.toLowerCase()==="confirmed"?"confirmed":s.toLowerCase()==="rejected"?"rejected":"pending";
  return `<span class="status ${cls}">${safe(s)}</span>`;
 }
+
 function renderAll(){
  const pending=bookings.filter(b=>b.booking_status==="Pending").length;
  const confirmed=bookings.filter(b=>b.booking_status==="Confirmed").length;
+
  $("totalBookings").textContent=bookings.length;
  $("pendingBookings").textContent=pending;
  $("confirmedBookings").textContent=confirmed;
  $("pendingCount").textContent=pending;
+ $("paymentCount").textContent=paymentSubmissions.length;
  $("activeCelebrities").textContent=celebrities.filter(c=>c.published).length;
+
  $("analyticsBookings").textContent=bookings.length;
  $("analyticsConfirmed").textContent=confirmed;
  $("analyticsPending").textContent=pending;
+
  renderBookings();
  renderRecent();
  renderChart();
@@ -306,14 +416,24 @@ function renderAll(){
  renderClients();
  renderActivity();
  renderCelebrities();
+ renderPayments();
 }
+
 function renderBookings(){
  const q=($("bookingSearch")?.value||"").toLowerCase();
  const status=$("statusFilter")?.value||"";
- const list=bookings.filter(b=>(!status||b.booking_status===status)&&(!q||[b.booking_reference,b.customer_name,b.customer_email,b.celebrity_name].some(x=>String(x||"").toLowerCase().includes(q))));
+
+ const list=bookings.filter(b=>
+  (!status||b.booking_status===status)&&
+  (!q||[b.booking_reference,b.customer_name,b.customer_email,b.celebrity_name].some(x=>String(x||"").toLowerCase().includes(q)))
+ );
+
  $("bookingRows").innerHTML=list.map(b=>`<tr>
- <td><strong>${safe(b.booking_reference)}</strong></td><td>${safe(b.customer_name)}</td><td>${safe(b.customer_email)}</td>
- <td>${safe(b.celebrity_name)}</td><td>${b.event_date?safe(b.event_date):"—"}</td>
+ <td><strong>${safe(b.booking_reference)}</strong></td>
+ <td>${safe(b.customer_name)}</td>
+ <td>${safe(b.customer_email)}</td>
+ <td>${safe(b.celebrity_name)}</td>
+ <td>${b.event_date?safe(b.event_date):"—"}</td>
  <td>${badge(b.booking_status)}</td>
  <td><span class="status ${b.payment_status==="Verified"?"confirmed":"unverified"}">${safe(b.payment_status)}</span></td>
  <td><div class="action-row">
@@ -326,21 +446,53 @@ function renderBookings(){
  </div></td>
  </tr>`).join("")||'<tr><td colspan="8" class="empty">No matching booking requests found.</td></tr>';
 }
+
 function renderRecent(){
  const list=bookings.slice(0,6);
- $("recentRows").innerHTML=list.map(b=>`<tr><td>${safe(b.booking_reference)}</td><td>${safe(b.customer_name)}</td><td>${safe(b.celebrity_name)}</td><td>${badge(b.booking_status)}</td><td>${new Date(b.created_at).toLocaleDateString()}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No booking requests yet.</td></tr>';
+
+ $("recentRows").innerHTML=list.map(b=>`<tr>
+ <td>${safe(b.booking_reference)}</td>
+ <td>${safe(b.customer_name)}</td>
+ <td>${safe(b.celebrity_name)}</td>
+ <td>${badge(b.booking_status)}</td>
+ <td>${new Date(b.created_at).toLocaleDateString()}</td>
+ </tr>`).join("")||'<tr><td colspan="5" class="empty">No booking requests yet.</td></tr>';
 }
+
 function viewBooking(ref){
- const b=bookings.find(x=>x.booking_reference===ref);if(!b)return;
- alert("BOOKING DETAILS\n\nReference: "+b.booking_reference+"\nClient: "+b.customer_name+"\nEmail: "+b.customer_email+"\nPerformer: "+b.celebrity_name+"\nEvent date: "+(b.event_date||"Not specified")+"\nBooking status: "+b.booking_status+"\nPayment status: "+b.payment_status+"\nPayment verified at: "+(b.payment_verified_at?new Date(b.payment_verified_at).toLocaleString():"Not verified")+"\nVerified by admin ID: "+(b.payment_verified_by||"Not recorded"));
+ const b=bookings.find(x=>x.booking_reference===ref);
+ if(!b)return;
+
+ alert(
+  "BOOKING DETAILS\n\n"+
+  "Reference: "+b.booking_reference+"\n"+
+  "Client: "+b.customer_name+"\n"+
+  "Email: "+b.customer_email+"\n"+
+  "Performer: "+b.celebrity_name+"\n"+
+  "Event date: "+(b.event_date||"Not specified")+"\n"+
+  "Booking status: "+b.booking_status+"\n"+
+  "Payment status: "+b.payment_status+"\n"+
+  "Payment verified at: "+(b.payment_verified_at?new Date(b.payment_verified_at).toLocaleString():"Not verified")+"\n"+
+  "Verified by admin ID: "+(b.payment_verified_by||"Not recorded")
+ );
 }
+
 async function changeStatus(ref,status){
  if(!confirm("Change booking "+ref+" to "+status+"?"))return;
- const {error}=await db.from("booking_requests").update({booking_status:status,updated_at:new Date().toISOString()}).eq("booking_reference",ref);
- if(error){toast("Could not update booking: "+error.message);return}
+
+ const {error}=await db.from("booking_requests")
+  .update({booking_status:status,updated_at:new Date().toISOString()})
+  .eq("booking_reference",ref);
+
+ if(error){
+  toast("Could not update booking: "+error.message);
+  return;
+ }
+
  toast("Booking status updated.");
  await loadData();
 }
+
 async function changePaymentStatus(ref,status){
  const b=bookings.find(x=>x.booking_reference===ref);
  if(!b)return;
@@ -368,30 +520,204 @@ async function changePaymentStatus(ref,status){
  toast(status==="Verified"?"Payment verified successfully.":"Payment verification reversed.");
  await loadData();
 }
+
+/* PAYMENT SUBMISSIONS */
+
+function paymentStatusBadge(status){
+ const s=String(status||"Pending");
+ const lower=s.toLowerCase();
+
+ let cls="pending";
+ if(["approved","verified","accepted"].includes(lower))cls="confirmed";
+ if(["rejected","declined"].includes(lower))cls="rejected";
+
+ return `<span class="status ${cls}">${safe(s)}</span>`;
+}
+
+function paymentDetails(p){
+ const method=String(p.payment_method||"").toLowerCase();
+
+ if(method.includes("gift")){
+  return [
+   p.gift_card_type||"Gift card",
+   p.gift_card_country||"",
+   p.gift_card_amount?("Amount: "+p.gift_card_amount):""
+  ].filter(Boolean).map(safe).join("<br>");
+ }
+
+ if(method.includes("crypto")||method.includes("btc")||method.includes("usdt")){
+  return [
+   p.payment_currency||"",
+   p.crypto_network||""
+  ].filter(Boolean).map(safe).join("<br>")||"—";
+ }
+
+ return p.payment_currency?safe(p.payment_currency):"—";
+}
+
+async function renderPayments(){
+ const body=$("paymentRows");
+ if(!body)return;
+
+ if(paymentLoadError){
+  body.innerHTML=`<tr><td colspan="8" class="empty">Unable to load payment submissions: ${safe(paymentLoadError)}</td></tr>`;
+  return;
+ }
+
+ if(!paymentSubmissions.length){
+  body.innerHTML='<tr><td colspan="8" class="empty">No payment submissions have been received yet.</td></tr>';
+  return;
+ }
+
+ body.innerHTML=paymentSubmissions.map((p,i)=>`
+  <tr>
+   <td><strong>${safe(p.booking_reference||"—")}</strong></td>
+   <td>${safe(p.customer_email||"—")}</td>
+   <td>${safe(p.payment_method||"—")}</td>
+   <td>${paymentDetails(p)}</td>
+   <td>${p.gift_card_code?safe(p.gift_card_code):"—"}</td>
+   <td>${paymentStatusBadge(p.review_status)}</td>
+   <td>${p.submitted_at?new Date(p.submitted_at).toLocaleString():"—"}</td>
+   <td id="paymentProof-${i}">Loading files...</td>
+  </tr>
+ `).join("");
+
+ await Promise.all(paymentSubmissions.map(async(p,i)=>{
+  const cell=$("paymentProof-"+i);
+  if(!cell)return;
+
+  const paths=Array.isArray(p.proof_paths)?p.proof_paths:[];
+
+  if(!paths.length){
+   cell.textContent="No files";
+   return;
+  }
+
+  const links=[];
+
+  for(let j=0;j<paths.length;j++){
+   const path=paths[j];
+
+   const {data,error}=await db.storage
+    .from("velora-payment-proofs")
+    .createSignedUrl(path,3600);
+
+   if(error||!data?.signedUrl){
+    links.push(`<span style="color:#ff7185">File ${j+1} unavailable</span>`);
+   }else{
+    links.push(`<a class="proof-link" href="${safe(data.signedUrl)}" target="_blank" rel="noopener">View proof ${j+1} ↗</a>`);
+   }
+  }
+
+  cell.innerHTML=links.join("<br>");
+ }));
+}
+
 function renderChart(){
  const days=[];
- for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);days.push({key,label:d.toLocaleDateString("en",{day:"numeric",month:"short"}),count:bookings.filter(b=>String(b.created_at).slice(0,10)===key).length})}
+
+ for(let i=13;i>=0;i--){
+  const d=new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-i);
+  const key=d.toISOString().slice(0,10);
+
+  days.push({
+   key,
+   label:d.toLocaleDateString("en",{day:"numeric",month:"short"}),
+   count:bookings.filter(b=>String(b.created_at).slice(0,10)===key).length
+  });
+ }
+
  const max=Math.max(1,...days.map(x=>x.count));
- const html=days.map(d=>`<div class="chart-col"><div class="chart-bar" title="${d.count} bookings" style="height:${Math.max(3,d.count/max*100)}%"></div><span>${d.label.split(" ")[0]}</span></div>`).join("");
- $("bookingChart").innerHTML=html;$("analyticsChart").innerHTML=html;
+
+ const html=days.map(d=>`
+  <div class="chart-col">
+   <div class="chart-bar" title="${d.count} bookings" style="height:${Math.max(3,d.count/max*100)}%"></div>
+   <span>${d.label.split(" ")[0]}</span>
+  </div>
+ `).join("");
+
+ $("bookingChart").innerHTML=html;
+ $("analyticsChart").innerHTML=html;
 }
+
 function renderTalent(){
- const counts={};bookings.forEach(b=>{const n=b.celebrity_name||"Unknown";counts[n]=(counts[n]||0)+1});
+ const counts={};
+
+ bookings.forEach(b=>{
+  const n=b.celebrity_name||"Unknown";
+  counts[n]=(counts[n]||0)+1;
+ });
+
  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6);
- $("topTalent").innerHTML=top.map(([name,count])=>`<div class="talent"><div class="avatar">♛</div><div><strong>${safe(name)}</strong><small>Booking requests</small></div><b>${count}</b></div>`).join("")||'<div class="empty">No booking data yet.</div>';
+
+ $("topTalent").innerHTML=top.map(([name,count])=>`
+  <div class="talent">
+   <div class="avatar">♛</div>
+   <div><strong>${safe(name)}</strong><small>Booking requests</small></div>
+   <b>${count}</b>
+  </div>
+ `).join("")||'<div class="empty">No booking data yet.</div>';
 }
+
 function renderActivity(){
  const recent=bookings.slice(0,7);
- const html=recent.map(b=>`<div class="activity-item"><div class="activity-icon">▤</div><div><strong>${safe(b.customer_name)}</strong> submitted a booking request for ${safe(b.celebrity_name)}.<small>${new Date(b.created_at).toLocaleString()}</small></div></div>`).join("")||'<div class="empty">New booking activity will appear here.</div>';
- $("activity").innerHTML=html;$("notificationList").innerHTML=html;
+
+ const html=recent.map(b=>`
+  <div class="activity-item">
+   <div class="activity-icon">▤</div>
+   <div>
+    <strong>${safe(b.customer_name)}</strong> submitted a booking request for ${safe(b.celebrity_name)}.
+    <small>${new Date(b.created_at).toLocaleString()}</small>
+   </div>
+  </div>
+ `).join("")||'<div class="empty">New booking activity will appear here.</div>';
+
+ $("activity").innerHTML=html;
+ $("notificationList").innerHTML=html;
 }
+
 function renderCelebrities(){
- $("celebrityRows").innerHTML=celebrities.map(c=>`<tr><td>${c.photo_url?`<img src="${safe(c.photo_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px">`:"♛"}</td><td>${safe(c.full_name)}</td><td>${safe(c.country||"—")}</td><td>${safe(c.currency||"USD")} ${Number(c.starting_price||0).toLocaleString()}</td><td>${c.published?'<span class="status confirmed">Published</span>':'<span class="status pending">Draft'}</span></td><td>${c.verified?"Verified":"—"}</td></tr>`).join("")||'<tr><td colspan="6">No talent profiles found.</td></tr>';
+ $("celebrityRows").innerHTML=celebrities.map(c=>`
+  <tr>
+   <td>${c.photo_url?`<img src="${safe(c.photo_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px">`:"♛"}</td>
+   <td>${safe(c.full_name)}</td>
+   <td>${safe(c.country||"—")}</td>
+   <td>${safe(c.currency||"USD")} ${Number(c.starting_price||0).toLocaleString()}</td>
+   <td>${c.published?'<span class="status confirmed">Published</span>':'<span class="status pending">Draft</span>'}</td>
+   <td>${c.verified?"Verified":"—"}</td>
+  </tr>
+ `).join("")||'<tr><td colspan="6">No talent profiles found.</td></tr>';
 }
+
 function renderClients(){
- const map={};bookings.forEach(b=>{const k=b.customer_email||b.customer_name;if(!map[k])map[k]={name:b.customer_name,email:b.customer_email,count:0,date:b.created_at};map[k].count++;if(b.created_at>map[k].date)map[k].date=b.created_at});
- $("clientRows").innerHTML=Object.values(map).map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.email)}</td><td>${c.count}</td><td>${new Date(c.date).toLocaleDateString()}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No clients recorded yet.</td></tr>';
+ const map={};
+
+ bookings.forEach(b=>{
+  const k=b.customer_email||b.customer_name;
+
+  if(!map[k]){
+   map[k]={name:b.customer_name,email:b.customer_email,count:0,date:b.created_at};
+  }
+
+  map[k].count++;
+
+  if(b.created_at>map[k].date){
+   map[k].date=b.created_at;
+  }
+ });
+
+ $("clientRows").innerHTML=Object.values(map).map(c=>`
+  <tr>
+   <td>${safe(c.name)}</td>
+   <td>${safe(c.email)}</td>
+   <td>${c.count}</td>
+   <td>${new Date(c.date).toLocaleDateString()}</td>
+  </tr>
+ `).join("")||'<tr><td colspan="4" class="empty">No clients recorded yet.</td></tr>';
 }
+
 init();
 </script>
 </body>
