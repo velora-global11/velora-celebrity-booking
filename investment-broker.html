@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ad0000">
+<title>Investment Broker Services | VELORA</title>
+<meta name="description" content="Explore VELORA investment broker services, consultation, investment information and client support.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#ad0000;
+--crimson:#8b0000;
+--gold:#d5b34a;
+--navy:#101827;
+--cream:#f7f2ef;
+--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--cream);color:#26364c}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+header{
+background:var(--red);color:white;padding:16px 5%;
+display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:99;box-shadow:0 3px 12px #0002;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{background:white;color:var(--red);width:45px;height:45px;display:grid;place-items:center;font-size:26px}
+.brand-name{font:800 27px "Playfair Display",serif;letter-spacing:2px}
+.brand-sub{display:block;font-size:9px;letter-spacing:1px;margin-top:4px}
+.menu-btn{background:none;border:0;color:white;font-size:30px;cursor:pointer}
+nav{display:none;position:absolute;right:5%;top:82px;background:white;color:var(--navy);width:255px;border-radius:8px;overflow:hidden;box-shadow:0 8px 25px #0003}
+nav.open{display:block}
+nav a{display:block;padding:13px 18px;border-bottom:1px solid #eee;font-size:12px;font-weight:600}
+nav a:hover{background:#fff0f0;color:var(--red)}
+
+.hero{
+min-height:550px;display:flex;align-items:center;justify-content:center;
+text-align:center;color:white;padding:75px 20px;
+background:linear-gradient(90deg,#101014ed,#101827bb),
+url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:850px}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:800}
+.hero h1{font:700 clamp(37px,6vw,65px)/1.15 "Playfair Display",serif;margin:22px 0}
+.hero p{font-size:14px;line-height:2;color:#eee;max-width:700px;margin:auto}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:14px 23px;background:var(--red);color:white;border:1px solid var(--red);font-size:11px;font-weight:800;letter-spacing:1px;border-radius:4px}
+.btn:hover{background:var(--crimson)}
+.btn.outline{background:transparent;border-color:var(--gold)}
+.btn.light{background:white;color:var(--red);border-color:white}
+
+.trust{background:var(--crimson);color:white;padding:22px 5%;display:flex;justify-content:center;gap:35px;flex-wrap:wrap;text-align:center}
+.trust span{font-size:11px;font-weight:700;letter-spacing:1px}
+.trust b{color:var(--gold);margin-right:6px}
+
+section{padding:75px 6%}
+.kicker-dark{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--red)}
+h2{font:700 clamp(29px,4vw,43px) "Playfair Display",serif;color:var(--crimson);margin:12px 0 17px}
+.intro{font-size:14px;line-height:2;color:#69717e;max-width:720px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;padding:27px 24px;border-radius:9px;border-bottom:3px solid var(--gold);box-shadow:0 5px 20px #0000000b}
+.card .icon{font-size:27px;margin-bottom:13px}
+.card h3{font-size:16px;color:var(--crimson);margin-bottom:10px}
+.card p{font-size:13px;line-height:1.9;color:#69717e}
+
+.steps{background:var(--navy);color:white}
+.steps h2{color:white}
+.steps .intro{color:#c5cbd5}
+.steps .card{background:#ffffff09;border:1px solid #ffffff25;border-radius:8px}
+.steps .card h3{color:white}
+.steps .card p{color:#c5cbd5}
+.number{font:700 34px "Playfair Display",serif;color:var(--gold);margin-bottom:12px}
+
+.why{background:white}
+.team-card{display:grid;grid-template-columns:180px 1fr;gap:25px;align-items:center;background:white;padding:25px;border-radius:10px;max-width:850px}
+.team-photo{width:180px;height:180px;border-radius:8px;background:#eee;display:grid;place-items:center;color:#777;text-align:center;font-size:12px;padding:15px}
+.team-card p{font-size:13px;line-height:2;color:#69717e}
+.quote{font:italic 14px/2 "Playfair Display",serif;color:#596273}
+.quote-name{font-size:11px;font-weight:800;color:var(--crimson);margin-top:15px}
+.price-table{width:100%;border-collapse:collapse;background:white;max-width:850px}
+.price-table th,.price-table td{padding:17px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+.price-table th{background:var(--navy);color:white}
+.price-table td:last-child{font-weight:700;color:var(--crimson)}
+.faq{max-width:850px}
+.faq details{background:white;margin-bottom:12px;padding:19px;border-radius:7px}
+.faq summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--crimson)}
+.faq p{font-size:13px;line-height:1.9;color:#69717e;margin-top:12px}
+.cta{text-align:center;background:var(--red);color:white;padding:70px 20px}
+.cta h2{color:white}
+.cta p{font-size:14px;line-height:2;max-width:650px;margin:15px auto 25px;color:#f4eaea}
+.disclaimer{background:#fff;padding:45px 6%}
+.disclaimer h3{font-size:15px;color:var(--crimson);margin-bottom:12px}
+.disclaimer p{font-size:11px;line-height:2;color:#69717e;margin-bottom:12px}
+footer{background:#171c28;color:#bbb;padding:40px 6% 20px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+footer h3{font-size:14px;color:white;margin-bottom:14px}
+footer p,footer a{font-size:11px;line-height:2}
+footer a:hover{color:var(--gold)}
+.copyright{text-align:center;border-top:1px solid #ffffff22;margin-top:25px;padding-top:20px;font-size:10px}
+
+@media(max-width:750px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.trust{gap:16px}
+.team-card{grid-template-columns:1fr}
+.team-photo{width:100%;height:170px}
+}
+@media(max-width:540px){
+.grid{grid-template-columns:1fr}
+section{padding:58px 20px}
+.hero{min-height:540px}
+.footer-grid{grid-template-columns:1fr}
+.price-table th,.price-table td{padding:12px 8px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="brand">
+<span class="brand-mark">◆</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub">DIRECT ACCESS TO GLOBAL ICONS</span>
+</span>
+</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About VELORA</a>
+<a href="performers.html">Celebrity Roster</a>
+<a href="book.html">Request a Booking</a>
+<a href="tickets.html">Events & Tickets</a>
+<a href="investment-broker.html">Investment Broker Services</a>
+<a href="donate.html">Support</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+
+<div class="hero">
+<div class="hero-content">
+<div class="kicker">A NEW VELORA SERVICE</div>
+<h1>Make Informed Investment Decisions With Confidence</h1>
+<p>
+Discover VELORA's Investment Broker Services — a new service section
+designed to provide investment information, consultation access
+and organised client support.
+</p>
+<div class="actions">
+<a href="#consultation" class="btn">BOOK A FREE CONSULTATION</a>
+<a href="#services" class="btn outline">EXPLORE OUR SERVICES</a>
+</div>
+</div>
+</div>
+
+<div class="trust">
+<span><b>◆</b> CLIENT-FOCUSED SUPPORT</span>
+<span><b>◆</b> CLEAR SERVICE INFORMATION</span>
+<span><b>◆</b> TRANSPARENT FEES</span>
+<span><b>◆</b> CLIENT COMMUNITY ACCESS</span>
+</div>
+
+<section id="services">
+<div class="kicker-dark">WHAT WE OFFER</div>
+<h2>Investment Services & Client Support</h2>
+<p class="intro">Explore the services available through our investment service desk. The exact services offered will depend on applicable authorisations, product availability and your eligibility.</p>
+<div class="grid">
+<div class="card"><div class="icon">◈</div><h3>Investment Consultation</h3><p>Arrange an introductory discussion about your financial interests, objectives and questions.</p></div>
+<div class="card"><div class="icon">▤</div><h3>Investment Information</h3><p>Access information about available investment products, their features, terms and risks.</p></div>
+<div class="card"><div class="icon">◎</div><h3>Portfolio Discussions</h3><p>Discuss general portfolio concepts, diversification and investment-related questions.</p></div>
+<div class="card"><div class="icon">⌁</div><h3>Market Updates</h3><p>Receive educational market information and relevant service announcements.</p></div>
+<div class="card"><div class="icon">♧</div><h3>Client Assistance</h3><p>Get help understanding the onboarding process, service terms and available support channels.</p></div>
+<div class="card"><div class="icon">✉</div><h3>Private Client Community</h3><p>Request access to our client community and group chat for announcements and educational discussions.</p></div>
+</div>
+</section>
+
+<section class="steps">
+<div class="kicker-dark">YOUR CLIENT JOURNEY</div>
+<h2>How It Works</h2>
+<p class="intro">A straightforward process designed to help you understand the service before making any commitment.</p>
+<div class="grid">
+<div class="card"><div class="number">01</div><h3>Book a Consultation</h3><p>Send a request to arrange an introductory conversation with our team.</p></div>
+<div class="card"><div class="number">02</div><h3>Discuss Your Objectives</h3><p>Explain what you want to understand and receive information about the services available.</p></div>
+<div class="card"><div class="number">03</div><h3>Review the Details</h3><p>Review product information, fees, risks, eligibility and applicable terms.</p></div>
+<div class="card"><div class="number">04</div><h3>Make Your Decision</h3><p>Take the time you need. You are not required to proceed with any investment.</p></div>
+<div class="card"><div class="number">05</div><h3>Client Onboarding</h3><p>If eligible and authorised services are available, complete the required onboarding.</p></div>
+<div class="card"><div class="number">06</div><h3>Join the Community</h3><p>Request an invitation to the client group for relevant announcements and discussions.</p></div>
+</div>
+</section>
+
+<section class="why">
+<div class="kicker-dark">THE VELORA APPROACH</div>
+<h2>Why Choose Our Service?</h2>
+<p class="intro">We believe that financial services should be clear, responsible and centred on the client's understanding.</p>
+<div class="grid">
+<div class="card"><h3>Clear Communication</h3><p>Important service terms and conditions should be explained in understandable language.</p></div>
+<div class="card"><h3>Transparent Charges</h3><p>Applicable fees and commissions should be disclosed before you agree to a service.</p></div>
+<div class="card"><h3>Client-Focused Support</h3><p>Our service desk provides a clear channel for enquiries and assistance.</p></div>
+<div class="card"><h3>Responsible Information</h3><p>Investment risks and limitations should be discussed alongside potential opportunities.</p></div>
+<div class="card"><h3>No Pressure</h3><p>You remain free to decide whether any service or investment is appropriate for you.</p></div>
+<div class="card"><h3>Community Connection</h3><p>Eligible clients may request access to our private client group and updates.</p></div>
+</div>
+</section>
+
+<section>
+<div class="kicker-dark">OUR PEOPLE</div>
+<h2>Meet Your Broker / Our Team</h2>
+<p class="intro">Meet the professionals responsible for the investment service. Verified professional details will be displayed here.</p>
+<div class="team-card">
+<div class="team-photo">BROKER / TEAM PHOTO</div>
+<div>
+<h3 style="color:var(--crimson);margin-bottom:10px">[Broker's Full Name]</h3>
+<p><strong>Position:</strong> [Official Job Title]</p>
+<p><strong>Qualifications:</strong> [Verified Qualifications]</p>
+<p><strong>Regulatory Registration:</strong> [Regulator and Registration Number, if applicable]</p>
+<p><strong>Professional Experience:</strong> [Verified Experience]</p>
+</div>
+</div>
+</section>
+
+<section style="background:white">
+<div class="kicker-dark">CLIENT FEEDBACK</div>
+<h2>Client Testimonials</h2>
+<p class="intro">We value honest feedback from clients who have authorised us to share their experiences.</p>
+<div class="grid">
+<div class="card"><p class="quote">"[Insert a genuine, approved client testimonial about the service experience.]"</p><div class="quote-name">[Client name / approved attribution]</div></div>
+<div class="card"><p class="quote">"[Insert another genuine, approved client testimonial.]"</p><div class="quote-name">[Client name / approved attribution]</div></div>
+<div class="card"><p class="quote">"[Insert a third genuine, approved client testimonial.]"</p><div class="quote-name">[Client name / approved attribution]</div></div>
+</div>
+</section>
+
+<section>
+<div class="kicker-dark">TRANSPARENT PRICING</div>
+<h2>Fees & Pricing</h2>
+<p class="intro">The initial consultation is free. Any additional service fees, commissions or third-party charges must be explained before you agree to proceed.</p>
+<table class="price-table">
+<thead><tr><th>SERVICE</th><th>PRICE</th></tr></thead>
+<tbody>
+<tr><td>Initial consultation</td><td>FREE</td></tr>
+<tr><td>Investment-related services</td><td>Disclosed before engagement</td></tr>
+<tr><td>Brokerage / transaction charges</td><td>Disclosed before transaction</td></tr>
+<tr><td>Other applicable charges</td><td>Disclosed in advance</td></tr>
+</tbody>
+</table>
+</section>
+
+<section style="background:white">
+<div class="kicker-dark">FREQUENTLY ASKED QUESTIONS</div>
+<h2>Questions & Answers</h2>
+<div class="faq">
+<details><summary>Is the first consultation free?</summary><p>Yes. The introductory consultation is free and gives you an opportunity to learn about the service.</p></details>
+<details><summary>Do I need previous investment experience?</summary><p>No previous experience is required to request an introductory discussion. Eligibility requirements may apply to particular products or services.</p></details>
+<details><summary>Are investment returns guaranteed?</summary><p>No. Investments involve risk. Their value can rise or fall, and you may lose some or all of your invested capital.</p></details>
+<details><summary>How do I join the client group chat?</summary><p>Request an invitation during your consultation. Access is subject to the community's membership and conduct rules.</p></details>
+<details><summary>Are there hidden fees?</summary><p>Applicable fees and charges should be explained before you agree to a service or transaction.</p></details>
+<details><summary>Can I withdraw my money at any time?</summary><p>Withdrawal conditions depend on the specific investment. Lock-up periods, liquidity restrictions and charges may apply.</p></details>
+<details><summary>How do I get started?</summary><p>Use the Book a Free Consultation button and send an enquiry to our team.</p></details>
+</div>
+</section>
+
+<div class="cta" id="consultation">
+<div class="kicker" style="color:var(--gold)">YOUR NEXT STEP STARTS HERE</div>
+<h2>Let's Talk About Your Investment Objectives.</h2>
+<p>Book a free introductory consultation, ask questions and learn about the services available. You can also request access to our client community.</p>
+<div class="actions">
+<a class="btn light" href="mailto:managementsupportofficial76@gmail.com?subject=Investment%20Broker%20Consultation">BOOK A FREE CONSULTATION</a>
+<a class="btn outline" href="mailto:managementsupportofficial76@gmail.com?subject=VELORA%20Client%20Community%20Access">REQUEST GROUP CHAT ACCESS</a>
+</div>
+</div>
+
+<section class="disclaimer">
+<h3>IMPORTANT INFORMATION & LEGAL DISCLAIMER</h3>
+<p>This page is provided for general informational and educational purposes. It does not constitute personalised investment advice, a recommendation, an offer to buy or sell financial instruments, or a guarantee of investment performance.</p>
+<p>Investments involve risk, including the possible loss of some or all of your invested capital. Past performance is not a reliable indicator of future results.</p>
+<p>Regulated brokerage, investment advisory and financial services may only be provided by appropriately authorised persons or entities in the relevant jurisdiction. VELORA's legal entity, regulatory permissions and licence details must be accurately identified before any regulated service is offered.</p>
+<p><strong>Company:</strong> [Registered Legal Company Name]</p>
+<p><strong>Registered Address:</strong> [Registered Business Address]</p>
+<p><strong>Regulatory Information:</strong> [Applicable Regulator and Licence Number, if applicable]</p>
+<p><strong>Contact:</strong> managementsupportofficial76@gmail.com</p>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>VELORA</h3>
+<p>Direct Access to Global Icons.</p>
+<p>Investment Broker Services — a new section of the VELORA website.</p>
+</div>
+<div>
+<h3>EXPLORE VELORA</h3>
+<p><a href="index.html">Home</a></p>
+<p><a href="performers.html">Celebrity Roster</a></p>
+<p><a href="book.html">Booking Enquiries</a></p>
+<p><a href="investment-broker.html">Investment Broker Services</a></p>
+<p><a href="contact.html">Contact</a></p>
+</div>
+</div>
+<div class="copyright">© 2026 VELORA. All Rights Reserved.</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("nav");
+menuBtn.addEventListener("click",()=>{
+nav.classList.toggle("open");
+menuBtn.textContent=nav.classList.contains("open")?"✕":"☰";
+});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+nav.classList.remove("open");
+menuBtn.textContent="☰";
+}));
+</script>
+
+</body>
+</html>
