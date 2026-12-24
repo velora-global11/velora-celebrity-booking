@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +32,6 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -59,84 +57,49 @@ z-index:1000;
 box-shadow:0 3px 12px #0002;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-}
+.brand{display:flex;align-items:center;gap:11px}
 
 .brand-mark{
-width:47px;
-height:47px;
-background:white;
-display:grid;
-place-items:center;
-color:var(--red);
-font-size:30px;
-font-weight:bold;
+width:47px;height:47px;background:white;
+display:grid;place-items:center;
+color:var(--red);font-size:30px;font-weight:bold;
 }
 
 .brand-name{
 font-family:"Playfair Display",Georgia,serif;
-font-size:29px;
-font-weight:800;
-letter-spacing:2px;
-line-height:1;
+font-size:29px;font-weight:800;
+letter-spacing:2px;line-height:1;
 }
 
-.brand-sub{
-font-size:11px;
-letter-spacing:1px;
-margin-top:6px;
-}
+.brand-sub{font-size:11px;letter-spacing:1px;margin-top:6px}
 
 .menu-btn{
-background:none;
-border:0;
-color:white;
-font-size:32px;
-cursor:pointer;
+background:none;border:0;color:white;
+font-size:32px;cursor:pointer;
 }
 
 .nav{
-display:none;
-position:absolute;
-right:5%;
-top:85px;
-background:white;
-color:var(--navy);
-width:245px;
-border-radius:9px;
-box-shadow:0 8px 30px #0003;
-overflow:hidden;
+display:none;position:absolute;right:5%;top:85px;
+background:white;color:var(--navy);
+width:270px;max-height:75vh;overflow-y:auto;
+border-radius:9px;box-shadow:0 8px 30px #0003;
 }
 
 .nav.open{display:block}
 
 .nav a{
-display:block;
-padding:14px 20px;
+display:block;padding:14px 20px;
 border-bottom:1px solid #eee;
-font-size:13px;
-font-weight:600;
+font-size:13px;font-weight:600;
 }
 
-.nav a:hover{
-background:#fff0f0;
-color:var(--red);
-}
+.nav a:hover{background:#fff0f0;color:var(--red)}
 
 /* HERO */
-
 .hero{
-min-height:610px;
-position:relative;
-overflow:hidden;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-color:white;
+min-height:610px;position:relative;overflow:hidden;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:white;
 background:
 linear-gradient(90deg,rgba(10,5,10,.86),rgba(10,5,10,.55)),
 url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85")
@@ -144,274 +107,171 @@ center/cover;
 }
 
 .hero-content{
-position:relative;
-z-index:2;
-max-width:900px;
-padding:65px 22px;
+position:relative;z-index:2;
+max-width:900px;padding:65px 22px;
 }
 
 .hero-kicker{
-color:var(--gold);
-font-size:12px;
-font-weight:800;
-letter-spacing:5px;
+color:var(--gold);font-size:12px;
+font-weight:800;letter-spacing:5px;
 }
 
 .hero h1{
 font-family:"Playfair Display",Georgia,serif;
 font-size:clamp(38px,6vw,69px);
-line-height:1.15;
-margin:23px 0;
+line-height:1.15;margin:23px 0;
 }
 
 .hero p{
-max-width:690px;
-margin:auto;
-font-size:15px;
-line-height:2;
-color:#f2eeee;
+max-width:690px;margin:auto;
+font-size:15px;line-height:2;color:#f2eeee;
 }
 
 .hero-actions{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:13px;
-margin-top:32px;
+display:flex;justify-content:center;
+flex-wrap:wrap;gap:13px;margin-top:32px;
 }
 
 .hero-button{
-display:inline-block;
-background:var(--red);
-color:white;
-padding:15px 27px;
-border:1px solid var(--red);
-border-radius:4px;
-font-size:12px;
-font-weight:800;
-letter-spacing:1px;
-transition:.3s;
+display:inline-block;background:var(--red);
+color:white;padding:15px 27px;
+border:1px solid var(--red);border-radius:4px;
+font-size:12px;font-weight:800;
+letter-spacing:1px;transition:.3s;
 }
 
-.hero-button:hover{
-background:var(--crimson);
-transform:translateY(-3px);
-}
+.hero-button:hover{background:var(--crimson);transform:translateY(-3px)}
 
 .hero-button.outline{
-background:transparent;
-border-color:var(--gold);
-color:white;
+background:transparent;border-color:var(--gold);color:white;
 }
 
-.hero-button.outline:hover{
-background:var(--gold);
-color:var(--navy);
-}
+.hero-button.outline:hover{background:var(--gold);color:var(--navy)}
 
 /* MARQUEE */
-
 .marquee{
 background:var(--crimson);
 border-top:1px solid var(--gold);
 border-bottom:1px solid var(--gold);
-color:white;
-padding:17px 0;
-overflow:hidden;
-white-space:nowrap;
+color:white;padding:17px 0;overflow:hidden;white-space:nowrap;
 }
 
 .marquee-track{
-display:flex;
-width:max-content;
+display:flex;width:max-content;
 animation:move 32s linear infinite;
 }
 
 .marquee span{
-font-size:14px;
-font-weight:700;
-letter-spacing:3px;
-padding-right:40px;
+font-size:14px;font-weight:700;
+letter-spacing:3px;padding-right:40px;
 }
 
 .diamond{color:var(--gold)}
-
-@keyframes move{
-to{transform:translateX(-50%)}
-}
+@keyframes move{to{transform:translateX(-50%)}}
 
 /* GENERAL SECTIONS */
-
 section{padding:78px 6%}
 
 .section-kicker{
-color:var(--red);
-font-weight:800;
-letter-spacing:3px;
-font-size:11px;
+color:var(--red);font-weight:800;
+letter-spacing:3px;font-size:11px;
 }
 
 .section-title{
 font-family:"Playfair Display",Georgia,serif;
 font-size:clamp(29px,4vw,43px);
-color:var(--crimson);
-margin:13px 0 17px;
+color:var(--crimson);margin:13px 0 17px;
 }
 
 .section-intro{
-max-width:700px;
-color:#69717e;
-font-size:14px;
-line-height:1.9;
-margin-bottom:35px;
+max-width:700px;color:#69717e;
+font-size:14px;line-height:1.9;margin-bottom:35px;
 }
 
 /* CELEBRITY ROSTER */
-
 .roster-section{background:var(--cream)}
 
 .celebrity-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 gap:25px;
 }
 
 .celebrity-card{
-background:white;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 5px 24px #00000012;
-transition:.3s;
+background:white;border-radius:12px;overflow:hidden;
+box-shadow:0 5px 24px #00000012;transition:.3s;
 }
 
 .celebrity-card:hover{
-transform:translateY(-6px);
-box-shadow:0 12px 30px #0002;
+transform:translateY(-6px);box-shadow:0 12px 30px #0002;
 }
 
 .celebrity-photo{
-height:330px;
-background:#e5dfda;
-position:relative;
-overflow:hidden;
+height:330px;background:#e5dfda;
+position:relative;overflow:hidden;
 }
 
 .celebrity-photo img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+width:100%;height:100%;object-fit:cover;display:block;
 }
 
 .verified{
-position:absolute;
-top:14px;
-left:14px;
-background:#1877ed;
-color:white;
-padding:6px 11px;
-border-radius:4px;
-font-size:10px;
-font-weight:800;
+position:absolute;top:14px;left:14px;
+background:#1877ed;color:white;
+padding:6px 11px;border-radius:4px;
+font-size:10px;font-weight:800;
 }
 
 .celebrity-info{padding:21px}
-
-.celebrity-info h3{
-font-size:20px;
-color:var(--crimson);
-}
-
-.celebrity-country{
-font-size:12px;
-color:#777;
-margin:6px 0 12px;
-}
+.celebrity-info h3{font-size:20px;color:var(--crimson)}
+.celebrity-country{font-size:12px;color:#777;margin:6px 0 12px}
 
 .celebrity-category{
-display:inline-block;
-background:#f7f2ef;
-color:#6b5360;
-font-size:10px;
-padding:6px 10px;
-border-radius:3px;
-margin-bottom:14px;
+display:inline-block;background:#f7f2ef;
+color:#6b5360;font-size:10px;
+padding:6px 10px;border-radius:3px;margin-bottom:14px;
 }
 
 .price{
-font-weight:800;
-color:var(--navy);
-margin-bottom:17px;
-font-size:15px;
+font-weight:800;color:var(--navy);
+margin-bottom:17px;font-size:15px;
 }
 
 .small-button{
-display:inline-block;
-background:var(--red);
-color:white;
-padding:11px 18px;
-border-radius:4px;
-font-size:11px;
-font-weight:800;
-letter-spacing:.5px;
+display:inline-block;background:var(--red);
+color:white;padding:11px 18px;border-radius:4px;
+font-size:11px;font-weight:800;letter-spacing:.5px;
 }
 
 .small-button:hover{background:var(--crimson)}
-
 .center{text-align:center;margin-top:35px}
 
 .roster-status{
-background:white;
-padding:30px;
-border-radius:9px;
-color:#69717e;
-font-size:14px;
-line-height:1.8;
+background:white;padding:30px;border-radius:9px;
+color:#69717e;font-size:14px;line-height:1.8;
 }
 
 /* SERVICES */
-
 .services{background:white}
 
 .service-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
 }
 
 .service{
-padding:29px 24px;
-background:var(--cream);
-border-radius:9px;
-border-bottom:3px solid var(--gold);
+padding:29px 24px;background:var(--cream);
+border-radius:9px;border-bottom:3px solid var(--gold);
 }
 
-.service-icon{
-font-size:29px;
-margin-bottom:14px;
-}
-
-.service h3{
-color:var(--crimson);
-font-size:17px;
-margin-bottom:10px;
-}
-
-.service p{
-font-size:13px;
-line-height:1.9;
-color:#69717e;
-}
+.service-icon{font-size:29px;margin-bottom:14px}
+.service h3{color:var(--crimson);font-size:17px;margin-bottom:10px}
+.service p{font-size:13px;line-height:1.9;color:#69717e}
 
 /* ABOUT */
-
 .about-section{background:var(--cream)}
 
 .about-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:50px;
-align-items:center;
+display:grid;grid-template-columns:1fr 1fr;
+gap:50px;align-items:center;
 }
 
 .about-image{
@@ -426,66 +286,41 @@ border-radius:12px;
 .about-copy h2{
 font-family:"Playfair Display",Georgia,serif;
 font-size:clamp(30px,4vw,42px);
-color:var(--crimson);
-margin:15px 0;
+color:var(--crimson);margin:15px 0;
 }
 
 .about-copy p{
-line-height:2;
-color:#69717e;
-font-size:14px;
-margin-bottom:15px;
+line-height:2;color:#69717e;
+font-size:14px;margin-bottom:15px;
 }
 
 /* BOOKING PROCESS */
-
-.process-section{
-background:var(--navy);
-color:white;
-}
-
+.process-section{background:var(--navy);color:white}
 .process-section .section-title{color:white}
-
 .process-section .section-intro{color:#c5cbd5}
 
 .process-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:20px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
 }
 
 .process-card{
-padding:28px;
-border:1px solid #ffffff25;
-border-radius:9px;
-background:#ffffff09;
+padding:28px;border:1px solid #ffffff25;
+border-radius:9px;background:#ffffff09;
 }
 
 .process-number{
 color:var(--gold);
 font-family:"Playfair Display",Georgia,serif;
-font-size:34px;
-font-weight:800;
+font-size:34px;font-weight:800;
 }
 
-.process-card h3{
-font-size:17px;
-margin:12px 0;
-}
-
-.process-card p{
-color:#c5cbd5;
-font-size:13px;
-line-height:1.9;
-}
+.process-card h3{font-size:17px;margin:12px 0}
+.process-card p{color:#c5cbd5;font-size:13px;line-height:1.9}
 
 /* CTA */
-
 .cta{
-text-align:center;
-background:var(--red);
-color:white;
-padding:70px 20px;
+text-align:center;background:var(--red);
+color:white;padding:70px 20px;
 }
 
 .cta h2{
@@ -494,65 +329,35 @@ font-size:clamp(29px,4vw,42px);
 }
 
 .cta p{
-margin:17px auto;
-max-width:650px;
-line-height:1.9;
-font-size:14px;
-color:#f3e8e8;
+margin:17px auto;max-width:650px;
+line-height:1.9;font-size:14px;color:#f3e8e8;
 }
 
 .cta .hero-button{
-background:white;
-border-color:white;
-color:var(--red);
+background:white;border-color:white;color:var(--red);
 }
 
 /* FOOTER */
-
-footer{
-background:#171c28;
-color:#ddd;
-padding:55px 6% 25px;
-}
+footer{background:#171c28;color:#ddd;padding:55px 6% 25px}
 
 .footer-grid{
-display:grid;
-grid-template-columns:1.4fr 1fr 1fr;
+display:grid;grid-template-columns:1.4fr 1fr 1fr;
 gap:35px;
 }
 
-footer h3{
-color:white;
-margin-bottom:17px;
-font-size:15px;
-}
-
-footer p,footer a{
-font-size:12px;
-line-height:2;
-color:#bbb;
-}
-
+footer h3{color:white;margin-bottom:17px;font-size:15px}
+footer p,footer a{font-size:12px;line-height:2;color:#bbb}
 footer a:hover{color:var(--gold)}
-
 .footer-links a{display:block}
-
-.contact-email{
-color:var(--gold);
-overflow-wrap:anywhere;
-}
+.contact-email{color:var(--gold);overflow-wrap:anywhere}
 
 .copyright{
-text-align:center;
-border-top:1px solid #ffffff22;
-margin-top:35px;
-padding-top:22px;
-font-size:11px;
-color:#aaa;
+text-align:center;border-top:1px solid #ffffff22;
+margin-top:35px;padding-top:22px;
+font-size:11px;color:#aaa;
 }
 
 /* RESPONSIVE */
-
 @media(max-width:850px){
 .celebrity-grid{grid-template-columns:repeat(2,1fr)}
 .service-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
@@ -594,6 +399,7 @@ section{padding:62px 19px}
 <a href="index.html">Home</a>
 <a href="#about">About VELORA</a>
 <a href="#services">Our Services</a>
+<a href="investment-broker.html">Investment Broker Services</a>
 <a href="#performers">Celebrity Roster</a>
 <a href="book.html">Request a Booking</a>
 <a href="tickets.html">Events & Tickets</a>
@@ -605,8 +411,6 @@ section{padding:62px 19px}
 </header>
 
 <main>
-
-<!-- HERO -->
 
 <div class="hero">
 <div class="hero-content">
@@ -629,8 +433,6 @@ live performances and distinguished entertainment bookings.
 </div>
 </div>
 
-<!-- BRAND STRIP -->
-
 <div class="marquee">
 <div class="marquee-track">
 <span><b class="diamond">◆</b> VELORA — DIRECT ACCESS TO GLOBAL ICONS</span>
@@ -642,12 +444,9 @@ live performances and distinguished entertainment bookings.
 </div>
 </div>
 
-<!-- ROSTER -->
-
 <section class="roster-section" id="performers">
 
 <div class="section-kicker">THE VELORA COLLECTION</div>
-
 <h2 class="section-title">Featured Personalities</h2>
 
 <p class="section-intro">
@@ -656,9 +455,7 @@ Availability and final booking arrangements are subject to confirmation.
 </p>
 
 <div class="celebrity-grid" id="celebrityRoster">
-
 <div class="roster-status">Loading the VELORA celebrity collection...</div>
-
 </div>
 
 <div class="center">
@@ -667,12 +464,9 @@ Availability and final booking arrangements are subject to confirmation.
 
 </section>
 
-<!-- SERVICES -->
-
 <section class="services" id="services">
 
 <div class="section-kicker">VELORA BOOKING SERVICES</div>
-
 <h2 class="section-title">Exceptional Experiences. Carefully Arranged.</h2>
 
 <p class="section-intro">
@@ -721,8 +515,6 @@ and entertainment for important occasions.
 </div>
 </section>
 
-<!-- ABOUT -->
-
 <section class="about-section" id="about">
 
 <div class="about-grid">
@@ -732,7 +524,6 @@ and entertainment for important occasions.
 <div class="about-copy">
 
 <div class="section-kicker">THE VELORA STANDARD</div>
-
 <h2>Access to Exceptional Talent Begins Here.</h2>
 
 <p>
@@ -754,16 +545,12 @@ and the relevant arrangements with the requested personality.
 <a href="about.html" class="small-button">DISCOVER VELORA</a>
 
 </div>
-
 </div>
 </section>
-
-<!-- BOOKING PROCESS -->
 
 <section class="process-section">
 
 <div class="section-kicker">YOUR BOOKING JOURNEY</div>
-
 <h2 class="section-title">A Clear Booking Process</h2>
 
 <p class="section-intro">
@@ -792,10 +579,7 @@ to keep your enquiry organised.
 </div>
 
 </div>
-
 </section>
-
-<!-- FINAL CTA -->
 
 <div class="cta">
 
@@ -811,8 +595,6 @@ and the experience you want to create.
 </div>
 
 </main>
-
-<!-- FOOTER -->
 
 <footer id="contact">
 
@@ -845,6 +627,7 @@ live entertainment and distinguished event enquiries.
 <a href="book.html">Request a Booking</a>
 <a href="tickets.html">Events & Tickets</a>
 <a href="track-ticket.html">Track Booking</a>
+<a href="investment-broker.html">Investment Broker Services</a>
 
 </div>
 
@@ -860,9 +643,7 @@ managementsupportofficial76@gmail.com
 </a>
 </p>
 
-<p>
-<a href="contact.html">Contact VELORA</a>
-</p>
+<p><a href="contact.html">Contact VELORA</a></p>
 
 </div>
 
@@ -904,7 +685,6 @@ const SUPABASE_URL="https://mndlgcwrxtrawqemdanp.supabase.co";
 const SUPABASE_KEY="sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const roster=document.getElementById("celebrityRoster");
 
 function safe(value){
@@ -960,13 +740,9 @@ ${person.verified?`
 </div>
 
 <div class="celebrity-info">
-
 <h3>${name}</h3>
-
 <div class="celebrity-country">${country}</div>
-
 <span class="celebrity-category">${category}</span>
-
 <div class="price">${safe(price)}</div>
 
 <a class="small-button"
