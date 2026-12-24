@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ad0000">
+<title>Client Portal | VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --red:#ad0000;
+  --darkred:#800000;
+  --gold:#d5b34a;
+  --navy:#101827;
+  --cream:#f7f2ef;
+  --white:#fff;
+  --muted:#777;
+  --border:#e8e1dc;
+  --green:#16834a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--navy);
+  font-family:Poppins,Arial,sans-serif;
+}
+header{
+  background:var(--red);
+  color:white;
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  border-bottom:3px solid var(--gold);
+}
+.logo{
+  font-family:"Playfair Display",serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+header a{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  margin-left:17px;
+}
+.hero{
+  background:linear-gradient(120deg,#650000,#ad0000 65%,#8d0000);
+  color:white;
+  padding:55px 7%;
+  text-align:center;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 12px;
+}
+.hero p{max-width:650px;margin:auto;color:#f5e7e7;line-height:1.8}
+.gold-line{
+  width:65px;height:3px;background:var(--gold);
+  margin:20px auto;
+}
+main{max-width:1100px;margin:35px auto;padding:0 17px 50px}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:28px;
+  box-shadow:0 8px 28px rgba(20,20,20,.05);
+  margin-bottom:22px;
+}
+.auth-panel{max-width:520px;margin:0 auto 25px}
+h2,h3{
+  font-family:"Playfair Display",serif;
+}
+h2{font-size:27px;margin:0 0 9px}
+h3{font-size:21px;margin:0 0 15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.tabs{display:flex;gap:8px;margin:22px 0}
+.tab{
+  flex:1;padding:12px;border:1px solid var(--border);
+  background:#faf8f6;border-radius:8px;
+  font:600 13px Poppins;cursor:pointer;color:var(--navy)
+}
+.tab.active{background:var(--red);color:white;border-color:var(--red)}
+label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{
+  width:100%;padding:13px;border:1px solid #ded8d3;
+  border-radius:8px;font:14px Poppins;background:white;
+  color:var(--navy);outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:105px;resize:vertical}
+button{
+  border:0;border-radius:8px;padding:13px 18px;
+  font:600 13px Poppins;cursor:pointer;
+}
+.primary{background:var(--red);color:white}
+.primary:hover{background:var(--darkred)}
+.gold{background:var(--gold);color:#241900}
+.secondary{background:#f1ece8;color:var(--navy)}
+.full{width:100%;margin-top:17px}
+.hidden{display:none!important}
+.message{
+  padding:12px 14px;border-radius:8px;margin:15px 0;
+  font-size:13px;line-height:1.6;display:none;
+}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#a00000;border:1px solid #f0caca}
+.message.success{background:#edf9f1;color:#176b3c;border:1px solid #c9e8d4}
+.dashboard-top{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;margin-bottom:20px;
+}
+.dashboard-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+}
+.stat{
+  background:#fffaf0;border:1px solid #eee0b8;
+  padding:18px;border-radius:10px;
+}
+.stat strong{display:block;font-size:25px;color:var(--red)}
+.stat span{font-size:12px;color:var(--muted)}
+.application{
+  border:1px solid var(--border);padding:17px;
+  border-radius:10px;margin:12px 0;
+}
+.application-top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+}
+.status{
+  border-radius:20px;padding:5px 11px;
+  font-size:11px;font-weight:700;background:#fff3d7;color:#805700;
+}
+.status.approved{background:#e8f7ed;color:#176b3c}
+.status.rejected{background:#fff0f0;color:#a00000}
+.status.under-review{background:#eaf1ff;color:#2455a0}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.checkbox-row{
+  display:flex;gap:10px;align-items:flex-start;
+  margin-top:15px;font-size:12px;line-height:1.6;
+}
+.checkbox-row input{width:auto;margin-top:4px}
+footer{
+  background:var(--navy);color:#ddd;text-align:center;
+  padding:25px 15px;font-size:12px;line-height:1.8;
+}
+footer a{color:var(--gold);text-decoration:none}
+.notice{
+  border-left:4px solid var(--gold);background:#fffaf0;
+  padding:14px;margin-top:18px;font-size:12px;line-height:1.7;
+}
+@media(max-width:650px){
+  header{padding:15px 5%}
+  header nav{width:100%;display:flex;gap:14px;flex-wrap:wrap}
+  header a{margin:0}
+  .hero{padding:42px 6%}
+  .panel{padding:20px}
+  .dashboard-grid{grid-template-columns:1fr}
+  .dashboard-top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VELORA</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="investment-broker.html">Investment Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Investment Client Portal</h1>
+  <div class="gold-line"></div>
+  <p>Access your client account, submit investment enquiries and securely follow the progress of your applications.</p>
+</section>
+
+<main>
+
+  <div id="authSection" class="panel auth-panel">
+    <h2>Welcome to VELORA</h2>
+    <p class="muted">Sign in to your account or create a new client account.</p>
+
+    <div id="authMessage" class="message"></div>
+
+    <div class="tabs">
+      <button class="tab active" id="loginTab" type="button">Login</button>
+      <button class="tab" id="signupTab" type="button">Create Account</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input id="loginEmail" type="email" autocomplete="email" required placeholder="Your email address">
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+
+      <button class="primary full" id="loginButton" type="submit">Sign In</button>
+      <button class="secondary full" id="forgotButton" type="button">Forgot Password?</button>
+    </form>
+
+    <form id="signupForm" class="hidden">
+      <label>Full Name</label>
+      <input id="signupName" type="text" autocomplete="name" required placeholder="Enter your full name">
+
+      <label>Email Address</label>
+      <input id="signupEmail" type="email" autocomplete="email" required placeholder="Enter your email">
+
+      <label>Phone Number</label>
+      <input id="signupPhone" type="tel" autocomplete="tel" required placeholder="Enter your phone number">
+
+      <label>Create Password</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+
+      <label>Confirm Password</label>
+      <input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Confirm your password">
+
+      <button class="primary full" id="signupButton" type="submit">Create Client Account</button>
+    </form>
+
+    <p class="small" style="margin-top:18px">
+      By creating an account, you agree to use the portal honestly and provide accurate information.
+    </p>
+  </div>
+
+  <section id="dashboardSection" class="hidden">
+
+    <div class="dashboard-top">
+      <div>
+        <h2 id="welcomeName">Client Dashboard</h2>
+        <p class="muted">Manage your profile and investment applications.</p>
+      </div>
+      <button class="secondary" id="logoutButton" type="button">Sign Out</button>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="stat">
+        <strong id="applicationCount">0</strong>
+        <span>Total applications</span>
+      </div>
+      <div class="stat">
+        <strong id="pendingCount">0</strong>
+        <span>Pending applications</span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px">
+      <h3>My Profile</h3>
+      <div id="profileMessage" class="message"></div>
+
+      <form id="profileForm">
+        <label>Full Name</label>
+        <input id="profileName" type="text" required>
+
+        <label>Email Address</label>
+        <input id="profileEmail" type="email" disabled>
+
+        <label>Phone Number</label>
+        <input id="profilePhone" type="tel" placeholder="Your phone number">
+
+        <button class="primary" type="submit">Save Profile</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Submit an Investment Enquiry</h3>
+      <p class="muted">Tell our team what type of investment opportunity you would like to discuss. Submitting this form does not create an investment or transfer funds.</p>
+
+      <div id="applicationMessage" class="message"></div>
+
+      <form id="applicationForm">
+        <label>Investment Interest</label>
+        <input id="investmentType" type="text" required maxlength="120" placeholder="Describe the investment opportunity you want to discuss">
+
+        <label>Indicative Amount</label>
+        <input id="investmentAmount" type="number" min="0" step="0.01" placeholder="Optional amount">
+
+        <label>Currency</label>
+        <select id="investmentCurrency">
+          <option value="USD">USD</option>
+          <option value="GBP">GBP</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <label>Intended Investment Period</label>
+        <select id="investmentPeriod">
+          <option value="">Choose if known</option>
+          <option value="Under 1 year">Under 1 year</option>
+          <option value="1–3 years">1–3 years</option>
+          <option value="3–5 years">3–5 years</option>
+          <option value="Over 5 years">Over 5 years</option>
+          <option value="Not decided">Not decided</option>
+        </select>
+
+        <label>Previous Investment Experience</label>
+        <select id="experienceLevel">
+          <option value="">Choose if known</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Some experience">Some experience</option>
+          <option value="Experienced">Experienced</option>
+          <option value="Prefer to discuss">Prefer to discuss</option>
+        </select>
+
+        <label>Additional Information</label>
+        <textarea id="applicationDetails" maxlength="3000" placeholder="Tell us more about your enquiry or questions."></textarea>
+
+        <div class="checkbox-row">
+          <input id="riskAcknowledged" type="checkbox" required>
+          <span>I understand that investments involve risk, that returns are not guaranteed, and that this enquiry is not an offer or confirmation of an investment. I understand that no funds should be transferred based on this application.</span>
+        </div>
+
+        <button class="primary full" id="applicationButton" type="submit">Submit Investment Enquiry</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>My Applications</h3>
+      <p class="muted">Review the progress of your submitted enquiries.</p>
+      <div id="applicationsList">
+        <p class="small">Loading your applications...</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Portfolio Overview</h3>
+      <p class="muted">Your portfolio information will appear here if and when verified portfolio services are made available.</p>
+      <div class="notice">
+        No investment balance, profit, transaction or performance figure is currently being reported through this portal.
+      </div>
+    </div>
+
+  </section>
+
+  <div class="notice">
+    <strong>Important risk notice:</strong> Investment values can fall as well as rise. You may lose some or all of the capital invested. No return is guaranteed. An application status of Approved means only that your enquiry has progressed through the application review process; it does not itself authorise a payment or establish an investment.
+  </div>
+
+</main>
+
+<footer>
+  <strong>VELORA</strong><br>
+  Direct Access to Global Icons.<br>
+  Investment enquiries and client support<br>
+  <a href="mailto:bigrenzo3588@gmail.com">Contact VELORA</a><br><br>
+  © 2026 VELORA. All rights reserved.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type="success"){
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message show " + type;
+}
+
+function clearMessage(id){
+  const el = $(id);
+  el.textContent = "";
+  el.className = "message";
+}
+
+function setBusy(button, busy, label){
+  button.disabled = busy;
+  button.textContent = busy ? "Please wait..." : label;
+}
+
+function showAuthTab(tab){
+  $("loginForm").classList.toggle("hidden", tab !== "login");
+  $("signupForm").classList.toggle("hidden", tab !== "signup");
+  $("loginTab").classList.toggle("active", tab === "login");
+  $("signupTab").classList.toggle("active", tab === "signup");
+  clearMessage("authMessage");
+}
+
+$("loginTab").addEventListener("click", () => showAuthTab("login"));
+$("signupTab").addEventListener("click", () => showAuthTab("signup"));
+
+function showDashboard(){
+  $("authSection").classList.add("hidden");
+  $("dashboardSection").classList.remove("hidden");
+}
+
+function showLogin(){
+  $("dashboardSection").classList.add("hidden");
+  $("authSection").classList.remove("hidden");
+  showAuthTab("login");
+}
+
+async function loadProfile(user){
+  const {data, error} = await db
+    .from("investment_client_profiles")
+    .select("full_name,email,phone")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if(error){
+    showMessage("profileMessage", error.message, "error");
+    return;
+  }
+
+  $("profileName").value = data?.full_name || user.user_metadata?.full_name || "";
+  $("profileEmail").value = user.email || "";
+  $("profilePhone").value = data?.phone || user.user_metadata?.phone || "";
+  $("welcomeName").textContent = "Welcome, " + ($("profileName").value || "Client");
+}
+
+async function loadApplications(user){
+  const list = $("applicationsList");
+  list.innerHTML = '<p class="small">Loading your applications...</p>';
+
+  const {data, error} = await db
+    .from("investment_applications")
+    .select("id,investment_type,requested_amount,currency,investment_period,status,created_at,admin_notes")
+    .eq("user_id", user.id)
+    .order("created_at", {ascending:false});
+
+  if(error){
+    list.textContent = "Unable to load applications: " + error.message;
+    return;
+  }
+
+  const applications = data || [];
+  $("applicationCount").textContent = applications.length;
+  $("pendingCount").textContent = applications.filter(a =>
+    a.status === "Pending" || a.status === "Under Review"
+  ).length;
+
+  if(!applications.length){
+    list.innerHTML = '<p class="small">You have not submitted any investment enquiries yet.</p>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  applications.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "application";
+
+    const top = document.createElement("div");
+    top.className = "application-top";
+
+    const title = document.createElement("strong");
+    title.textContent = app.investment_type;
+
+    const status = document.createElement("span");
+    status.className = "status " + app.status.toLowerCase().replace(/\s+/g,"-");
+    status.textContent = app.status;
+
+    top.append(title,status);
+
+    const details = document.createElement("p");
+    details.className = "small";
+
+    const amount = app.requested_amount !== null && app.requested_amount !== undefined
+      ? Number(app.requested_amount).toLocaleString() + " " + app.currency
+      : "Not specified";
+
+    details.textContent =
+      "Amount: " + amount +
+      " · Submitted: " + new Date(app.created_at).toLocaleDateString();
+
+    card.append(top,details);
+
+    if(app.admin_notes){
+      const note = document.createElement("p");
+      note.className = "small";
+      note.textContent = "Team update: " + app.admin_notes;
+      card.append(note);
+    }
+
+    list.append(card);
+  });
+}
+
+async function openClientDashboard(user){
+  showDashboard();
+  await loadProfile(user);
+  await loadApplications(user);
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("authMessage");
+
+  const button = $("loginButton");
+  setBusy(button,true,"Sign In");
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("loginEmail").value.trim(),
+    password:$("loginPassword").value
+  });
+
+  setBusy(button,false,"Sign In");
+
+  if(error){
+    showMessage("authMessage",error.message,"error");
+    return;
+  }
+
+  if(data.user){
+    await openClientDashboard(data.user);
+  }
+});
+
+$("signupForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("authMessage");
+
+  const password = $("signupPassword").value;
+  const confirm = $("signupConfirm").value;
+
+  if(password !== confirm){
+    showMessage("authMessage","Your passwords do not match.","error");
+    return;
+  }
+
+  if(password.length < 8){
+    showMessage("authMessage","Your password must contain at least 8 characters.","error");
+    return;
+  }
+
+  const button = $("signupButton");
+  setBusy(button,true,"Create Client Account");
+
+  const {data,error} = await db.auth.signUp({
+    email:$("signupEmail").value.trim(),
+    password:password,
+    options:{
+      data:{
+        full_name:$("signupName").value.trim(),
+        phone:$("signupPhone").value.trim()
+      },
+      emailRedirectTo:window.location.origin + window.location.pathname
+    }
+  });
+
+  setBusy(button,false,"Create Client Account");
+
+  if(error){
+    showMessage("authMessage",error.message,"error");
+    return;
+  }
+
+  if(data.session && data.user){
+    await openClientDashboard(data.user);
+  }else{
+    showMessage(
+      "authMessage",
+      "Your registration was received. Check your email for the verification link before signing in.",
+      "success"
+    );
+    showAuthTab("login");
+  }
+});
+
+$("forgotButton").addEventListener("click", async () => {
+  clearMessage("authMessage");
+
+  const email = $("loginEmail").value.trim();
+
+  if(!email){
+    showMessage("authMessage","Enter your email address first.","error");
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo:window.location.origin + window.location.pathname
+  });
+
+  if(error){
+    showMessage("authMessage",error.message,"error");
+  }else{
+    showMessage("authMessage","If an account exists for this email, a password reset link will be sent.","success");
+  }
+});
+
+$("profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("profileMessage");
+
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    showLogin();
+    return;
+  }
+
+  const {error} = await db
+    .from("investment_client_profiles")
+    .update({
+      full_name:$("profileName").value.trim(),
+      phone:$("profilePhone").value.trim()
+    })
+    .eq("user_id",user.id);
+
+  if(error){
+    showMessage("profileMessage",error.message,"error");
+    return;
+  }
+
+  $("welcomeName").textContent = "Welcome, " + $("profileName").value.trim();
+  showMessage("profileMessage","Your profile has been updated.","success");
+});
+
+$("applicationForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("applicationMessage");
+
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    showLogin();
+    return;
+  }
+
+  if(!$("riskAcknowledged").checked){
+    showMessage("applicationMessage","Please acknowledge the risk notice before submitting.","error");
+    return;
+  }
+
+  const rawAmount = $("investmentAmount").value;
+  const amount = rawAmount === "" ? null : Number(rawAmount);
+
+  if(amount !== null && (!Number.isFinite(amount) || amount < 0)){
+    showMessage("applicationMessage","Please enter a valid amount.","error");
+    return;
+  }
+
+  const button = $("applicationButton");
+  setBusy(button,true,"Submit Investment Enquiry");
+
+  const {error} = await db
+    .from("investment_applications")
+    .insert({
+      user_id:user.id,
+      investment_type:$("investmentType").value.trim(),
+      requested_amount:amount,
+      currency:$("investmentCurrency").value,
+      investment_period:$("investmentPeriod").value || null,
+      experience_level:$("experienceLevel").value || null,
+      application_details:$("applicationDetails").value.trim() || null,
+      risk_acknowledged:true
+    });
+
+  setBusy(button,false,"Submit Investment Enquiry");
+
+  if(error){
+    showMessage("applicationMessage",error.message,"error");
+    return;
+  }
+
+  $("applicationForm").reset();
+  showMessage("applicationMessage","Your investment enquiry has been submitted successfully.","success");
+  await loadApplications(user);
+});
+
+$("logoutButton").addEventListener("click", async () => {
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    alert("Unable to sign out: " + error.message);
+    return;
+  }
+
+  showLogin();
+});
+
+db.auth.onAuthStateChange((event,session) => {
+  if(session?.user){
+    setTimeout(() => openClientDashboard(session.user),0);
+  }else if(event === "SIGNED_OUT"){
+    showLogin();
+  }
+});
+
+async function initialisePortal(){
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+    showMessage("authMessage",error.message,"error");
+    return;
+  }
+
+  if(data.session?.user){
+    await openClientDashboard(data.session.user);
+  }else{
+    showLogin();
+  }
+}
+
+initialisePortal();
+</script>
+</body>
+</html>
