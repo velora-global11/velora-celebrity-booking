@@ -4,729 +4,506 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ad0000">
-<title>Client Portal | VELORA</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#10131d">
+<title>VELORA | Client Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#ad0000;
-  --darkred:#800000;
-  --gold:#d5b34a;
-  --navy:#101827;
-  --cream:#f7f2ef;
-  --white:#fff;
-  --muted:#777;
-  --border:#e8e1dc;
-  --green:#16834a;
-}
+:root{--bg:#0b0e17;--side:#111522;--panel:#151b2a;--panel2:#1a2232;--line:#283247;--text:#f3f5fa;--muted:#8993a8;--green:#20c997;--gold:#d5b34a;--red:#ad0000;--blue:#4e8cff}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--cream);
-  color:var(--navy);
-  font-family:Poppins,Arial,sans-serif;
-}
-header{
-  background:var(--red);
-  color:white;
-  padding:17px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  border-bottom:3px solid var(--gold);
-}
-.logo{
-  font-family:"Playfair Display",serif;
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-header a{
-  color:white;
-  text-decoration:none;
-  font-size:13px;
-  margin-left:17px;
-}
-.hero{
-  background:linear-gradient(120deg,#650000,#ad0000 65%,#8d0000);
-  color:white;
-  padding:55px 7%;
-  text-align:center;
-}
-.hero h1{
-  font-family:"Playfair Display",serif;
-  font-size:clamp(30px,5vw,48px);
-  margin:0 0 12px;
-}
-.hero p{max-width:650px;margin:auto;color:#f5e7e7;line-height:1.8}
-.gold-line{
-  width:65px;height:3px;background:var(--gold);
-  margin:20px auto;
-}
-main{max-width:1100px;margin:35px auto;padding:0 17px 50px}
-.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:28px;
-  box-shadow:0 8px 28px rgba(20,20,20,.05);
-  margin-bottom:22px;
-}
-.auth-panel{max-width:520px;margin:0 auto 25px}
-h2,h3{font-family:"Playfair Display",serif}
-h2{font-size:27px;margin:0 0 9px}
-h3{font-size:21px;margin:0 0 15px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#authSection{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at top right,#263b35,#0b0e17 55%)}
+.auth-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 20px 70px #0008}
+.brand{font-size:24px;font-weight:800;letter-spacing:3px;color:#fff}
+.brand span{color:var(--gold)}
+.auth-card h1{font-size:25px;margin:28px 0 8px}
 .muted{color:var(--muted);font-size:13px;line-height:1.7}
 .tabs{display:flex;gap:8px;margin:22px 0}
-.tab{
-  flex:1;padding:12px;border:1px solid var(--border);
-  background:#faf8f6;border-radius:8px;
-  font:600 13px Poppins;cursor:pointer;color:var(--navy)
-}
-.tab.active{background:var(--red);color:white;border-color:var(--red)}
-label{display:block;font-size:12px;font-weight:600;margin:14px 0 6px}
-input,select,textarea{
-  width:100%;padding:13px;border:1px solid #ded8d3;
-  border-radius:8px;font:14px Poppins;background:white;
-  color:var(--navy);outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--red)}
-textarea{min-height:105px;resize:vertical}
-button{
-  border:0;border-radius:8px;padding:13px 18px;
-  font:600 13px Poppins;cursor:pointer;
-}
-button:disabled{opacity:.65;cursor:wait}
-.primary{background:var(--red);color:white}
-.primary:hover{background:var(--darkred)}
-.gold{background:var(--gold);color:#241900}
-.secondary{background:#f1ece8;color:var(--navy)}
+.tabs button{flex:1;background:#20283a;color:#aeb8cb;border:1px solid var(--line);padding:12px;border-radius:9px}
+.tabs button.active{background:var(--red);color:#fff;border-color:var(--red)}
+label{display:block;font-size:12px;color:#aeb8cb;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid var(--line);background:#0f1420;color:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:90px}
+.btn{border:0;border-radius:8px;padding:12px 17px;font-size:13px;font-weight:700}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#06251c}
+.btn-dark{background:#252e40;color:#fff;border:1px solid var(--line)}
+.btn-gold{background:var(--gold);color:#211900}
 .full{width:100%;margin-top:17px}
-.hidden{display:none!important}
-.message{
-  padding:12px 14px;border-radius:8px;margin:15px 0;
-  font-size:13px;line-height:1.6;display:none;
-}
+.message{display:none;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin:14px 0}
 .message.show{display:block}
-.message.error{background:#fff0f0;color:#a00000;border:1px solid #f0caca}
-.message.success{background:#edf9f1;color:#176b3c;border:1px solid #c9e8d4}
-.dashboard-top{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:15px;margin-bottom:20px;
-}
-.dashboard-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
-}
-.stat{
-  background:#fffaf0;border:1px solid #eee0b8;
-  padding:18px;border-radius:10px;
-}
-.stat strong{display:block;font-size:25px;color:var(--red)}
-.stat span{font-size:12px;color:var(--muted)}
-.application{
-  border:1px solid var(--border);padding:17px;
-  border-radius:10px;margin:12px 0;
-}
-.application-top{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;flex-wrap:wrap;
-}
-.status{
-  border-radius:20px;padding:5px 11px;
-  font-size:11px;font-weight:700;background:#fff3d7;color:#805700;
-}
-.status.approved{background:#e8f7ed;color:#176b3c}
-.status.rejected{background:#fff0f0;color:#a00000}
-.status.under-review{background:#eaf1ff;color:#2455a0}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
-.checkbox-row{
-  display:flex;gap:10px;align-items:flex-start;
-  margin-top:15px;font-size:12px;line-height:1.6;
-}
-.checkbox-row input{width:auto;margin-top:4px}
-footer{
-  background:var(--navy);color:#ddd;text-align:center;
-  padding:25px 15px;font-size:12px;line-height:1.8;
-}
-footer a{color:var(--gold);text-decoration:none}
-.notice{
-  border-left:4px solid var(--gold);background:#fffaf0;
-  padding:14px;margin-top:18px;font-size:12px;line-height:1.7;
-}
-@media(max-width:650px){
-  header{padding:15px 5%}
-  header nav{width:100%;display:flex;gap:14px;flex-wrap:wrap}
-  header a{margin:0}
-  .hero{padding:42px 6%}
-  .panel{padding:20px}
-  .dashboard-grid{grid-template-columns:1fr}
-  .dashboard-top{align-items:flex-start}
+.message.error{background:#431d27;color:#ffb8c4}
+.message.success{background:#153d32;color:#a5f3d5}
+#app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:225px;background:var(--side);border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column;z-index:5}
+.sidebar .brand{padding:0 12px 30px}
+.side-label{font-size:10px;color:#69758c;letter-spacing:1.5px;padding:15px 12px 8px}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aab4c7;padding:13px 12px;border-radius:9px;text-align:left;font-size:13px;margin:3px 0}
+.navbtn:hover,.navbtn.active{background:#19352f;color:#57d7ad}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+.user-mini{font-size:12px;color:#aeb8cb;line-height:1.7;overflow-wrap:anywhere;padding:10px}
+.main{margin-left:225px;padding:22px 28px 50px;max-width:1600px}
+.topbar{display:flex;align-items:center;gap:15px;margin-bottom:28px}
+.search{max-width:430px;flex:1;position:relative}
+.search input{border-radius:10px;background:#151b2a;padding-left:42px}
+.search:before{content:"⌕";position:absolute;left:15px;top:8px;font-size:23px;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.top-actions button{background:#192234;color:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.page-heading h1{font-size:25px;margin:0 0 7px}
+.page-heading p{margin:0}
+.demo-switch{display:flex;gap:7px;background:#151b2a;border:1px solid var(--line);padding:5px;border-radius:10px}
+.demo-switch button{border:0;background:transparent;color:#aeb8cb;padding:9px 13px;border-radius:7px;font-size:12px}
+.demo-switch button.active{background:#24483e;color:#70e5bc}
+.demo-banner{display:none;background:#493b17;color:#ffe5a1;padding:12px 15px;border:1px solid #76602b;border-radius:9px;font-size:12px;margin-bottom:18px}
+.demo-banner.show{display:block}
+.hero{background:linear-gradient(110deg,#111b29,#123b35);border:1px solid #25443e;border-radius:16px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;margin-bottom:20px}
+.hero h2{font-size:29px;margin:0 0 9px}
+.hero h2 span{color:#52d9b0}
+.hero p{color:#b3c6c2;margin:0 0 19px;line-height:1.6}
+.coin-art{font-size:105px;filter:drop-shadow(0 10px 25px #0008);padding:0 25px}
+.grid{display:grid;gap:15px}
+.assets{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}
+.asset-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.coin{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:#29344a}
+.coin.btc{background:#6a451c;color:#ffbd52}
+.coin.eth{background:#34384a;color:#c8d1e5}
+.coin.usdc{background:#1d4160;color:#80c8ff}
+.coin.total{background:#173d32;color:#6ce3b6;font-size:10px}
+.asset-name{font-size:12px;color:#aab4c7}
+.asset-value{font-size:23px;font-weight:700;margin:7px 0}
+.asset-sub{font-size:11px;color:var(--muted)}
+.positive{color:#4ed5a8}
+.charts{grid-template-columns:minmax(0,2fr) minmax(230px,1fr);margin-bottom:18px}
+.card h3{font-size:15px;margin:0 0 18px}
+.chart-wrap{width:100%;overflow:hidden}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-labels{display:flex;justify-content:space-between;color:#7f8ba1;font-size:10px;margin-top:7px}
+.allocation{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(#20c997 0 30%,#438acb 30% 50%,#8871e8 50% 78%,#9ba5b5 78% 100%);position:relative;flex-shrink:0}
+.donut:after{content:"DEMO";position:absolute;inset:27px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:12px;font-weight:700;color:#b7c2d5}
+.legend{font-size:11px;color:#aab4c7;line-height:2}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.lower-grid{grid-template-columns:1.4fr 1fr}
+.insight{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.insight:last-child{border:0}
+.insight-icon{background:#263449;border-radius:8px;padding:9px}
+.insight p{font-size:12px;color:#aab4c7;line-height:1.6;margin:3px 0}
+.empty-chart{height:230px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #354057;border-radius:9px;padding:20px}
+.section-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+.section-card h2{font-size:18px;margin:0 0 8px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.form-grid .wide{grid-column:1/-1}
+.notice{background:#30291a;border:1px solid #5e4e2a;color:#e8d59f;padding:13px;border-radius:8px;font-size:12px;line-height:1.7;margin:15px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line)}
+th{color:#8794aa;font-weight:500}
+td{color:#d7dce7}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;background:#493c1d;color:#f4d17a;font-size:10px}
+.status.approved{background:#153d32;color:#7be0b8}
+.status.rejected{background:#48202a;color:#ff9aa9}
+.status.review{background:#1b3150;color:#9ec3ff}
+.balance{font-size:35px;font-weight:800;margin:10px 0}
+.mini{font-size:11px;color:var(--muted);line-height:1.7}
+.profile-grid{max-width:650px}
+.mobile-menu{display:none}
+footer{text-align:center;color:#657187;font-size:11px;padding:30px}
+@media(max-width:1050px){.assets{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sidebar{width:68px;padding:17px 7px}
+ .sidebar .brand{font-size:0;padding:5px 8px 25px}
+ .sidebar .brand:first-letter{font-size:23px}
+ .side-label,.nav-text,.user-mini{display:none}
+ .navbtn{justify-content:center;padding:14px 5px;font-size:18px}
+ .nav-icon{font-size:19px}
+ .side-bottom{padding-top:10px}
+ .main{margin-left:68px;padding:16px 12px 35px}
+ .topbar{gap:8px;margin-bottom:20px}
+ .search{max-width:none}
+ .top-actions button{padding:10px;font-size:11px}
+ .hero{padding:21px}
+ .hero h2{font-size:22px}
+ .coin-art{font-size:60px;padding:0}
+ .assets{gap:9px}
+ .card{padding:14px}
+ .asset-value{font-size:18px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .wide{grid-column:auto}
+ .page-heading h1{font-size:21px}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">VELORA</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="investment-broker.html">Investment Services</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <h1>Investment Client Portal</h1>
-  <div class="gold-line"></div>
-  <p>Access your client account, submit investment enquiries and securely follow the progress of your applications.</p>
+<section id="authSection">
+ <div class="auth-card">
+  <div class="brand">VEL<span>ORA</span></div>
+  <h1>Client Portal</h1>
+  <p class="muted">Secure access to your VELORA client dashboard.</p>
+  <div id="authMessage" class="message"></div>
+  <div class="tabs">
+   <button id="loginTab" class="active" type="button">Sign In</button>
+   <button id="signupTab" type="button">Create Account</button>
+  </div>
+  <form id="loginForm">
+   <label>Email Address</label><input id="loginEmail" type="email" required autocomplete="email">
+   <label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password">
+   <button class="btn btn-red full" id="loginButton">Sign In</button>
+   <button class="btn btn-dark full" id="forgotButton" type="button">Forgot Password?</button>
+  </form>
+  <form id="signupForm" class="hidden">
+   <label>Full Name</label><input id="signupName" required>
+   <label>Email Address</label><input id="signupEmail" type="email" required>
+   <label>Phone Number</label><input id="signupPhone" type="tel" required>
+   <label>Password</label><input id="signupPassword" type="password" minlength="8" required>
+   <label>Confirm Password</label><input id="signupConfirm" type="password" minlength="8" required>
+   <button class="btn btn-red full" id="signupButton">Create Client Account</button>
+  </form>
+  <p class="mini" style="margin-top:20px">VELORA client access. Keep your password private.</p>
+ </div>
 </section>
 
-<main>
+<div id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="brand">VEL<span>ORA</span></div>
+  <div class="side-label">WORKSPACE</div>
+  <button class="navbtn active" data-page="assets"><span class="nav-icon">▦</span><span class="nav-text">Assets</span></button>
+  <button class="navbtn" data-page="buy"><span class="nav-icon">⇄</span><span class="nav-text">Buy Crypto</span></button>
+  <button class="navbtn" data-page="trades"><span class="nav-icon">⌁</span><span class="nav-text">Trades</span></button>
+  <button class="navbtn" data-page="yield"><span class="nav-icon">♧</span><span class="nav-text">Yield</span></button>
+  <button class="navbtn" data-page="history"><span class="nav-icon">◷</span><span class="nav-text">History</span></button>
+  <button class="navbtn" data-page="support"><span class="nav-icon">ⓘ</span><span class="nav-text">Support</span></button>
+  <div class="side-bottom">
+   <button class="navbtn" data-page="profile"><span class="nav-icon">⚙</span><span class="nav-text">Profile</span></button>
+   <div class="user-mini"><strong id="sideName">Client</strong><br><span id="sideEmail"></span></div>
+   <button class="navbtn" id="logoutButton"><span class="nav-icon">↪</span><span class="nav-text">Sign Out</span></button>
+  </div>
+ </aside>
 
-  <div id="authSection" class="panel auth-panel">
-    <h2>Welcome to VELORA</h2>
-    <p class="muted">Sign in to your account or create a new client account.</p>
-
-    <div id="authMessage" class="message"></div>
-
-    <div class="tabs">
-      <button class="tab active" id="loginTab" type="button">Login</button>
-      <button class="tab" id="signupTab" type="button">Create Account</button>
-    </div>
-
-    <form id="loginForm">
-      <label>Email Address</label>
-      <input id="loginEmail" type="email" autocomplete="email" required placeholder="Your email address">
-
-      <label>Password</label>
-      <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
-
-      <button class="primary full" id="loginButton" type="submit">Sign In</button>
-      <button class="secondary full" id="forgotButton" type="button">Forgot Password?</button>
-    </form>
-
-    <form id="signupForm" class="hidden">
-      <label>Full Name</label>
-      <input id="signupName" type="text" autocomplete="name" required placeholder="Enter your full name">
-
-      <label>Email Address</label>
-      <input id="signupEmail" type="email" autocomplete="email" required placeholder="Enter your email">
-
-      <label>Phone Number</label>
-      <input id="signupPhone" type="tel" autocomplete="tel" required placeholder="Enter your phone number">
-
-      <label>Create Password</label>
-      <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
-
-      <label>Confirm Password</label>
-      <input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Confirm your password">
-
-      <button class="primary full" id="signupButton" type="submit">Create Client Account</button>
-    </form>
-
-    <p class="small" style="margin-top:18px">
-      By creating an account, you agree to use the portal honestly and provide accurate information.
-    </p>
+ <main class="main">
+  <div class="topbar">
+   <div class="search"><input id="searchBox" placeholder="Search coins, wallets..."></div>
+   <div class="top-actions">
+    <button id="topBuyButton">＋ Buy Crypto</button>
+    <button title="Notifications">♧</button>
+   </div>
   </div>
 
-  <section id="dashboardSection" class="hidden">
+  <div id="demoBanner" class="demo-banner">DEMO ACCOUNT — All balances, charts and activity shown here are simulated and have no cash value.</div>
 
-    <div class="dashboard-top">
-      <div>
-        <h2 id="welcomeName">Client Dashboard</h2>
-        <p class="muted">Manage your profile and investment applications.</p>
-      </div>
-      <button class="secondary" id="logoutButton" type="button">Sign Out</button>
+  <section class="page active" id="page-assets">
+   <div class="page-heading">
+    <div><h1>Assets</h1><p class="muted">Track your account balances and digital assets.</p></div>
+    <div class="demo-switch">
+     <button id="realMode" class="active">Real Account</button>
+     <button id="demoMode">Demo Account</button>
     </div>
+   </div>
 
-    <div class="dashboard-grid">
-      <div class="stat">
-        <strong id="applicationCount">0</strong>
-        <span>Total applications</span>
-      </div>
-      <div class="stat">
-        <strong id="pendingCount">0</strong>
-        <span>Pending applications</span>
-      </div>
+   <div class="hero">
+    <div>
+     <h2>Track Every <span>Asset</span></h2>
+     <p>View your portfolio and follow your account activity.</p>
+     <button class="btn btn-green" onclick="showPage('buy')">Buy Crypto</button>
     </div>
+    <div class="coin-art">◉</div>
+   </div>
 
-    <div class="panel" style="margin-top:22px">
-      <h3>My Profile</h3>
-      <div id="profileMessage" class="message"></div>
+   <div class="grid assets">
+    <div class="card"><div class="asset-top"><div class="coin btc">₿</div><span class="asset-name">01</span></div><div class="asset-name">Bitcoin · BTC</div><div class="asset-value" id="btcValue">0.00 BTC</div><div class="asset-sub" id="btcUsd">$0.00</div></div>
+    <div class="card"><div class="asset-top"><div class="coin eth">◆</div><span class="asset-name">02</span></div><div class="asset-name">Ethereum · ETH</div><div class="asset-value" id="ethValue">0.00 ETH</div><div class="asset-sub" id="ethUsd">$0.00</div></div>
+    <div class="card"><div class="asset-top"><div class="coin usdc">$</div><span class="asset-name">03</span></div><div class="asset-name">USD Coin · USDC</div><div class="asset-value" id="usdcValue">0.00 USDC</div><div class="asset-sub" id="usdcUsd">$0.00</div></div>
+    <div class="card"><div class="asset-top"><div class="coin total">TOTAL</div><span class="asset-name">04</span></div><div class="asset-name">Total Portfolio Value</div><div class="asset-value" id="totalValue">$0.00</div><div class="asset-sub" id="totalSub">Real account balance</div></div>
+   </div>
 
-      <form id="profileForm">
-        <label>Full Name</label>
-        <input id="profileName" type="text" required>
-
-        <label>Email Address</label>
-        <input id="profileEmail" type="email" disabled>
-
-        <label>Phone Number</label>
-        <input id="profilePhone" type="tel" placeholder="Your phone number">
-
-        <button class="primary" type="submit">Save Profile</button>
-      </form>
+   <div class="grid charts">
+    <div class="card">
+     <h3>Portfolio Value</h3>
+     <div id="realChart" class="empty-chart">Your real portfolio chart will appear after verified assets are recorded.<br><br>Current balance: $0.00</div>
+     <div id="demoChart" class="chart-wrap hidden">
+      <svg viewBox="0 0 700 245" role="img" aria-label="Illustrative simulated demo portfolio chart">
+       <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20c997" stop-opacity=".5"/><stop offset="1" stop-color="#20c997" stop-opacity="0"/></linearGradient></defs>
+       <g stroke="#293449" stroke-dasharray="4 5"><path d="M45 25H680M45 75H680M45 125H680M45 175H680M45 215H680"/></g>
+       <g fill="#8490a5" font-size="10"><text x="3" y="28">$20k</text><text x="3" y="78">$15k</text><text x="3" y="128">$10k</text><text x="10" y="178">$5k</text><text x="25" y="218">$0</text></g>
+       <path d="M45 202 C90 180 100 186 135 160 S185 180 225 132 S275 145 320 105 S370 122 410 80 S470 110 510 60 S570 90 610 43 S650 54 680 25 L680 215 L45 215Z" fill="url(#area)"/>
+       <path d="M45 202 C90 180 100 186 135 160 S185 180 225 132 S275 145 320 105 S370 122 410 80 S470 110 510 60 S570 90 610 43 S650 54 680 25" fill="none" stroke="#20c997" stroke-width="3"/>
+      </svg>
+      <div class="chart-labels"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+     </div>
     </div>
-
-    <div class="panel">
-      <h3>Submit an Investment Enquiry</h3>
-      <p class="muted">Tell our team what type of investment opportunity you would like to discuss. Submitting this form does not create an investment or transfer funds.</p>
-
-      <div id="applicationMessage" class="message"></div>
-
-      <form id="applicationForm">
-        <label>Investment Interest</label>
-        <input id="investmentType" type="text" required maxlength="120" placeholder="Describe the investment opportunity you want to discuss">
-
-        <label>Indicative Amount</label>
-        <input id="investmentAmount" type="number" min="0" step="0.01" placeholder="Optional amount">
-
-        <label>Currency</label>
-        <select id="investmentCurrency">
-          <option value="USD">USD</option>
-          <option value="GBP">GBP</option>
-          <option value="EUR">EUR</option>
-        </select>
-
-        <label>Intended Investment Period</label>
-        <select id="investmentPeriod">
-          <option value="">Choose if known</option>
-          <option value="Under 1 year">Under 1 year</option>
-          <option value="1–3 years">1–3 years</option>
-          <option value="3–5 years">3–5 years</option>
-          <option value="Over 5 years">Over 5 years</option>
-          <option value="Not decided">Not decided</option>
-        </select>
-
-        <label>Previous Investment Experience</label>
-        <select id="experienceLevel">
-          <option value="">Choose if known</option>
-          <option value="Beginner">Beginner</option>
-          <option value="Some experience">Some experience</option>
-          <option value="Experienced">Experienced</option>
-          <option value="Prefer to discuss">Prefer to discuss</option>
-        </select>
-
-        <label>Additional Information</label>
-        <textarea id="applicationDetails" maxlength="3000" placeholder="Tell us more about your enquiry or questions."></textarea>
-
-        <div class="checkbox-row">
-          <input id="riskAcknowledged" type="checkbox" required>
-          <span>I understand that investments involve risk, that returns are not guaranteed, and that this enquiry is not an offer or confirmation of an investment. I understand that no funds should be transferred based on this application.</span>
-        </div>
-
-        <button class="primary full" id="applicationButton" type="submit">Submit Investment Enquiry</button>
-      </form>
+    <div class="card">
+     <h3>Asset Allocation</h3>
+     <div id="realAllocation" class="empty-chart">No real asset allocation yet.</div>
+     <div id="demoAllocation" class="allocation hidden"><div class="donut"></div><div class="legend"><div><i style="background:#20c997"></i>BTC · 30%</div><div><i style="background:#438acb"></i>ETH · 20%</div><div><i style="background:#8871e8"></i>Altcoins · 28%</div><div><i style="background:#9ba5b5"></i>Stablecoins · 22%</div></div></div>
     </div>
+   </div>
 
-    <div class="panel">
-      <h3>My Applications</h3>
-      <p class="muted">Review the progress of your submitted enquiries.</p>
-      <div id="applicationsList">
-        <p class="small">Loading your applications...</p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>Portfolio Overview</h3>
-      <p class="muted">Your portfolio information will appear here if and when verified portfolio services are made available.</p>
-      <div class="notice">
-        No investment balance, profit, transaction or performance figure is currently being reported through this portal.
-      </div>
-    </div>
-
+   <div class="grid lower-grid">
+    <div class="card"><h3>Recent Activity</h3><div id="recentActivity" class="mini">No account activity recorded yet.</div></div>
+    <div class="card"><h3>Account Overview</h3><div class="insight"><div class="insight-icon">◈</div><div><strong>Account status</strong><p id="accountStatus">Real account · No verified holdings</p></div></div><div class="insight"><div class="insight-icon">✓</div><div><strong>Payment method</strong><p>Bank transfer only</p></div></div></div>
+   </div>
   </section>
 
-  <div class="notice">
-    <strong>Important risk notice:</strong> Investment values can fall as well as rise. You may lose some or all of the capital invested. No return is guaranteed. An application status of Approved means only that your enquiry has progressed through the application review process; it does not itself authorise a payment or establish an investment.
-  </div>
+  <section class="page" id="page-buy">
+   <div class="page-heading"><div><h1>Buy Crypto</h1><p class="muted">Submit a cryptocurrency purchase request using bank transfer only.</p></div></div>
+   <div class="section-card">
+    <h2>Purchase Request</h2>
+    <p class="muted">Choose the coin and amount you would like to request. VELORA will review your request and provide the applicable bank transfer instructions.</p>
+    <div id="buyMessage" class="message"></div>
+    <form id="buyForm">
+     <div class="form-grid">
+      <div><label>Choose Cryptocurrency</label><select id="buyCoin" required><option value="Bitcoin (BTC)">Bitcoin (BTC)</option><option value="Ethereum (ETH)">Ethereum (ETH)</option><option value="USD Coin (USDC)">USD Coin (USDC)</option></select></div>
+      <div><label>Amount to Purchase</label><input id="buyAmount" type="number" min="1" step="0.01" required placeholder="Enter amount"></div>
+      <div><label>Currency</label><select id="buyCurrency"><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select></div>
+      <div><label>Payment Method</label><input value="Bank Transfer Only" disabled></div>
+      <div class="wide"><label>Additional Instructions (optional)</label><textarea id="buyDetails" maxlength="2000" placeholder="Any details about your purchase request"></textarea></div>
+     </div>
+     <div class="notice">Submitting this form creates a purchase request only. It does not execute a trade, confirm a price, or credit cryptocurrency to your wallet. Wait for verified bank transfer instructions from VELORA. Never transfer funds to an account that has not been confirmed through official VELORA channels.</div>
+     <button class="btn btn-green" id="buyButton">Submit Bank Transfer Request</button>
+    </form>
+   </div>
+   <div class="section-card"><h2>How it works</h2><div class="insight"><div class="insight-icon">1</div><div><strong>Submit your request</strong><p>Choose your cryptocurrency and requested amount.</p></div></div><div class="insight"><div class="insight-icon">2</div><div><strong>Await bank details</strong><p>VELORA reviews the request and confirms the bank transfer instructions and applicable price.</p></div></div><div class="insight"><div class="insight-icon">3</div><div><strong>Payment verification</strong><p>Your payment is checked before any purchase is treated as complete.</p></div></div><div class="insight"><div class="insight-icon">4</div><div><strong>Asset confirmation</strong><p>Only verified and completed holdings can appear in your real account.</p></div></div></div>
+  </section>
 
-</main>
+  <section class="page" id="page-trades">
+   <div class="page-heading"><div><h1>Trades</h1><p class="muted">Your confirmed cryptocurrency trades.</p></div></div>
+   <div class="section-card"><div class="empty-chart">No completed trades are recorded in your account.</div></div>
+  </section>
 
-<footer>
-  <strong>VELORA</strong><br>
-  Direct Access to Global Icons.<br>
-  Investment enquiries and client support<br>
-  <a href="mailto:bigrenzo3588@gmail.com">Contact VELORA</a><br><br>
-  © 2026 VELORA. All rights reserved.
-</footer>
+  <section class="page" id="page-yield">
+   <div class="page-heading"><div><h1>Yield</h1><p class="muted">Yield services and account earnings.</p></div></div>
+   <div class="section-card"><div class="empty-chart">No yield product is currently active on this account. No earnings are being reported.</div></div>
+  </section>
+
+  <section class="page" id="page-history">
+   <div class="page-heading"><div><h1>History</h1><p class="muted">Your purchase requests and application history.</p></div></div>
+   <div class="section-card"><div id="historyList" class="mini">Loading account history...</div></div>
+  </section>
+
+  <section class="page" id="page-support">
+   <div class="page-heading"><div><h1>Support</h1><p class="muted">Contact the VELORA client support team.</p></div></div>
+   <div class="section-card"><h2>Client Support</h2><p class="muted">For help with your account or a purchase request, contact our support team.</p><p><strong>Email:</strong> bigrenzo3588@gmail.com</p><a class="btn btn-red" href="mailto:bigrenzo3588@gmail.com?subject=VELORA%20Client%20Support">Contact Support</a></div>
+  </section>
+
+  <section class="page" id="page-profile">
+   <div class="page-heading"><div><h1>Profile Settings</h1><p class="muted">Manage your client account information.</p></div></div>
+   <div class="section-card profile-grid">
+    <div id="profileMessage" class="message"></div>
+    <form id="profileForm">
+     <label>Full Name</label><input id="profileName" required>
+     <label>Email Address</label><input id="profileEmail" disabled>
+     <label>Phone Number</label><input id="profilePhone" type="tel">
+     <button class="btn btn-red full">Save Profile</button>
+    </form>
+   </div>
+  </section>
+
+  <footer>VELORA · Direct Access to Global Icons.<br>Client account portal · <a href="mailto:bigrenzo3588@gmail.com" style="color:#d5b34a">Contact Support</a></footer>
+ </main>
+</div>
 
 <script>
-const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const SUPABASE_URL="https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY="sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let demoMode=false;
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const $ = id => document.getElementById(id);
-
-function showMessage(id, message, type="success"){
-  const el = $(id);
-  el.textContent = message;
-  el.className = "message show " + type;
+function msg(id,text,type="success"){
+ const el=$(id);el.textContent=text;el.className="message show "+type;
 }
-
-function clearMessage(id){
-  const el = $(id);
-  el.textContent = "";
-  el.className = "message";
+function clearMsg(id){$(id).textContent="";$(id).className="message"}
+function busy(id,on,label){$(id).disabled=on;$(id).textContent=on?"Please wait...":label}
+function showAuthTab(which){
+ $("loginForm").classList.toggle("hidden",which!=="login");
+ $("signupForm").classList.toggle("hidden",which!=="signup");
+ $("loginTab").classList.toggle("active",which==="login");
+ $("signupTab").classList.toggle("active",which==="signup");
+ clearMsg("authMessage");
 }
+$("loginTab").onclick=()=>showAuthTab("login");
+$("signupTab").onclick=()=>showAuthTab("signup");
 
-function setBusy(button, busy, label){
-  button.disabled = busy;
-  button.textContent = busy ? "Please wait..." : label;
+function showApp(){
+ $("authSection").classList.add("hidden");
+ $("app").classList.remove("hidden");
 }
-
-function showAuthTab(tab){
-  $("loginForm").classList.toggle("hidden", tab !== "login");
-  $("signupForm").classList.toggle("hidden", tab !== "signup");
-  $("loginTab").classList.toggle("active", tab === "login");
-  $("signupTab").classList.toggle("active", tab === "signup");
-  clearMessage("authMessage");
-}
-
-$("loginTab").addEventListener("click", () => showAuthTab("login"));
-$("signupTab").addEventListener("click", () => showAuthTab("signup"));
-
-function showDashboard(){
-  $("authSection").classList.add("hidden");
-  $("dashboardSection").classList.remove("hidden");
-}
-
 function showLogin(){
-  $("dashboardSection").classList.add("hidden");
-  $("authSection").classList.remove("hidden");
-  showAuthTab("login");
+ $("app").classList.add("hidden");
+ $("authSection").classList.remove("hidden");
+ showAuthTab("login");
 }
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name).classList.add("active");
+ document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+}
+document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("topBuyButton").onclick=()=>showPage("buy");
+
+function setMode(demo){
+ demoMode=demo;
+ $("realMode").classList.toggle("active",!demo);
+ $("demoMode").classList.toggle("active",demo);
+ $("demoBanner").classList.toggle("show",demo);
+ $("demoChart").classList.toggle("hidden",!demo);
+ $("realChart").classList.toggle("hidden",demo);
+ $("demoAllocation").classList.toggle("hidden",!demo);
+ $("realAllocation").classList.toggle("hidden",demo);
+ $("totalSub").textContent=demo?"Simulated demo balance":"Real account balance";
+ $("accountStatus").textContent=demo?"DEMO account · Simulated data only":"Real account · No verified holdings";
+ if(demo){
+  $("btcValue").textContent="0.2500 BTC";$("btcUsd").textContent="Illustrative demo value";
+  $("ethValue").textContent="2.5000 ETH";$("ethUsd").textContent="Illustrative demo value";
+  $("usdcValue").textContent="1,000 USDC";$("usdcUsd").textContent="Illustrative demo value";
+  $("totalValue").textContent="$20,000.00";
+ }else{
+  $("btcValue").textContent="0.00 BTC";$("btcUsd").textContent="$0.00";
+  $("ethValue").textContent="0.00 ETH";$("ethUsd").textContent="$0.00";
+  $("usdcValue").textContent="0.00 USDC";$("usdcUsd").textContent="$0.00";
+  $("totalValue").textContent="$0.00";
+ }
+}
+$("realMode").onclick=()=>setMode(false);
+$("demoMode").onclick=()=>setMode(true);
 
 async function loadProfile(user){
-  const {data, error} = await db
-    .from("investment_client_profiles")
-    .select("full_name,email,phone")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if(error){
-    showMessage("profileMessage", error.message, "error");
-    return;
-  }
-
-  $("profileName").value = data?.full_name || user.user_metadata?.full_name || "";
-  $("profileEmail").value = user.email || "";
-  $("profilePhone").value = data?.phone || user.user_metadata?.phone || "";
-  $("welcomeName").textContent = "Welcome, " + ($("profileName").value || "Client");
+ const {data,error}=await db.from("investment_client_profiles").select("full_name,email,phone").eq("user_id",user.id).maybeSingle();
+ if(error){msg("profileMessage",error.message,"error");return}
+ $("profileName").value=data?.full_name||user.user_metadata?.full_name||"";
+ $("profileEmail").value=user.email||"";
+ $("profilePhone").value=data?.phone||user.user_metadata?.phone||"";
+ $("sideName").textContent=$("profileName").value||"Client";
+ $("sideEmail").textContent=user.email||"";
+}
+async function loadHistory(user){
+ const target=$("historyList");
+ target.textContent="Loading account history...";
+ const {data,error}=await db.from("investment_applications")
+  .select("id,investment_type,requested_amount,currency,status,created_at,admin_notes")
+  .eq("user_id",user.id).order("created_at",{ascending:false});
+ if(error){target.textContent="Unable to load history: "+error.message;return}
+ if(!data?.length){target.textContent="No requests or applications have been submitted yet.";return}
+ target.innerHTML="";
+ data.forEach(item=>{
+  const row=document.createElement("div");
+  row.style.cssText="padding:15px 0;border-bottom:1px solid #283247";
+  const name=document.createElement("strong");name.textContent=item.investment_type;
+  const detail=document.createElement("p");detail.className="mini";
+  detail.textContent="Amount: "+(item.requested_amount??"Not specified")+" "+(item.currency||"")+" · "+new Date(item.created_at).toLocaleString();
+  const status=document.createElement("span");status.className="status "+(item.status==="Approved"?"approved":item.status==="Rejected"?"rejected":item.status==="Under Review"?"review":"");
+  status.textContent=item.status||"Pending";
+  row.append(name,detail,status);
+  if(item.admin_notes){const note=document.createElement("p");note.className="mini";note.textContent="Team update: "+item.admin_notes;row.append(note)}
+  target.append(row);
+ });
+ $("recentActivity").textContent=data.length+" request(s) on record. Latest: "+data[0].investment_type+".";
+}
+async function openDashboard(user){
+ currentUser=user;
+ showApp();
+ setMode(false);
+ await loadProfile(user);
+ await loadHistory(user);
+ showPage("assets");
 }
 
-async function loadApplications(user){
-  const list = $("applicationsList");
-  list.innerHTML = '<p class="small">Loading your applications...</p>';
-
-  const {data, error} = await db
-    .from("investment_applications")
-    .select("id,investment_type,requested_amount,currency,investment_period,status,created_at,admin_notes")
-    .eq("user_id", user.id)
-    .order("created_at", {ascending:false});
-
-  if(error){
-    list.textContent = "Unable to load applications: " + error.message;
-    return;
-  }
-
-  const applications = data || [];
-  $("applicationCount").textContent = applications.length;
-  $("pendingCount").textContent = applications.filter(a =>
-    a.status === "Pending" || a.status === "Under Review"
-  ).length;
-
-  if(!applications.length){
-    list.innerHTML = '<p class="small">You have not submitted any investment enquiries yet.</p>';
-    return;
-  }
-
-  list.innerHTML = "";
-
-  applications.forEach(app => {
-    const card = document.createElement("div");
-    card.className = "application";
-
-    const top = document.createElement("div");
-    top.className = "application-top";
-
-    const title = document.createElement("strong");
-    title.textContent = app.investment_type;
-
-    const status = document.createElement("span");
-    status.className = "status " + app.status.toLowerCase().replace(/\s+/g,"-");
-    status.textContent = app.status;
-
-    top.append(title,status);
-
-    const details = document.createElement("p");
-    details.className = "small";
-
-    const amount = app.requested_amount !== null && app.requested_amount !== undefined
-      ? Number(app.requested_amount).toLocaleString() + " " + app.currency
-      : "Not specified";
-
-    details.textContent =
-      "Amount: " + amount +
-      " · Submitted: " + new Date(app.created_at).toLocaleDateString();
-
-    card.append(top,details);
-
-    if(app.admin_notes){
-      const note = document.createElement("p");
-      note.className = "small";
-      note.textContent = "Team update: " + app.admin_notes;
-      card.append(note);
-    }
-
-    list.append(card);
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMsg("authMessage");busy("loginButton",true,"Sign In");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+  busy("loginButton",false,"Sign In");
+  if(error){msg("authMessage",error.message,"error");return}
+  if(data.user)await openDashboard(data.user);
+ }catch(err){busy("loginButton",false,"Sign In");msg("authMessage",err.message,"error")}
+});
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMsg("authMessage");
+ const pass=$("signupPassword").value;
+ if(pass!==$("signupConfirm").value){msg("authMessage","Passwords do not match.","error");return}
+ if(pass.length<8){msg("authMessage","Password must contain at least 8 characters.","error");return}
+ busy("signupButton",true,"Create Client Account");
+ try{
+  const {data,error}=await db.auth.signUp({
+   email:$("signupEmail").value.trim(),password:pass,
+   options:{data:{full_name:$("signupName").value.trim(),phone:$("signupPhone").value.trim()},emailRedirectTo:location.origin+location.pathname}
   });
-}
+  busy("signupButton",false,"Create Client Account");
+  if(error){msg("authMessage",error.message,"error");return}
+  if(data.session&&data.user){await openDashboard(data.user);return}
+  $("signupForm").reset();showAuthTab("login");
+  msg("authMessage","Registration submitted. Check your inbox and Spam/Junk folder for the verification email.","success");
+ }catch(err){busy("signupButton",false,"Create Client Account");msg("authMessage","Registration failed: "+err.message,"error")}
+});
+$("forgotButton").onclick=async()=>{
+ const email=$("loginEmail").value.trim();
+ if(!email){msg("authMessage","Enter your email address first.","error");return}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ if(error)msg("authMessage",error.message,"error");else msg("authMessage","If an account exists, a password reset email will be sent.","success");
+};
 
-async function openClientDashboard(user){
-  showDashboard();
-  await loadProfile(user);
-  await loadApplications(user);
-}
-
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage("authMessage");
-
-  const button = $("loginButton");
-  setBusy(button,true,"Sign In");
-
-  try{
-    const {data,error} = await db.auth.signInWithPassword({
-      email:$("loginEmail").value.trim(),
-      password:$("loginPassword").value
-    });
-
-    setBusy(button,false,"Sign In");
-
-    if(error){
-      showMessage("authMessage",error.message,"error");
-      return;
-    }
-
-    if(data.user){
-      await openClientDashboard(data.user);
-    }
-  }catch(error){
-    setBusy(button,false,"Sign In");
-    showMessage("authMessage","Login failed: " + error.message,"error");
-  }
+$("buyForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMsg("buyMessage");
+ if(!currentUser){showLogin();return}
+ if(demoMode){msg("buyMessage","Switch to your Real Account before submitting a purchase request. Demo accounts cannot buy cryptocurrency.","error");return}
+ const amount=Number($("buyAmount").value);
+ if(!Number.isFinite(amount)||amount<=0){msg("buyMessage","Enter a valid purchase amount.","error");return}
+ busy("buyButton",true,"Submit Bank Transfer Request");
+ const coin=$("buyCoin").value;
+ const currency=$("buyCurrency").value;
+ const details="CRYPTO PURCHASE REQUEST. Coin: "+coin+". Requested amount: "+amount+" "+currency+". Payment method: BANK TRANSFER ONLY. Additional details: "+$("buyDetails").value.trim()+". This is a request only; no payment or trade has been confirmed.";
+ const {error}=await db.from("investment_applications").insert({
+  user_id:currentUser.id,
+  investment_type:"Crypto purchase request — "+coin,
+  requested_amount:amount,
+  currency:currency,
+  investment_period:null,
+  experience_level:null,
+  application_details:details,
+  risk_acknowledged:true
+ });
+ busy("buyButton",false,"Submit Bank Transfer Request");
+ if(error){msg("buyMessage","Could not submit request: "+error.message,"error");return}
+ $("buyForm").reset();
+ msg("buyMessage","Your bank-transfer purchase request has been submitted. It is pending review. No cryptocurrency has been purchased or credited yet.","success");
+ await loadHistory(currentUser);
 });
 
-/* UPDATED REGISTRATION HANDLER */
-$("signupForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage("authMessage");
-
-  const password = $("signupPassword").value;
-  const confirm = $("signupConfirm").value;
-
-  if(password !== confirm){
-    showMessage("authMessage","Your passwords do not match.","error");
-    return;
-  }
-
-  if(password.length < 8){
-    showMessage("authMessage","Your password must contain at least 8 characters.","error");
-    return;
-  }
-
-  const button = $("signupButton");
-  setBusy(button,true,"Create Client Account");
-
-  try {
-    const {data,error} = await db.auth.signUp({
-      email:$("signupEmail").value.trim(),
-      password:password,
-      options:{
-        data:{
-          full_name:$("signupName").value.trim(),
-          phone:$("signupPhone").value.trim()
-        },
-        emailRedirectTo:window.location.origin + window.location.pathname
-      }
-    });
-
-    setBusy(button,false,"Create Client Account");
-
-    if(error){
-      showMessage("authMessage",error.message,"error");
-      return;
-    }
-
-    if(data.session && data.user){
-      await openClientDashboard(data.user);
-      return;
-    }
-
-    $("signupForm").reset();
-    showAuthTab("login");
-
-    showMessage(
-      "authMessage",
-      "Registration submitted. Check your inbox and Spam/Junk folder for a VELORA verification email. If no email arrives, do not register again yet; contact VELORA support so the account can be checked.",
-      "success"
-    );
-
-  } catch(error) {
-    setBusy(button,false,"Create Client Account");
-    showMessage(
-      "authMessage",
-      "Registration could not be completed: " + error.message,
-      "error"
-    );
-  }
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMsg("profileMessage");
+ if(!currentUser)return;
+ const {error}=await db.from("investment_client_profiles").update({
+  full_name:$("profileName").value.trim(),phone:$("profilePhone").value.trim()
+ }).eq("user_id",currentUser.id);
+ if(error){msg("profileMessage",error.message,"error");return}
+ $("sideName").textContent=$("profileName").value.trim();
+ msg("profileMessage","Profile updated successfully.","success");
 });
-
-$("forgotButton").addEventListener("click", async () => {
-  clearMessage("authMessage");
-
-  const email = $("loginEmail").value.trim();
-
-  if(!email){
-    showMessage("authMessage","Enter your email address first.","error");
-    return;
-  }
-
-  try{
-    const {error} = await db.auth.resetPasswordForEmail(email,{
-      redirectTo:window.location.origin + window.location.pathname
-    });
-
-    if(error){
-      showMessage("authMessage",error.message,"error");
-    }else{
-      showMessage("authMessage","If an account exists for this email, a password reset link will be sent.","success");
-    }
-  }catch(error){
-    showMessage("authMessage","Password reset failed: " + error.message,"error");
-  }
+$("logoutButton").onclick=async()=>{
+ const {error}=await db.auth.signOut();
+ if(error){alert(error.message);return}
+ currentUser=null;showLogin();
+};
+db.auth.onAuthStateChange((event,session)=>{
+ if(session?.user){setTimeout(()=>{if(!currentUser||currentUser.id!==session.user.id)openDashboard(session.user)},0)}
+ else if(event==="SIGNED_OUT"){currentUser=null;showLogin()}
 });
-
-$("profileForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage("profileMessage");
-
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user){
-    showLogin();
-    return;
-  }
-
-  const {error} = await db
-    .from("investment_client_profiles")
-    .update({
-      full_name:$("profileName").value.trim(),
-      phone:$("profilePhone").value.trim()
-    })
-    .eq("user_id",user.id);
-
-  if(error){
-    showMessage("profileMessage",error.message,"error");
-    return;
-  }
-
-  $("welcomeName").textContent = "Welcome, " + $("profileName").value.trim();
-  showMessage("profileMessage","Your profile has been updated.","success");
-});
-
-$("applicationForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage("applicationMessage");
-
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user){
-    showLogin();
-    return;
-  }
-
-  if(!$("riskAcknowledged").checked){
-    showMessage("applicationMessage","Please acknowledge the risk notice before submitting.","error");
-    return;
-  }
-
-  const rawAmount = $("investmentAmount").value;
-  const amount = rawAmount === "" ? null : Number(rawAmount);
-
-  if(amount !== null && (!Number.isFinite(amount) || amount < 0)){
-    showMessage("applicationMessage","Please enter a valid amount.","error");
-    return;
-  }
-
-  const button = $("applicationButton");
-  setBusy(button,true,"Submit Investment Enquiry");
-
-  const {error} = await db
-    .from("investment_applications")
-    .insert({
-      user_id:user.id,
-      investment_type:$("investmentType").value.trim(),
-      requested_amount:amount,
-      currency:$("investmentCurrency").value,
-      investment_period:$("investmentPeriod").value || null,
-      experience_level:$("experienceLevel").value || null,
-      application_details:$("applicationDetails").value.trim() || null,
-      risk_acknowledged:true
-    });
-
-  setBusy(button,false,"Submit Investment Enquiry");
-
-  if(error){
-    showMessage("applicationMessage",error.message,"error");
-    return;
-  }
-
-  $("applicationForm").reset();
-  showMessage("applicationMessage","Your investment enquiry has been submitted successfully.","success");
-  await loadApplications(user);
-});
-
-$("logoutButton").addEventListener("click", async () => {
-  const {error} = await db.auth.signOut();
-
-  if(error){
-    alert("Unable to sign out: " + error.message);
-    return;
-  }
-
-  showLogin();
-});
-
-db.auth.onAuthStateChange((event,session) => {
-  if(session?.user){
-    setTimeout(() => openClientDashboard(session.user),0);
-  }else if(event === "SIGNED_OUT"){
-    showLogin();
-  }
-});
-
-async function initialisePortal(){
-  const {data,error} = await db.auth.getSession();
-
-  if(error){
-    showMessage("authMessage",error.message,"error");
-    return;
-  }
-
-  if(data.session?.user){
-    await openClientDashboard(data.session.user);
-  }else{
-    showLogin();
-  }
-}
-
-initialisePortal();
+(async()=>{
+ const {data,error}=await db.auth.getSession();
+ if(error){msg("authMessage",error.message,"error");return}
+ if(data.session?.user)await openDashboard(data.session.user);
+ else showLogin();
+})();
 </script>
 </body>
 </html>
