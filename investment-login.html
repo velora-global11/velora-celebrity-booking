@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,9 +76,7 @@ main{max-width:1100px;margin:35px auto;padding:0 17px 50px}
   margin-bottom:22px;
 }
 .auth-panel{max-width:520px;margin:0 auto 25px}
-h2,h3{
-  font-family:"Playfair Display",serif;
-}
+h2,h3{font-family:"Playfair Display",serif}
 h2{font-size:27px;margin:0 0 9px}
 h3{font-size:21px;margin:0 0 15px}
 .muted{color:var(--muted);font-size:13px;line-height:1.7}
@@ -100,6 +99,7 @@ button{
   border:0;border-radius:8px;padding:13px 18px;
   font:600 13px Poppins;cursor:pointer;
 }
+button:disabled{opacity:.65;cursor:wait}
 .primary{background:var(--red);color:white}
 .primary:hover{background:var(--darkred)}
 .gold{background:var(--gold);color:#241900}
@@ -500,23 +500,29 @@ $("loginForm").addEventListener("submit", async event => {
   const button = $("loginButton");
   setBusy(button,true,"Sign In");
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email:$("loginEmail").value.trim(),
-    password:$("loginPassword").value
-  });
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email:$("loginEmail").value.trim(),
+      password:$("loginPassword").value
+    });
 
-  setBusy(button,false,"Sign In");
+    setBusy(button,false,"Sign In");
 
-  if(error){
-    showMessage("authMessage",error.message,"error");
-    return;
-  }
+    if(error){
+      showMessage("authMessage",error.message,"error");
+      return;
+    }
 
-  if(data.user){
-    await openClientDashboard(data.user);
+    if(data.user){
+      await openClientDashboard(data.user);
+    }
+  }catch(error){
+    setBusy(button,false,"Sign In");
+    showMessage("authMessage","Login failed: " + error.message,"error");
   }
 });
 
+/* UPDATED REGISTRATION HANDLER */
 $("signupForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage("authMessage");
@@ -537,34 +543,47 @@ $("signupForm").addEventListener("submit", async event => {
   const button = $("signupButton");
   setBusy(button,true,"Create Client Account");
 
-  const {data,error} = await db.auth.signUp({
-    email:$("signupEmail").value.trim(),
-    password:password,
-    options:{
-      data:{
-        full_name:$("signupName").value.trim(),
-        phone:$("signupPhone").value.trim()
-      },
-      emailRedirectTo:window.location.origin + window.location.pathname
+  try {
+    const {data,error} = await db.auth.signUp({
+      email:$("signupEmail").value.trim(),
+      password:password,
+      options:{
+        data:{
+          full_name:$("signupName").value.trim(),
+          phone:$("signupPhone").value.trim()
+        },
+        emailRedirectTo:window.location.origin + window.location.pathname
+      }
+    });
+
+    setBusy(button,false,"Create Client Account");
+
+    if(error){
+      showMessage("authMessage",error.message,"error");
+      return;
     }
-  });
 
-  setBusy(button,false,"Create Client Account");
+    if(data.session && data.user){
+      await openClientDashboard(data.user);
+      return;
+    }
 
-  if(error){
-    showMessage("authMessage",error.message,"error");
-    return;
-  }
+    $("signupForm").reset();
+    showAuthTab("login");
 
-  if(data.session && data.user){
-    await openClientDashboard(data.user);
-  }else{
     showMessage(
       "authMessage",
-      "Your registration was received. Check your email for the verification link before signing in.",
+      "Registration submitted. Check your inbox and Spam/Junk folder for a VELORA verification email. If no email arrives, do not register again yet; contact VELORA support so the account can be checked.",
       "success"
     );
-    showAuthTab("login");
+
+  } catch(error) {
+    setBusy(button,false,"Create Client Account");
+    showMessage(
+      "authMessage",
+      "Registration could not be completed: " + error.message,
+      "error"
+    );
   }
 });
 
@@ -578,14 +597,18 @@ $("forgotButton").addEventListener("click", async () => {
     return;
   }
 
-  const {error} = await db.auth.resetPasswordForEmail(email,{
-    redirectTo:window.location.origin + window.location.pathname
-  });
+  try{
+    const {error} = await db.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin + window.location.pathname
+    });
 
-  if(error){
-    showMessage("authMessage",error.message,"error");
-  }else{
-    showMessage("authMessage","If an account exists for this email, a password reset link will be sent.","success");
+    if(error){
+      showMessage("authMessage",error.message,"error");
+    }else{
+      showMessage("authMessage","If an account exists for this email, a password reset link will be sent.","success");
+    }
+  }catch(error){
+    showMessage("authMessage","Password reset failed: " + error.message,"error");
   }
 });
 
