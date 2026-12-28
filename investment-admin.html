@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>VELORA | Investment Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101014;--panel:#19191f;--line:#303039;--red:#C41E3A;--gold:#D4AF37;--text:#f4f1eb;--muted:#92919b;--green:#37c98b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.login{max-width:420px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:30px}
+.logo{font-size:25px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--gold)}
+h1{font-size:27px;margin:25px 0 7px}
+.sub{font-size:12px;color:var(--muted);line-height:1.7}
+label{display:block;font-size:11px;color:var(--muted);margin:17px 0 7px}
+input,select,textarea{width:100%;padding:12px;background:#111116;color:white;border:1px solid var(--line);border-radius:8px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:12px}
+.primary{background:var(--red);color:white}
+.secondary{background:#292930;color:white;border:1px solid var(--line)}
+.full{width:100%;margin-top:18px}
+.message{padding:12px;margin:14px 0;border-radius:8px;font-size:12px;display:none;line-height:1.6}
+.message.show{display:block}
+.error{background:#481e2a;color:#ffb6c3}
+.success{background:#153d32;color:#a5f3d5}
+#app{display:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:225px;background:#151519;border-right:1px solid var(--line);padding:24px 15px;display:flex;flex-direction:column}
+.sidebar .logo{padding:0 10px 25px;border-bottom:1px solid var(--line)}
+.nav{display:grid;gap:6px;margin-top:25px}
+.nav button{background:transparent;color:#aaa9b2;text-align:left;padding:13px}
+.nav button.active,.nav button:hover{background:#292027;color:white;border-left:3px solid var(--red)}
+.logout{margin-top:auto;background:transparent;color:#ff8b9b;text-align:left}
+.main{margin-left:225px;padding:25px 30px 50px;max-width:1600px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.top strong{font-size:13px}
+.page{display:none;padding-top:28px}
+.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.heading h1{margin:0 0 7px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:27px;margin-top:12px}
+.panel{margin-bottom:17px}
+.panel h2{font-size:16px;margin:0 0 15px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.filters input{max-width:300px}
+.filters select{max-width:190px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:11px;vertical-align:top}
+th{color:var(--muted);font-size:10px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#493c1d;color:#f4d17a;font-size:10px}
+.status.approved{background:#153d32;color:#7be0b8}
+.status.rejected{background:#48202a;color:#ff9aa9}
+.status.review{background:#1b3150;color:#9ec3ff}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:7px 9px;font-size:10px}
+.approve{background:#174d39;color:#b5f3d3}
+.reject{background:#521c29;color:#ffb4c0}
+.review{background:#1b3150;color:#b6d5ff}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:#292930;border:1px solid var(--line);padding:14px;border-radius:9px;font-size:12px;display:none;max-width:320px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .sidebar{width:65px;padding:15px 5px}
+ .sidebar .logo{font-size:0;padding:8px 10px 22px}
+ .sidebar .logo:first-letter{font-size:22px}
+ .nav button{font-size:0;text-align:center;padding:15px 4px}
+ .nav button:first-letter{font-size:18px}
+ .logout{font-size:0;text-align:center;padding:15px 4px}
+ .logout:first-letter{font-size:18px}
+ .main{margin-left:65px;padding:18px 11px 35px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .top{align-items:flex-start;flex-direction:column}
+ .heading h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="loginScreen">
+ <div class="logo">VEL<span>ORA</span></div>
+ <h1>Investment Admin</h1>
+ <p class="sub">Secure administrator access to investment clients and requests.</p>
+ <div id="loginMessage" class="message"></div>
+ <form id="loginForm">
+  <label>ADMIN EMAIL</label>
+  <input id="email" type="email" required autocomplete="username">
+  <label>PASSWORD</label>
+  <input id="password" type="password" required autocomplete="current-password">
+  <button class="primary full" id="loginButton">SECURE SIGN IN</button>
+ </form>
+</section>
+
+<div id="app">
+ <aside class="sidebar">
+  <div class="logo">VEL<span>ORA</span></div>
+  <nav class="nav">
+   <button class="active" data-page="overview">▦ Overview</button>
+   <button data-page="clients">♙ Clients</button>
+   <button data-page="requests">⇄ Crypto Requests</button>
+  </nav>
+  <button class="logout" id="logoutButton">↪ Sign Out</button>
+ </aside>
+
+ <main class="main">
+  <header class="top">
+   <div><strong>VELORA INVESTMENT MANAGEMENT</strong><div class="sub" id="adminEmail"></div></div>
+   <button class="secondary" id="refreshButton">↻ Refresh Data</button>
+  </header>
+
+  <section class="page active" id="page-overview">
+   <div class="heading">
+    <div><h1>Investment Overview</h1><p class="sub">Live client registrations and purchase requests.</p></div>
+   </div>
+   <div class="stats">
+    <div class="stat"><small>Registered Clients</small><strong id="clientCount">—</strong></div>
+    <div class="stat"><small>Total Requests</small><strong id="requestCount">—</strong></div>
+    <div class="stat"><small>Pending Requests</small><strong id="pendingCount">—</strong></div>
+    <div class="stat"><small>Approved Requests</small><strong id="approvedCount">—</strong></div>
+   </div>
+   <div class="panel">
+    <h2>Latest Crypto Purchase Requests</h2>
+    <div class="table-wrap"><table>
+     <thead><tr><th>CLIENT</th><th>REQUEST</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead>
+     <tbody id="recentRows"><tr><td colspan="5">Loading...</td></tr></tbody>
+    </table></div>
+   </div>
+   <div class="panel">
+    <h2>Account and payment safeguards</h2>
+    <p class="sub">New real client accounts start with a zero balance. A purchase request does not mean funds have arrived or cryptocurrency has been purchased. Verify funds and complete the actual asset transaction before recording any real holdings. Demo balances remain simulated and separate.</p>
+   </div>
+  </section>
+
+  <section class="page" id="page-clients">
+   <div class="heading"><div><h1>Registered Clients</h1><p class="sub">Client profiles created through the VELORA investment portal.</p></div></div>
+   <div class="panel">
+    <div class="filters"><input id="clientSearch" placeholder="Search name, email or phone..."></div>
+    <div class="table-wrap"><table>
+     <thead><tr><th>FULL NAME</th><th>EMAIL</th><th>PHONE</th><th>USER ID</th></tr></thead>
+     <tbody id="clientRows"><tr><td colspan="4">Loading clients...</td></tr></tbody>
+    </table></div>
+   </div>
+  </section>
+
+  <section class="page" id="page-requests">
+   <div class="heading"><div><h1>Crypto Purchase Requests</h1><p class="sub">Review requests submitted by registered clients.</p></div></div>
+   <div class="panel">
+    <div class="filters">
+     <input id="requestSearch" placeholder="Search client or cryptocurrency...">
+     <select id="requestFilter">
+      <option value="">All statuses</option>
+      <option>Pending</option>
+      <option>Under Review</option>
+      <option>Approved</option>
+      <option>Rejected</option>
+     </select>
+    </div>
+    <div class="table-wrap"><table>
+     <thead><tr><th>CLIENT ID</th><th>REQUEST</th><th>AMOUNT</th><th>DATE</th><th>STATUS</th><th>ADMIN NOTES</th><th>ACTIONS</th></tr></thead>
+     <tbody id="requestRows"><tr><td colspan="7">Loading requests...</td></tr></tbody>
+    </table></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL="https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY="sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+let admin=null,clients=[],requests=[];
+
+function message(id,text,type="success"){
+ const el=$(id);
+ el.textContent=text;
+ el.className="message show "+type;
+}
+function toast(text){
+ $("toast").textContent=text;
+ $("toast").style.display="block";
+ setTimeout(()=>$("toast").style.display="none",3500);
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function statusClass(status){
+ const s=String(status||"Pending").toLowerCase();
+ if(s==="approved")return "approved";
+ if(s==="rejected")return "rejected";
+ if(s==="under review")return "review";
+ return "";
+}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("refreshButton").onclick=loadData;
+$("clientSearch").oninput=renderClients;
+$("requestSearch").oninput=renderRequests;
+$("requestFilter").onchange=renderRequests;
+
+async function signIn(email,password){
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error)throw error;
+ return data.user;
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("loginButton").disabled=true;
+ $("loginButton").textContent="PLEASE WAIT...";
+ try{
+  const user=await signIn($("email").value.trim(),$("password").value);
+  await enterDashboard(user);
+ }catch(error){
+  message("loginMessage",error.message||"Unable to sign in.","error");
+ }finally{
+  $("loginButton").disabled=false;
+  $("loginButton").textContent="SECURE SIGN IN";
+ }
+});
+
+async function enterDashboard(user){
+ const {data,error}=await db.auth.getUser();
+ const verified=data?.user;
+ if(error||!verified||verified.id!==user.id||verified.app_metadata?.role!=="admin"){
+  await db.auth.signOut();
+  $("app").style.display="none";
+  $("loginScreen").style.display="block";
+  message("loginMessage","Administrator access required. This account must have the VELORA admin role assigned in Supabase.","error");
+  return;
+ }
+ admin=verified;
+ $("loginScreen").style.display="none";
+ $("app").style.display="block";
+ $("adminEmail").textContent="Signed in as "+(admin.email||"Administrator");
+ await loadData();
+}
+
+async function loadData(){
+ if(!admin)return;
+ toast("Loading investment records...");
+ const [clientResult,requestResult]=await Promise.all([
+  db.from("investment_client_profiles")
+   .select("user_id,full_name,email,phone")
+   .order("full_name"),
+  db.from("investment_applications")
+   .select("id,user_id,investment_type,requested_amount,currency,status,created_at,admin_notes")
+   .order("created_at",{ascending:false})
+   .limit(500)
+ ]);
+ if(clientResult.error){
+  $("clientRows").innerHTML='<tr><td colspan="4">Could not load clients: '+safe(clientResult.error.message)+'</td></tr>';
+  toast("Client loading error: "+clientResult.error.message);
+ }else clients=clientResult.data||[];
+ if(requestResult.error){
+  $("requestRows").innerHTML='<tr><td colspan="7">Could not load requests: '+safe(requestResult.error.message)+'</td></tr>';
+  toast("Request loading error: "+requestResult.error.message);
+ }else requests=requestResult.data||[];
+ renderAll();
+}
+
+function renderAll(){
+ $("clientCount").textContent=clients.length;
+ $("requestCount").textContent=requests.length;
+ $("pendingCount").textContent=requests.filter(x=>(x.status||"Pending").toLowerCase()==="pending").length;
+ $("approvedCount").textContent=requests.filter(x=>(x.status||"").toLowerCase()==="approved").length;
+ renderClients();
+ renderRequests();
+ const latest=requests.slice(0,8);
+ $("recentRows").innerHTML=latest.map(r=>{
+  const c=clients.find(x=>x.user_id===r.user_id);
+  return `<tr>
+   <td>${safe(c?.full_name||c?.email||r.user_id)}</td>
+   <td>${safe(r.investment_type)}</td>
+   <td>${safe(r.requested_amount)} ${safe(r.currency)}</td>
+   <td><span class="status ${statusClass(r.status)}">${safe(r.status||"Pending")}</span></td>
+   <td>${r.created_at?new Date(r.created_at).toLocaleString():"—"}</td>
+  </tr>`;
+ }).join("")||'<tr><td colspan="5" class="empty">No purchase requests received yet.</td></tr>';
+}
+
+function renderClients(){
+ const q=($("clientSearch").value||"").toLowerCase();
+ const list=clients.filter(c=>[c.full_name,c.email,c.phone,c.user_id].some(v=>String(v||"").toLowerCase().includes(q)));
+ $("clientRows").innerHTML=list.map(c=>`<tr>
+  <td>${safe(c.full_name||"—")}</td>
+  <td>${safe(c.email||"—")}</td>
+  <td>${safe(c.phone||"—")}</td>
+  <td title="${safe(c.user_id)}">${safe(c.user_id)}</td>
+ </tr>`).join("")||'<tr><td colspan="4" class="empty">No matching client profiles found.</td></tr>';
+}
+
+function renderRequests(){
+ const q=($("requestSearch").value||"").toLowerCase();
+ const filter=$("requestFilter").value;
+ const list=requests.filter(r=>{
+  const c=clients.find(x=>x.user_id===r.user_id);
+  const text=[r.investment_type,r.user_id,c?.full_name,c?.email].join(" ").toLowerCase();
+  return (!q||text.includes(q))&&(!filter||(r.status||"Pending")===filter);
+ });
+ $("requestRows").innerHTML=list.map(r=>`
+  <tr>
+   <td title="${safe(r.user_id)}">${safe(clients.find(c=>c.user_id===r.user_id)?.email||r.user_id)}</td>
+   <td>${safe(r.investment_type||"Purchase request")}</td>
+   <td>${safe(r.requested_amount)} ${safe(r.currency)}</td>
+   <td>${r.created_at?new Date(r.created_at).toLocaleString():"—"}</td>
+   <td><span class="status ${statusClass(r.status)}">${safe(r.status||"Pending")}</span></td>
+   <td>${safe(r.admin_notes||"—")}</td>
+   <td><div class="actions">
+    <button class="review" onclick="updateRequest('${safe(r.id)}','Under Review')">REVIEW</button>
+    <button class="approve" onclick="updateRequest('${safe(r.id)}','Approved')">APPROVE</button>
+    <button class="reject" onclick="updateRequest('${safe(r.id)}','Rejected')">REJECT</button>
+   </div></td>
+  </tr>
+ `).join("")||'<tr><td colspan="7" class="empty">No matching purchase requests.</td></tr>';
+}
+
+async function updateRequest(id,status){
+ const item=requests.find(r=>String(r.id)===String(id));
+ if(!item)return;
+ if(!confirm("Change this request to "+status+"?"))return;
+ const notes=prompt("Optional administrator note:",item.admin_notes||"");
+ if(notes===null)return;
+ const {error}=await db.from("investment_applications")
+  .update({status:status,admin_notes:notes})
+  .eq("id",id);
+ if(error){
+  toast("Update failed: "+error.message);
+  return;
+ }
+ toast("Request updated.");
+ await loadData();
+}
+
+$("logoutButton").onclick=async()=>{
+ await db.auth.signOut();
+ admin=null;
+ $("app").style.display="none";
+ $("loginScreen").style.display="block";
+ $("loginForm").reset();
+};
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  admin=null;
+  $("app").style.display="none";
+  $("loginScreen").style.display="block";
+ }
+});
+
+(async()=>{
+ const {data,error}=await db.auth.getSession();
+ if(error){message("loginMessage",error.message,"error");return}
+ if(data.session?.user)await enterDashboard(data.session.user);
+ else $("loginScreen").style.display="block";
+})();
+</script>
+</body>
+</html>
