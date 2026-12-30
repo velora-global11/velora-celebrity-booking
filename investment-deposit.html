@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA | Make a Deposit</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--red:#ad0000;--gold:#d5b34a;--bg:#101014;--panel:#19191f;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 5%;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px;color:var(--gold)}
+a{color:var(--gold);text-decoration:none}
+main{max-width:850px;margin:35px auto;padding:0 16px}
+h1{font-size:29px;margin-bottom:8px}
+.subtitle{color:var(--muted);line-height:1.6}
+.card{background:var(--panel);border:1px solid #333;border-radius:13px;padding:22px;margin:20px 0}
+h2{font-size:19px;color:var(--gold);margin-top:0}
+label{display:block;margin:17px 0 8px;font-size:14px}
+input,select{width:100%;padding:14px;background:#101014;color:#fff;border:1px solid #444;border-radius:7px;font-size:15px}
+button{background:var(--red);color:white;border:0;padding:14px 20px;border-radius:7px;font-weight:bold;cursor:pointer;width:100%;margin-top:18px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.account{background:#101014;border:1px solid #393939;padding:15px;border-radius:8px;margin-top:12px;line-height:1.9;overflow-wrap:anywhere}
+.account strong{color:var(--gold)}
+.notice{padding:13px;border-left:3px solid var(--gold);background:#24221b;color:#ddd;line-height:1.6;font-size:13px;margin-top:15px}
+.status{padding:6px 10px;border-radius:5px;background:#4b3b13;color:#f5d77c;font-size:12px}
+.deposit{border-bottom:1px solid #333;padding:14px 0;line-height:1.8}
+#message{margin-top:15px;line-height:1.5}
+.success{color:#7ee0a1}.error{color:#ff8585}
+.hidden{display:none}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VELORA</div>
+ <a href="investment-login.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Make a Deposit</h1>
+<p class="subtitle">Submit your bank transfer details and payment evidence. Your deposit will remain pending until it has been reviewed and approved by the VELORA administration team.</p>
+
+<div class="card">
+<h2>1. Select your transfer currency</h2>
+<label for="currency">Currency</label>
+<select id="currency">
+ <option value="GBP">GBP — British Pound</option>
+ <option value="EUR">EUR — Euro</option>
+ <option value="USD">USD — US Dollar</option>
+</select>
+
+<div id="gbp" class="account">
+ <strong>GBP BANK TRANSFER</strong><br>
+Account holder: onyenjikachi solomon chinwendu<br>
+Bank: Clear Junction Limited<br>
+Account number: 44595240<br>
+Sort code: 04-13-07
+</div>
+
+<div id="eur" class="account hidden">
+ <strong>EUR BANK TRANSFER</strong><br>
+Account holder: onyenjikachi solomon chinwendu<br>
+Bank: Clear Junction Limited<br>
+IBAN: GB77CLJU04130744595240<br>
+SWIFT/BIC: CLJUGB21XXX
+</div>
+
+<div id="usd" class="account hidden">
+ <strong>USD BANK TRANSFER</strong><br>
+Account holder: onyenjikachi solomon chinwendu<br>
+Bank: Lead Bank<br>
+Account number: 219117296837<br>
+ACH routing: 101019644<br>
+Wire routing: 101019644<br>
+Account type: Checking<br>
+Bank address: 1801 Main St., Kansas City, MO 64108
+</div>
+
+<div class="notice">
+Please verify the beneficiary and bank details independently before transferring. Only submit a deposit after you have completed the transfer. Do not upload passwords, PINs or card security codes.
+</div>
+</div>
+
+<div class="card">
+<h2>2. Submit your deposit</h2>
+<form id="depositForm">
+ <label for="amount">Transfer amount</label>
+ <input id="amount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+
+ <label for="proof">Upload transfer receipt / proof</label>
+ <input id="proof" type="file" accept="image/*,.pdf" required>
+ <p class="small">Accepted formats: images or PDF. Maximum file size: 8 MB.</p>
+
+ <button id="submitBtn" type="submit">Submit Deposit for Review</button>
+</form>
+<div id="message" role="status"></div>
+</div>
+
+<div class="card">
+<h2>3. Your deposit history</h2>
+<div id="history">Loading your deposits...</div>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://mndlgcwrxtrawqemdanp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_3kbi2xoQBP0PFn-16yG9tg_doAwSeEL";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+
+const currency = document.getElementById("currency");
+currency.addEventListener("change", () => {
+ ["gbp","eur","usd"].forEach(id => document.getElementById(id).classList.add("hidden"));
+ document.getElementById(currency.value.toLowerCase()).classList.remove("hidden");
+});
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function showMessage(message, type){
+ const el = document.getElementById("message");
+ el.className = type || "";
+ el.textContent = message;
+}
+
+async function loadHistory(){
+ const box = document.getElementById("history");
+ const {data,error} = await db
+  .from("investment_deposits")
+  .select("id,amount,currency,status,created_at,admin_notes")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent = "Unable to load deposit history: " + error.message;
+  return;
+ }
+ if(!data || !data.length){
+  box.textContent = "No deposits submitted yet.";
+  return;
+ }
+
+ box.innerHTML = data.map(item => `
+  <div class="deposit">
+   <strong>${escapeHTML(item.currency)} ${Number(item.amount).toLocaleString()}</strong><br>
+   Status: <span class="status">${escapeHTML(item.status)}</span><br>
+   Submitted: ${new Date(item.created_at).toLocaleString()}
+   ${item.admin_notes ? `<br>Admin note: ${escapeHTML(item.admin_notes)}` : ""}
+  </div>
+ `).join("");
+}
+
+async function start(){
+ const {data,error} = await db.auth.getSession();
+ if(error || !data.session){
+  document.getElementById("history").textContent = "Please sign in to your VELORA investment account first.";
+  document.getElementById("depositForm").classList.add("hidden");
+  showMessage("You must be logged in to submit a deposit.","error");
+  return;
+ }
+ currentUser = data.session.user;
+ await loadHistory();
+}
+
+document.getElementById("depositForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser){
+  showMessage("Please sign in again before submitting.","error");
+  return;
+ }
+
+ const amount = Number(document.getElementById("amount").value);
+ const selectedCurrency = currency.value;
+ const file = document.getElementById("proof").files[0];
+ const button = document.getElementById("submitBtn");
+
+ if(!Number.isFinite(amount) || amount <= 0){
+  showMessage("Enter a valid deposit amount.","error");
+  return;
+ }
+ if(!file){
+  showMessage("Please select your transfer receipt.","error");
+  return;
+ }
+ if(file.size > 8 * 1024 * 1024){
+  showMessage("Your file must be 8 MB or smaller.","error");
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "Submitting...";
+ showMessage("Uploading your proof securely...");
+
+ const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const filePath = `${currentUser.id}/${Date.now()}-${safeName}`;
+
+ try{
+  const {error:uploadError} = await db.storage
+   .from("investment-deposit-proofs")
+   .upload(filePath,file,{upsert:false,contentType:file.type || "application/octet-stream"});
+
+  if(uploadError) throw uploadError;
+
+  const {error:insertError} = await db
+   .from("investment_deposits")
+   .insert({
+    user_id:currentUser.id,
+    amount:amount,
+    currency:selectedCurrency,
+    proof_path:filePath,
+    status:"Pending"
+   });
+
+  if(insertError){
+   await db.storage.from("investment-deposit-proofs").remove([filePath]);
+   throw insertError;
+  }
+
+  document.getElementById("depositForm").reset();
+  currency.value = "GBP";
+  currency.dispatchEvent(new Event("change"));
+  showMessage("Your deposit submission was received. It is Pending review. Your account balance will only change after administrator approval.","success");
+  await loadHistory();
+ }catch(error){
+  showMessage("Submission failed: " + (error.message || "Please try again."),"error");
+ }finally{
+  button.disabled = false;
+  button.textContent = "Submit Deposit for Review";
+ }
+});
+
+start();
+</script>
+</body>
+</html>
