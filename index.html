@@ -95,6 +95,12 @@ font-size:13px;font-weight:600;
 
 .nav a:hover{background:#fff0f0;color:var(--red)}
 
+.nav a.invest-nav{
+background:#fff8df;
+color:#795b00;
+font-weight:800;
+}
+
 /* HERO */
 .hero{
 min-height:610px;position:relative;overflow:hidden;
@@ -147,6 +153,37 @@ background:transparent;border-color:var(--gold);color:white;
 }
 
 .hero-button.outline:hover{background:var(--gold);color:var(--navy)}
+
+/* INVESTMENT BUTTON */
+.invest-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+background:var(--gold);
+color:var(--navy);
+border:2px solid var(--gold);
+border-radius:5px;
+padding:17px 34px;
+font-size:15px;
+font-weight:900;
+letter-spacing:2px;
+box-shadow:0 7px 25px #d5b34a55;
+transition:all .25s ease;
+}
+
+.invest-button:hover{
+background:#f0d477;
+border-color:#f0d477;
+color:#101827;
+transform:translateY(-4px);
+box-shadow:0 12px 30px #d5b34a77;
+}
+
+.invest-button .arrow{
+font-size:20px;
+line-height:1;
+}
 
 /* MARQUEE */
 .marquee{
@@ -337,6 +374,12 @@ line-height:1.9;font-size:14px;color:#f3e8e8;
 background:white;border-color:white;color:var(--red);
 }
 
+.cta-invest{
+display:flex;
+justify-content:center;
+margin-top:22px;
+}
+
 /* FOOTER */
 footer{background:#171c28;color:#ddd;padding:55px 6% 25px}
 
@@ -367,7 +410,7 @@ font-size:11px;color:#aaa;
 
 @media(max-width:560px){
 .topbar{min-height:90px;padding:12px 18px}
-.hero{min-height:570px}
+.hero{min-height:620px}
 .hero-content{padding:55px 19px}
 .hero p{font-size:13px}
 section{padding:62px 19px}
@@ -377,6 +420,12 @@ section{padding:62px 19px}
 .brand-name{font-size:26px}
 .brand-sub{font-size:10px}
 .hero-button{padding:13px 17px;font-size:11px}
+.invest-button{
+width:100%;
+max-width:320px;
+padding:17px 22px;
+font-size:14px;
+}
 }
 </style>
 </head>
@@ -400,6 +449,7 @@ section{padding:62px 19px}
 <a href="#about">About VELORA</a>
 <a href="#services">Our Services</a>
 <a href="investment-broker.html">Investment Broker Services</a>
+<a href="investment-login.html?tab=signup" class="invest-nav">◆ INVEST NOW</a>
 <a href="#performers">Celebrity Roster</a>
 <a href="book.html">Request a Booking</a>
 <a href="tickets.html">Events & Tickets</a>
@@ -428,6 +478,12 @@ live performances and distinguished entertainment bookings.
 <div class="hero-actions">
 <a href="book.html" class="hero-button">REQUEST A BOOKING</a>
 <a href="performers.html" class="hero-button outline">EXPLORE THE ROSTER</a>
+</div>
+
+<div style="margin-top:30px">
+<a href="investment-login.html?tab=signup" class="invest-button">
+INVEST NOW <span class="arrow">→</span>
+</a>
 </div>
 
 </div>
@@ -592,6 +648,12 @@ and the experience you want to create.
 
 <a href="book.html" class="hero-button">START YOUR BOOKING ENQUIRY</a>
 
+<div class="cta-invest">
+<a href="investment-login.html?tab=signup" class="invest-button">
+INVEST NOW <span class="arrow">→</span>
+</a>
+</div>
+
 </div>
 
 </main>
@@ -628,6 +690,7 @@ live entertainment and distinguished event enquiries.
 <a href="tickets.html">Events & Tickets</a>
 <a href="track-ticket.html">Track Booking</a>
 <a href="investment-broker.html">Investment Broker Services</a>
+<a href="investment-login.html?tab=signup">INVEST NOW</a>
 
 </div>
 
