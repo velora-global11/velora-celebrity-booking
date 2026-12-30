@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -373,8 +374,9 @@ function showLogin(){
  if(!recoveryMode)showAuthTab("login");
 }
 function showPage(name){
- if(!currentUser||!$("app").classList.contains("hidden")===false){
-  if(!currentUser){showLogin();return}
+ if(!currentUser){
+  showLogin();
+  return;
  }
  const page=$("page-"+name);
  if(!page)return;
@@ -524,10 +526,10 @@ $("signupForm").addEventListener("submit",async e=>{
   });
   if(error){msg("authMessage",friendlyError(error),"error");return}
   $("signupForm").reset();
-  showAuthTab("login");
   if(data.session&&data.user){
    await openDashboard(data.user);
   }else{
+   showAuthTab("login");
    msg("authMessage","Registration submitted. Check your inbox and Spam/Junk folder for the verification email before signing in.","success");
   }
  }catch(err){
@@ -675,15 +677,24 @@ db.auth.onAuthStateChange((event,session)=>{
 (async()=>{
  try{
   const {data,error}=await db.auth.getSession();
+
   if(error){
    showLogin();
    msg("authMessage",friendlyError(error),"error");
    return;
   }
+
   if(data.session?.user){
    await openDashboard(data.session.user);
   }else{
    showLogin();
+
+   const requestedTab =
+    new URLSearchParams(window.location.search).get("tab");
+
+   if(requestedTab === "signup"){
+    showAuthTab("signup");
+   }
   }
  }catch(err){
   showLogin();
